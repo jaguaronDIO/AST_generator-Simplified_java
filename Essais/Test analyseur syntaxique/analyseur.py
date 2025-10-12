@@ -23,12 +23,14 @@ L_tokens.append((7, 0))  # symbole de fin
 # T'-> *FT' | /FT' | ε  r6 r7 r8
 # F -> (E) | nb (constante) r9 r10
 
+#######################
 # Codage des non terminaux
 # E codé par 10
 # E' codé par 11
 # T codé par 12
 # T' codé par 13
 # F codé par 14
+#######################
 
 Table_LL1 = {
     8: {10: 1, 12: 5, 14: 10},  # équivaut à : si on lit 8 (une constante/nombre) et qu'on est en 10 (E) on applique la règle 1 (E -> TE'), etc 
@@ -53,6 +55,7 @@ Dico_rules = {
     9: [6, 10, 5],
     10: [8]
 }
+
 
 Dico_rules_text = {
     1: "E -> TE'",
@@ -96,81 +99,37 @@ def analyserS_Recursif(L_tokens):
     res = ""
     i = 0
 
-    def E():
+    def Anna(NT):
         nonlocal i
         nonlocal res
-        res += "E -> TE'\n"
-        T()
-        E_()
+        token = L_tokens[i][0]  # token courant du texte lu
 
-    def E_():
-        nonlocal i
-        nonlocal res
-        token = L_tokens[i][0]
-        if token == 1:  # +
-            res += "E'-> +TE'\n"
-            i += 1
-            T()
-            E_()
-        elif token == 2:  # -
-            res += "E'-> -TE'\n"
-            i += 1
-            T()
-            E_()
-        elif token in [6, 7]:  # ) ou $
-            res += "E'-> ε\n"
-        else:
-            res += "Erreur "
-            raise Exception("Erreur")
-
-    def T():
-        nonlocal i
-        nonlocal res
-        res += "T -> FT'\n"
-        F()
-        T_()
-
-    def T_():
-        nonlocal i
-        nonlocal res
-        token = L_tokens[i][0]
-        if token == 3:  # *
-            res += "T'-> *FT'\n"
-            i += 1
-            F()
-            T_()
-        elif token == 4:  # /
-            res += "T'-> /FT'\n"
-            i += 1
-            F()
-            T_()
-        elif token in [1, 2, 6, 7]:  # + - ) ou $
-            res += "T'-> ε\n"
-        else:
-            res += "Erreur "
-            raise Exception("Erreur")
-
-    def F():
-        nonlocal i
-        nonlocal res
-        token = L_tokens[i][0]
-        if token == 5:  # (
-            res += "F -> (E)\n"
-            i += 1
-            E()
-            if L_tokens[i][0] == 6:  # )
-                i += 1
+        if token in Table_LL1:
+            D_next = Table_LL1[token]  # contient les règles possibles pour le token courant
+            if NT in D_next:
+                regle = D_next[NT]
+                res += Dico_rules_text[regle] + "\n"
             else:
                 res += "Erreur "
-                raise Exception("Erreur")
-        elif token == 8:  # constante
-            res += "F -> nb\n"
-            i += 1
+                raise Exception(f"Pas de règle pour non-terminal {NT} avec token {token}")
         else:
             res += "Erreur "
-            raise Exception("Erreur")
+            raise Exception(f"Token {token} absent de la table LL1")
 
-    E()
+        # récursivement, appliquer la règle
+        L_next = Dico_rules[regle]
+        L_next = L_next[::-1]  # pour appliquer dans le bon ordre
+        for n in L_next:
+            if n in [1, 2, 3, 4, 5, 6, 7, 8]:  # terminal
+                if L_tokens[i][0] == n:
+                    i += 1
+                else:
+                    res += "Erreur "
+                    raise Exception("Erreur")
+            else:  # non terminal
+                Anna(n)
+
+    Anna(10)  # démarrage avec l'axiome
     
     return res           
 
