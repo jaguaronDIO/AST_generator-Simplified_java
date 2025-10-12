@@ -1,4 +1,4 @@
-# (3+2)/3*45
+# Analyseur syntaxique descendant (LL1) - Essai
 
 # + codé par 1
 # - codé par 2
@@ -8,9 +8,12 @@
 # ) codé par 6
 # $ codé par 7
 # constante par 8
+D_linked = {1 : "+", 2: "-", 3: "*", 4: "/", 5: "(", 6: ")", 7: "$", 8: "constante"}
 
+# on récupère la liste des tokens depuis l'analyse lexicale
+# (3+2)/3*45 (exemple)
 L_tokens = [(5, 0), (8, 3), (1, 0), (8, 2), (6, 0), (4, 0), (8, 3), (3, 0), (8, 45)]
-res = ""
+
 L_tokens.append((7, 0))  # symbole de fin
 
 # Grammaire
@@ -28,7 +31,7 @@ L_tokens.append((7, 0))  # symbole de fin
 # F codé par 14
 
 Table_LL1 = {
-    8: {10: 1, 12: 5, 14: 10},
+    8: {10: 1, 12: 5, 14: 10},  # équivaut à : si on lit 8 (une constante/nombre) et qu'on est en 10 (E) on applique la règle 1 (E -> TE'), etc 
     1: {11: 2, 13: 8},
     2: {11: 3, 13: 8},
     3: {13: 6},
@@ -38,7 +41,20 @@ Table_LL1 = {
     7: {11: 4, 13: 8}
 }
 
-Dico_regles = {
+Dico_rules = {
+    1: [11, 12],
+    2: [11, 12, 1],
+    3: [11, 12, 2],
+    4: [],
+    5: [13, 14],
+    6: [13, 14, 3],
+    7: [13, 14, 4],
+    8: [],
+    9: [6, 10, 5],
+    10: [8]
+}
+
+Dico_rules_text = {
     1: "E -> TE'",
     2: "E'-> +TE'",
     3: "E'-> -TE'",
@@ -51,59 +67,112 @@ Dico_regles = {
     10: "F -> nb"
 }
 
-
-def analyseur(L_tokens):
-    global res
-    pile = [10]  # axiome
+# ------------------------------------------------------------
+def analyserS_Iteratif(L_tokens):
+    stack = [10]  # démarrage avec l'axiome
     i = 0
-    while len(pile) > 0:
-        sommet = pile[-1]
-        token = L_tokens[i][0]
-        if sommet == token:
-            pile.pop()
+    res = ""
+    while len(stack) > 0:
+        top = stack[-1]  # sommet de la pile
+        token = L_tokens[i][0]  # token courant du texte lu
+        if top == token:  # token = sommet terminal de la pile = on passe au token suivant
+            stack.pop()
             i += 1
         else:
-            if sommet in Table_LL1[token]:
-                regle = Table_LL1[token][sommet]
-                res += Dico_regles[regle] + "\n"
-                pile.pop()
-                if regle == 1:
-                    pile.append(11)
-                    pile.append(12)
-                elif regle == 2:
-                    pile.append(11)
-                    pile.append(12)
-                    pile.append(1)
-                elif regle == 3:
-                    pile.append(11)
-                    pile.append(12)
-                    pile.append(2)
-                elif regle == 4:
-                    pass
-                elif regle == 5:
-                    pile.append(13)
-                    pile.append(14)
-                elif regle == 6:
-                    pile.append(13)
-                    pile.append(14)
-                    pile.append(3)
-                elif regle == 7:
-                    pile.append(13)
-                    pile.append(14)
-                    pile.append(4)
-                elif regle == 8:
-                    pass
-                elif regle == 9:
-                    pile.append(6)
-                    pile.append(10)
-                    pile.append(5)
-                elif regle == 10:
-                    pile.append(8)  # constante
+            if top in Table_LL1[token]:
+                regle = Table_LL1[token][top]
+                res += Dico_rules_text[regle] + "\n"
+                stack.pop()  # on dépile le sommet et on le remplace avec les éléments de la règle
+                L_n_term = Dico_rules[regle]
+                for n in L_n_term:
+                    stack.append(n)
             else:
                 res += "Erreur "
                 return res
     return res
-                
+# ------------------------------------------------------------
 
+def analyserS_Recursif(L_tokens):
+    res = ""
+    i = 0
 
-print(analyseur(L_tokens))
+    def E():
+        nonlocal i
+        nonlocal res
+        res += "E -> TE'\n"
+        T()
+        E_()
+
+    def E_():
+        nonlocal i
+        nonlocal res
+        token = L_tokens[i][0]
+        if token == 1:  # +
+            res += "E'-> +TE'\n"
+            i += 1
+            T()
+            E_()
+        elif token == 2:  # -
+            res += "E'-> -TE'\n"
+            i += 1
+            T()
+            E_()
+        elif token in [6, 7]:  # ) ou $
+            res += "E'-> ε\n"
+        else:
+            res += "Erreur "
+            raise Exception("Erreur")
+
+    def T():
+        nonlocal i
+        nonlocal res
+        res += "T -> FT'\n"
+        F()
+        T_()
+
+    def T_():
+        nonlocal i
+        nonlocal res
+        token = L_tokens[i][0]
+        if token == 3:  # *
+            res += "T'-> *FT'\n"
+            i += 1
+            F()
+            T_()
+        elif token == 4:  # /
+            res += "T'-> /FT'\n"
+            i += 1
+            F()
+            T_()
+        elif token in [1, 2, 6, 7]:  # + - ) ou $
+            res += "T'-> ε\n"
+        else:
+            res += "Erreur "
+            raise Exception("Erreur")
+
+    def F():
+        nonlocal i
+        nonlocal res
+        token = L_tokens[i][0]
+        if token == 5:  # (
+            res += "F -> (E)\n"
+            i += 1
+            E()
+            if L_tokens[i][0] == 6:  # )
+                i += 1
+            else:
+                res += "Erreur "
+                raise Exception("Erreur")
+        elif token == 8:  # constante
+            res += "F -> nb\n"
+            i += 1
+        else:
+            res += "Erreur "
+            raise Exception("Erreur")
+
+    E()
+    
+    return res           
+
+print(analyserS_Iteratif(L_tokens))
+print(analyserS_Recursif(L_tokens))
