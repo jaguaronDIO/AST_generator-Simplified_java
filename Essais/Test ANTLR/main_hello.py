@@ -3,7 +3,7 @@ from HelloLexer import HelloLexer
 from HelloParser import HelloParser
 
 
-input_text = input("Mmmh monkey = ")
+input_text = input("> ")
 lexer = HelloLexer(InputStream(input_text))
 stream = CommonTokenStream(lexer)
 parser = HelloParser(stream)

@@ -67,21 +67,17 @@ class MorseToPythonString(MorseListener):
         }
 
     def enterMorse_code(self, ctx: MorseParser.Morse_codeContext):
-        print('( root', end="")
+        print("Traduction : ", end="")
 
     def exitMorse_code(self, ctx: MorseParser.Morse_codeContext):
-        print(')')
+        print("")
 
     def enterLetter(self, ctx: MorseParser.LetterContext):
-        print('(')
         for child in ctx.getChildren():
-            print(child, end=" ")
-            # if child.symbol.type in self.morse_to_char:
-            #     print(self.morse_to_char[child.symbol.type], end="")
+            if child.symbol.type in self.morse_to_char:
+                print(self.morse_to_char[child.symbol.type], end="")
 
     def enterDigit(self, ctx: MorseParser.DigitContext):
         for child in ctx.getChildren():
-            print("(", child, ")", end=" ")
-        # for child in ctx.getChildren():
-        #     if child.symbol.type in self.morse_to_char:
-        #         print(self.morse_to_char[child.symbol.type], end="")
+            if child.symbol.type in self.morse_to_char:
+                print(self.morse_to_char[child.symbol.type], end="")

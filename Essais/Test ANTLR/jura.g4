@@ -1,7 +1,9 @@
 grammar jura; // grammaire du projet
 
-// grammaire
 
+
+
+// grammaire
 
 // Axiome
 file : class* class_Main EOF ;
@@ -39,7 +41,7 @@ class_Main : CLASS MAIN LBRACE
 // Expressions avec gestion de la précédence
 expr : LPAREN expr RPAREN                                    # ParenExpr
      | integer                                               # IntegerExpr
-     | string                                                # StringExpr
+     | STRING                                                # StringExpr
      | TRUE                                                  # TrueExpr
      | FALSE                                                 # FalseExpr
      | THIS                                                  # ThisExpr
@@ -85,10 +87,6 @@ stmt : SEMICOLON                                                        # EmptyS
 
 ident : (ALPHA | UNDERSCORE) (ALPHA | UNDERSCORE | DIGIT)*;
 integer : ZERO | ONE_TO_NINE DIGIT*;
-
-
-// À définir selon votre lexer existant
-string : STRING ;
 
 
 
