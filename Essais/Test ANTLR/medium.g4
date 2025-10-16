@@ -1,4 +1,4 @@
-grammar medium;
+grammar medium; // grammaire un peu plus complète pour tester les erreurs et la construction d'AST
 
 @parser::members {
     def reportError(self, msg):

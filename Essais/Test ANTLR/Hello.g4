@@ -1,4 +1,4 @@
-grammar Hello;
+grammar Hello; // première grammaire de test (très simple)
 
 // Parser rules
 r : 'hello' ID ;

@@ -1,4 +1,4 @@
-grammar Morse;
+grammar Morse; // grammaire pour tester les listeners
 
 // Parser rules (grammaire)
 morse_code : (letter | digit | WS)* ;
