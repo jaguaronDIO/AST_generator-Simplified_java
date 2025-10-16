@@ -32,7 +32,7 @@ type : BOOLEAN
 
 // Classe Main
 class_Main : CLASS MAIN LBRACE
-             PUBLIC STATIC VOID MAIN_METHOD LPAREN STRING ident LBRACK RBRACK RPAREN LBRACE stmt* RBRACE
+             PUBLIC STATIC VOID MAIN_METHOD LPAREN STRING_TYPE ident LBRACK RBRACK RPAREN LBRACE stmt* RBRACE
              RBRACE
            ;
 
@@ -82,14 +82,13 @@ stmt : SEMICOLON                                                        # EmptyS
 
 
 // REGLES-TOKENS
-digit : DIGIT;
-alpha : MIN_ALPHA | [A-Z];
-indent : (alpha | UNDERSCORE) (alpha | UNDERSCORE | digit)*;
-integer : ZERO | ONE_TO_NINE digit*;
+
+ident : (ALPHA | UNDERSCORE) (ALPHA | UNDERSCORE | DIGIT)*;
+integer : ZERO | ONE_TO_NINE DIGIT*;
 
 
 // À définir selon votre lexer existant
-string : TRUE_STRING ;
+string : STRING ;
 
 
 
@@ -119,7 +118,7 @@ TRUE : 'true' ;
 VOID : 'void' ;
 MAIN : 'Main' ;
 MAIN_METHOD : 'main' ;
-STRING : 'String' ;
+STRING_TYPE : 'String' ;
 
 // Opérateurs et symboles
 ASSIGN : '=' ;
@@ -150,13 +149,12 @@ UNDERSCORE : '_' ;
 
 // chiffre et lettres
 DIGIT : [0-9];
-MIN_ALPHA : [a-z];
-MAJ_ALPHA : [A-Z];
+ALPHA : [a-z] | [A-Z];
 ZERO : '0';
 ONE_TO_NINE: [1-9];
 
 //Strings
-TRUE_STRING : '"' (~["])* '"' ;
+STRING : '"' (~["])* '"' ;
 
 // Espaces blancs
 WS : [ \t\r\n]+ -> skip ;
