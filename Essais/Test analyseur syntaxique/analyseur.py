@@ -43,6 +43,17 @@ Table_LL1 = {
     7: {11: 4, 13: 8}
 }
 
+Table_LL2 = {
+    8: {10: [1], 12: [5], 14: [10]},  # équivaut à : si on lit 8 (une constante/nombre) et qu'on est en 10 (E) on applique la règle 1 (E -> TE'), etc 
+    1: {11: [2], 13: [8]},
+    2: {11: [3], 13: [8]},
+    3: {13: [6]},
+    4: {13: [7]},
+    5: {10: [1], 12: [5], 14: [9]},
+    6: {11: [4], 13: [8]},
+    7: {11: [4], 13: [8]}
+}
+
 Dico_rules = {
     1: [11, 12],
     2: [11, 12, 1],
@@ -71,7 +82,7 @@ Dico_rules_text = {
 }
 
 # ------------------------------------------------------------
-def analyserS_Iteratif(L_tokens):
+def analyserS_Iteratif(L_tokens):  # Pour LL(1)
     stack = [10]  # démarrage avec l'axiome
     i = 0
     res = ""
@@ -95,7 +106,7 @@ def analyserS_Iteratif(L_tokens):
     return res
 # ------------------------------------------------------------
 
-def analyserS_Recursif(L_tokens):
+def analyserS_Recursif(L_tokens):  # Pour LL(2)
     res = ""
     i = 0
 
@@ -104,34 +115,41 @@ def analyserS_Recursif(L_tokens):
         nonlocal res
         token = L_tokens[i][0]  # token courant du texte lu
 
-        if token in Table_LL1:
-            D_next = Table_LL1[token]  # contient les règles possibles pour le token courant
+        if token in Table_LL2:
+            D_next = Table_LL2[token]  # contient les règles possibles pour le token courant
             if NT in D_next:
-                regle = D_next[NT]
-                res += Dico_rules_text[regle] + "\n"
+                L_regle = D_next[NT]  # contient une liste de règles possibles
             else:
                 res += "Erreur "
                 raise Exception(f"Pas de règle pour non-terminal {NT} avec token {token}")
         else:
             res += "Erreur "
-            raise Exception(f"Token {token} absent de la table LL1")
+            raise Exception(f"Token {token} absent de la table LL2")
 
-        # récursivement, appliquer la règle
-        L_next = Dico_rules[regle]
-        L_next = L_next[::-1]  # pour appliquer dans le bon ordre
-        for n in L_next:
-            if n in [1, 2, 3, 4, 5, 6, 7, 8]:  # terminal
-                if L_tokens[i][0] == n:
-                    i += 1
-                else:
-                    res += "Erreur "
-                    raise Exception("Erreur")
-            else:  # non terminal
-                Anna(n)
+        res_sauvegarde = res
+        i_sauvegarde = i
+        for r in L_regle:
+            res = res_sauvegarde
+            i = i_sauvegarde
+            res += Dico_rules_text[r] + "\n"
+
+            # récursivement, appliquer la règle
+            L_next = Dico_rules[r]
+            L_next = L_next[::-1]  # pour appliquer dans le bon ordre
+            for n in L_next:
+                if n in [1, 2, 3, 4, 5, 6, 7, 8]:  # terminal
+                    if L_tokens[i][0] == n:
+                        i += 1
+                    else:
+                        break  # échec, on essaie la règle suivante
+                else:  # non terminal
+                    if not Anna(n):
+                        break  # échec, on essaie la règle suivante
 
     Anna(10)  # démarrage avec l'axiome
     
-    return res           
+    print(res)   
+    return True        
 
 print(analyserS_Iteratif(L_tokens))
 print(analyserS_Recursif(L_tokens))
