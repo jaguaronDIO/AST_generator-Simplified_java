@@ -9,9 +9,11 @@ grammar medium; // grammaire un peu plus complète pour tester les erreurs et la
 
 s_prime : s ;
 
-s : g EQUAL d    { if hasattr(self, '_last_was_assign'):
-                     self.reportError("Multiple assignments not allowed") 
-                   self._last_was_assign = True }
+s : g EQUAL d    { 
+if hasattr(self, '_last_was_assign'): 
+  self.reportError("Multiple assignments not allowed") 
+  self._last_was_assign = True 
+}
   | d ;
 
 g : MULT d | IDF;
