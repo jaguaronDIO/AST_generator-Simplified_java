@@ -113,18 +113,18 @@ def analyserS_Recursif(L_tokens):  # Pour LL(2)
     def Anna(NT):
         nonlocal i
         nonlocal res
-        token = L_tokens[i][0]  # token courant du texte lu
 
-        if token in Table_LL2:
-            D_next = Table_LL2[token]  # contient les règles possibles pour le token courant
-            if NT in D_next:
-                L_regle = D_next[NT]  # contient une liste de règles possibles
-            else:
-                res += "Erreur "
-                raise Exception(f"Pas de règle pour non-terminal {NT} avec token {token}")
-        else:
-            res += "Erreur "
-            raise Exception(f"Token {token} absent de la table LL2")
+        # Lookahead 1 et 2 (si disponible)
+        tok1 = L_tokens[i][0] if i < len(L_tokens) else 7
+        tok2 = L_tokens[i+1][0] if i+1 < len(L_tokens) else 7
+
+        L_regle = None
+        # Sinon on retombe sur la sélection classique selon tok1
+        if tok1 in Table_LL2 and NT in Table_LL2[tok1]:
+            L_regle = Table_LL2[tok1][NT]
+
+        if L_regle is None:
+            return False
 
         res_sauvegarde = res
         i_sauvegarde = i
@@ -133,23 +133,36 @@ def analyserS_Recursif(L_tokens):  # Pour LL(2)
             i = i_sauvegarde
             res += Dico_rules_text[r] + "\n"
 
-            # récursivement, appliquer la règle
+            # Récursivement, appliquer la règle
             L_next = Dico_rules[r]
-            L_next = L_next[::-1]  # pour appliquer dans le bon ordre
+            L_next = L_next[::-1]  # pour appliquer dans le bon sens
+            succes = True
             for n in L_next:
-                if n in [1, 2, 3, 4, 5, 6, 7, 8]:  # terminal
-                    if L_tokens[i][0] == n:
+                if n in [1, 2, 3, 4, 5, 6, 7, 8]:  # terminaux
+                    if i < len(L_tokens) and L_tokens[i][0] == n:
                         i += 1
                     else:
+                        succes = False
                         break  # échec, on essaie la règle suivante
                 else:  # non terminal
                     if not Anna(n):
+                        succes = False
                         break  # échec, on essaie la règle suivante
 
-    Anna(10)  # démarrage avec l'axiome
-    
-    print(res)   
-    return True        
+            if succes:
+                return True
+
+        return False
+
+    ok = Anna(10)  # démarrage avec l'axiome
+
+    # Acceptation stricte si en fin de chaîne ($)
+    if ok and i < len(L_tokens) and L_tokens[i][0] == 7:
+        print(res)
+        return True
+    else:
+        print(res + "Erreur ")
+        return False
 
 print(analyserS_Iteratif(L_tokens))
 print(analyserS_Recursif(L_tokens))
