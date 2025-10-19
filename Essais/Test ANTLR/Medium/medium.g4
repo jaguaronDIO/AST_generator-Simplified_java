@@ -16,7 +16,7 @@ if hasattr(self, '_last_was_assign'):
 }
   | d ;
 
-g : MULT d | IDF;
+g : g MULT d | IDF | NB;
 d : g;
 
 // tokens
@@ -24,5 +24,6 @@ d : g;
 EQUAL : '=';
 MULT : '*'; 
 IDF : [a-z]+;
+NB : '0'|[1-9][0-9]*;
 
 WS : [ \t\r\n]+ -> skip ;
