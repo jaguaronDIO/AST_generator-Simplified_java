@@ -7,7 +7,7 @@ grammar medium; // grammaire un peu plus complète pour tester les erreurs et la
 
 // grammaire
 
-s_prime : s ;
+s_prime : s EOF ;
 
 s : g EQUAL d    { 
 if hasattr(self, '_last_was_assign'): 
