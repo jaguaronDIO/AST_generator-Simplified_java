@@ -10,118 +10,111 @@ else:
 
 def serializedATN():
     return [
-        4,1,53,304,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,
+        4,1,53,289,2,0,7,0,2,1,7,1,2,2,7,2,2,3,7,3,2,4,7,4,2,5,7,5,2,6,7,
         6,2,7,7,7,2,8,7,8,2,9,7,9,2,10,7,10,2,11,7,11,2,12,7,12,2,13,7,13,
-        2,14,7,14,1,0,5,0,32,8,0,10,0,12,0,35,9,0,1,0,1,0,1,0,1,1,1,1,1,
-        1,1,1,3,1,44,8,1,1,1,1,1,5,1,48,8,1,10,1,12,1,51,9,1,1,1,1,1,1,2,
-        1,2,1,2,1,2,1,2,1,2,3,2,61,8,2,1,3,1,3,1,3,3,3,66,8,3,1,3,1,3,1,
-        3,5,3,71,8,3,10,3,12,3,74,9,3,1,3,1,3,1,4,1,4,3,4,80,8,4,1,4,1,4,
-        1,4,3,4,85,8,4,1,4,1,4,1,4,5,4,90,8,4,10,4,12,4,93,9,4,1,4,1,4,1,
-        5,1,5,1,5,1,5,1,5,1,5,5,5,103,8,5,10,5,12,5,106,9,5,1,6,1,6,1,6,
-        3,6,111,8,6,1,7,1,7,1,7,1,7,1,7,1,7,1,7,1,7,1,7,1,7,1,7,1,7,1,7,
-        1,7,1,7,5,7,128,8,7,10,7,12,7,131,9,7,1,7,1,7,1,7,1,8,1,8,1,8,1,
-        8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,3,8,152,8,8,1,
-        8,1,8,1,8,1,8,1,8,3,8,159,8,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,
-        8,1,8,1,8,1,8,1,8,1,8,1,8,3,8,176,8,8,1,8,1,8,1,8,1,8,1,8,1,8,1,
-        8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,
-        8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,3,8,210,8,8,1,8,1,8,1,8,1,
-        8,1,8,5,8,217,8,8,10,8,12,8,220,9,8,1,9,1,9,1,10,1,10,1,10,5,10,
-        227,8,10,10,10,12,10,230,9,10,1,11,1,11,1,11,1,11,1,11,1,11,1,11,
+        1,0,5,0,30,8,0,10,0,12,0,33,9,0,1,0,1,0,1,0,1,1,1,1,1,1,1,1,3,1,
+        42,8,1,1,1,1,1,5,1,46,8,1,10,1,12,1,49,9,1,1,1,1,1,1,2,1,2,1,2,1,
+        2,1,2,1,2,3,2,59,8,2,1,3,1,3,1,3,3,3,64,8,3,1,3,1,3,1,3,5,3,69,8,
+        3,10,3,12,3,72,9,3,1,3,1,3,1,4,1,4,3,4,78,8,4,1,4,1,4,1,4,3,4,83,
+        8,4,1,4,1,4,1,4,5,4,88,8,4,10,4,12,4,91,9,4,1,4,1,4,1,5,1,5,1,5,
+        1,5,1,5,1,5,1,5,1,5,3,5,103,8,5,1,6,1,6,1,6,3,6,108,8,6,1,7,1,7,
+        1,7,1,7,1,7,1,7,1,7,1,7,1,7,1,7,1,7,1,7,1,7,1,7,1,7,5,7,125,8,7,
+        10,7,12,7,128,9,7,1,7,1,7,1,7,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,
+        8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,3,8,152,8,8,1,8,1,8,1,
+        8,1,8,1,8,1,8,3,8,160,8,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,
+        8,1,8,3,8,173,8,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,8,1,
+        8,1,8,1,8,1,8,1,8,1,8,1,8,3,8,193,8,8,1,8,1,8,1,8,1,8,1,8,5,8,200,
+        8,8,10,8,12,8,203,9,8,1,9,1,9,1,10,1,10,1,10,1,10,1,10,3,10,212,
+        8,10,1,11,1,11,1,11,1,11,1,11,1,11,1,11,1,11,1,11,1,11,1,11,1,11,
         1,11,1,11,1,11,1,11,1,11,1,11,1,11,1,11,1,11,1,11,1,11,1,11,1,11,
-        1,11,3,11,253,8,11,1,11,1,11,1,11,3,11,258,8,11,1,11,1,11,3,11,262,
-        8,11,1,11,1,11,3,11,266,8,11,1,11,1,11,1,11,1,11,5,11,272,8,11,10,
-        11,12,11,275,9,11,1,11,1,11,1,11,3,11,280,8,11,1,11,3,11,283,8,11,
-        1,12,1,12,5,12,287,8,12,10,12,12,12,290,9,12,1,13,1,13,1,13,5,13,
-        295,8,13,10,13,12,13,298,9,13,3,13,300,8,13,1,14,1,14,1,14,0,1,16,
-        15,0,2,4,6,8,10,12,14,16,18,20,22,24,26,28,0,7,1,0,30,32,1,0,28,
-        29,1,0,24,27,1,0,22,23,1,0,22,34,2,0,45,45,47,47,1,0,45,47,345,0,
-        33,1,0,0,0,2,39,1,0,0,0,4,60,1,0,0,0,6,62,1,0,0,0,8,79,1,0,0,0,10,
-        96,1,0,0,0,12,110,1,0,0,0,14,112,1,0,0,0,16,175,1,0,0,0,18,221,1,
-        0,0,0,20,223,1,0,0,0,22,282,1,0,0,0,24,284,1,0,0,0,26,299,1,0,0,
-        0,28,301,1,0,0,0,30,32,3,2,1,0,31,30,1,0,0,0,32,35,1,0,0,0,33,31,
-        1,0,0,0,33,34,1,0,0,0,34,36,1,0,0,0,35,33,1,0,0,0,36,37,3,14,7,0,
-        37,38,5,0,0,1,38,1,1,0,0,0,39,40,5,2,0,0,40,43,3,24,12,0,41,42,5,
-        4,0,0,42,44,3,24,12,0,43,41,1,0,0,0,43,44,1,0,0,0,44,45,1,0,0,0,
-        45,49,5,41,0,0,46,48,3,4,2,0,47,46,1,0,0,0,48,51,1,0,0,0,49,47,1,
-        0,0,0,49,50,1,0,0,0,50,52,1,0,0,0,51,49,1,0,0,0,52,53,5,42,0,0,53,
-        3,1,0,0,0,54,55,3,12,6,0,55,56,3,24,12,0,56,57,5,38,0,0,57,61,1,
-        0,0,0,58,61,3,6,3,0,59,61,3,8,4,0,60,54,1,0,0,0,60,58,1,0,0,0,60,
-        59,1,0,0,0,61,5,1,0,0,0,62,63,3,24,12,0,63,65,5,39,0,0,64,66,3,10,
-        5,0,65,64,1,0,0,0,65,66,1,0,0,0,66,67,1,0,0,0,67,68,5,40,0,0,68,
-        72,5,41,0,0,69,71,3,22,11,0,70,69,1,0,0,0,71,74,1,0,0,0,72,70,1,
-        0,0,0,72,73,1,0,0,0,73,75,1,0,0,0,74,72,1,0,0,0,75,76,5,42,0,0,76,
-        7,1,0,0,0,77,80,3,12,6,0,78,80,5,17,0,0,79,77,1,0,0,0,79,78,1,0,
-        0,0,80,81,1,0,0,0,81,82,3,24,12,0,82,84,5,39,0,0,83,85,3,10,5,0,
-        84,83,1,0,0,0,84,85,1,0,0,0,85,86,1,0,0,0,86,87,5,40,0,0,87,91,5,
-        41,0,0,88,90,3,22,11,0,89,88,1,0,0,0,90,93,1,0,0,0,91,89,1,0,0,0,
-        91,92,1,0,0,0,92,94,1,0,0,0,93,91,1,0,0,0,94,95,5,42,0,0,95,9,1,
-        0,0,0,96,97,3,12,6,0,97,104,3,24,12,0,98,99,5,37,0,0,99,100,3,12,
-        6,0,100,101,3,24,12,0,101,103,1,0,0,0,102,98,1,0,0,0,103,106,1,0,
-        0,0,104,102,1,0,0,0,104,105,1,0,0,0,105,11,1,0,0,0,106,104,1,0,0,
-        0,107,111,5,1,0,0,108,111,5,9,0,0,109,111,3,24,12,0,110,107,1,0,
-        0,0,110,108,1,0,0,0,110,109,1,0,0,0,111,13,1,0,0,0,112,113,5,2,0,
-        0,113,114,5,18,0,0,114,115,5,41,0,0,115,116,5,12,0,0,116,117,5,14,
-        0,0,117,118,5,17,0,0,118,119,5,19,0,0,119,120,5,39,0,0,120,121,5,
-        20,0,0,121,122,3,24,12,0,122,123,5,43,0,0,123,124,5,44,0,0,124,125,
-        5,40,0,0,125,129,5,41,0,0,126,128,3,22,11,0,127,126,1,0,0,0,128,
-        131,1,0,0,0,129,127,1,0,0,0,129,130,1,0,0,0,130,132,1,0,0,0,131,
-        129,1,0,0,0,132,133,5,42,0,0,133,134,5,42,0,0,134,15,1,0,0,0,135,
-        136,6,8,-1,0,136,137,5,39,0,0,137,138,3,16,8,0,138,139,5,40,0,0,
-        139,176,1,0,0,0,140,176,3,26,13,0,141,176,3,28,14,0,142,176,5,16,
-        0,0,143,176,5,5,0,0,144,176,5,15,0,0,145,176,5,11,0,0,146,176,3,
-        24,12,0,147,148,5,10,0,0,148,149,3,24,12,0,149,151,5,39,0,0,150,
-        152,3,20,10,0,151,150,1,0,0,0,151,152,1,0,0,0,152,153,1,0,0,0,153,
-        154,5,40,0,0,154,176,1,0,0,0,155,156,3,24,12,0,156,158,5,39,0,0,
-        157,159,3,20,10,0,158,157,1,0,0,0,158,159,1,0,0,0,159,160,1,0,0,
-        0,160,161,5,40,0,0,161,176,1,0,0,0,162,163,5,39,0,0,163,164,3,12,
-        6,0,164,165,5,40,0,0,165,166,3,16,8,12,166,176,1,0,0,0,167,168,5,
-        29,0,0,168,176,3,16,8,11,169,170,5,35,0,0,170,176,3,16,8,10,171,
-        172,3,24,12,0,172,173,5,21,0,0,173,174,3,16,8,2,174,176,1,0,0,0,
-        175,135,1,0,0,0,175,140,1,0,0,0,175,141,1,0,0,0,175,142,1,0,0,0,
-        175,143,1,0,0,0,175,144,1,0,0,0,175,145,1,0,0,0,175,146,1,0,0,0,
-        175,147,1,0,0,0,175,155,1,0,0,0,175,162,1,0,0,0,175,167,1,0,0,0,
-        175,169,1,0,0,0,175,171,1,0,0,0,176,218,1,0,0,0,177,178,10,9,0,0,
-        178,179,7,0,0,0,179,217,3,16,8,10,180,181,10,8,0,0,181,182,7,1,0,
-        0,182,217,3,16,8,9,183,184,10,7,0,0,184,185,7,2,0,0,185,217,3,16,
-        8,8,186,187,10,5,0,0,187,188,7,3,0,0,188,217,3,16,8,6,189,190,10,
-        4,0,0,190,191,5,33,0,0,191,217,3,16,8,5,192,193,10,3,0,0,193,194,
-        5,34,0,0,194,217,3,16,8,4,195,196,10,1,0,0,196,197,5,36,0,0,197,
-        198,3,24,12,0,198,199,5,21,0,0,199,200,3,16,8,2,200,217,1,0,0,0,
-        201,202,10,15,0,0,202,203,5,36,0,0,203,217,3,24,12,0,204,205,10,
-        13,0,0,205,206,5,36,0,0,206,207,3,24,12,0,207,209,5,39,0,0,208,210,
-        3,20,10,0,209,208,1,0,0,0,209,210,1,0,0,0,210,211,1,0,0,0,211,212,
-        5,40,0,0,212,217,1,0,0,0,213,214,10,6,0,0,214,215,5,8,0,0,215,217,
-        3,12,6,0,216,177,1,0,0,0,216,180,1,0,0,0,216,183,1,0,0,0,216,186,
-        1,0,0,0,216,189,1,0,0,0,216,192,1,0,0,0,216,195,1,0,0,0,216,201,
-        1,0,0,0,216,204,1,0,0,0,216,213,1,0,0,0,217,220,1,0,0,0,218,216,
-        1,0,0,0,218,219,1,0,0,0,219,17,1,0,0,0,220,218,1,0,0,0,221,222,7,
-        4,0,0,222,19,1,0,0,0,223,228,3,16,8,0,224,225,5,37,0,0,225,227,3,
-        16,8,0,226,224,1,0,0,0,227,230,1,0,0,0,228,226,1,0,0,0,228,229,1,
-        0,0,0,229,21,1,0,0,0,230,228,1,0,0,0,231,283,5,38,0,0,232,233,3,
-        16,8,0,233,234,5,38,0,0,234,283,1,0,0,0,235,236,3,12,6,0,236,237,
-        3,24,12,0,237,238,5,38,0,0,238,283,1,0,0,0,239,240,3,12,6,0,240,
-        241,3,24,12,0,241,242,5,21,0,0,242,243,3,16,8,0,243,244,5,38,0,0,
-        244,283,1,0,0,0,245,246,5,7,0,0,246,247,5,39,0,0,247,248,3,16,8,
-        0,248,249,5,40,0,0,249,252,3,22,11,0,250,251,5,3,0,0,251,253,3,22,
-        11,0,252,250,1,0,0,0,252,253,1,0,0,0,253,283,1,0,0,0,254,255,5,6,
-        0,0,255,257,5,39,0,0,256,258,3,16,8,0,257,256,1,0,0,0,257,258,1,
-        0,0,0,258,259,1,0,0,0,259,261,5,38,0,0,260,262,3,16,8,0,261,260,
-        1,0,0,0,261,262,1,0,0,0,262,263,1,0,0,0,263,265,5,38,0,0,264,266,
-        3,16,8,0,265,264,1,0,0,0,265,266,1,0,0,0,266,267,1,0,0,0,267,268,
-        5,40,0,0,268,283,3,22,11,0,269,273,5,41,0,0,270,272,3,22,11,0,271,
-        270,1,0,0,0,272,275,1,0,0,0,273,271,1,0,0,0,273,274,1,0,0,0,274,
-        276,1,0,0,0,275,273,1,0,0,0,276,283,5,42,0,0,277,279,5,13,0,0,278,
-        280,3,16,8,0,279,278,1,0,0,0,279,280,1,0,0,0,280,281,1,0,0,0,281,
-        283,5,38,0,0,282,231,1,0,0,0,282,232,1,0,0,0,282,235,1,0,0,0,282,
-        239,1,0,0,0,282,245,1,0,0,0,282,254,1,0,0,0,282,269,1,0,0,0,282,
-        277,1,0,0,0,283,23,1,0,0,0,284,288,7,5,0,0,285,287,7,6,0,0,286,285,
-        1,0,0,0,287,290,1,0,0,0,288,286,1,0,0,0,288,289,1,0,0,0,289,25,1,
-        0,0,0,290,288,1,0,0,0,291,300,5,48,0,0,292,296,5,49,0,0,293,295,
-        5,46,0,0,294,293,1,0,0,0,295,298,1,0,0,0,296,294,1,0,0,0,296,297,
-        1,0,0,0,297,300,1,0,0,0,298,296,1,0,0,0,299,291,1,0,0,0,299,292,
-        1,0,0,0,300,27,1,0,0,0,301,302,5,50,0,0,302,29,1,0,0,0,29,33,43,
-        49,60,65,72,79,84,91,104,110,129,151,158,175,209,216,218,228,252,
-        257,261,265,273,279,282,288,296,299
+        1,11,1,11,1,11,1,11,1,11,1,11,3,11,245,8,11,1,11,1,11,3,11,249,8,
+        11,1,11,1,11,3,11,253,8,11,1,11,1,11,1,11,1,11,5,11,259,8,11,10,
+        11,12,11,262,9,11,1,11,1,11,1,11,3,11,267,8,11,1,11,3,11,270,8,11,
+        1,12,1,12,5,12,274,8,12,10,12,12,12,277,9,12,1,13,1,13,1,13,5,13,
+        282,8,13,10,13,12,13,285,9,13,3,13,287,8,13,1,13,0,1,16,14,0,2,4,
+        6,8,10,12,14,16,18,20,22,24,26,0,3,2,0,27,27,29,40,2,0,45,45,47,
+        47,1,0,45,47,326,0,31,1,0,0,0,2,37,1,0,0,0,4,58,1,0,0,0,6,60,1,0,
+        0,0,8,77,1,0,0,0,10,102,1,0,0,0,12,107,1,0,0,0,14,109,1,0,0,0,16,
+        172,1,0,0,0,18,204,1,0,0,0,20,211,1,0,0,0,22,269,1,0,0,0,24,271,
+        1,0,0,0,26,286,1,0,0,0,28,30,3,2,1,0,29,28,1,0,0,0,30,33,1,0,0,0,
+        31,29,1,0,0,0,31,32,1,0,0,0,32,34,1,0,0,0,33,31,1,0,0,0,34,35,3,
+        14,7,0,35,36,5,0,0,1,36,1,1,0,0,0,37,38,5,1,0,0,38,41,3,24,12,0,
+        39,40,5,2,0,0,40,42,3,24,12,0,41,39,1,0,0,0,41,42,1,0,0,0,42,43,
+        1,0,0,0,43,47,5,3,0,0,44,46,3,4,2,0,45,44,1,0,0,0,46,49,1,0,0,0,
+        47,45,1,0,0,0,47,48,1,0,0,0,48,50,1,0,0,0,49,47,1,0,0,0,50,51,5,
+        4,0,0,51,3,1,0,0,0,52,53,3,12,6,0,53,54,3,24,12,0,54,55,5,5,0,0,
+        55,59,1,0,0,0,56,59,3,6,3,0,57,59,3,8,4,0,58,52,1,0,0,0,58,56,1,
+        0,0,0,58,57,1,0,0,0,59,5,1,0,0,0,60,61,3,24,12,0,61,63,5,6,0,0,62,
+        64,3,10,5,0,63,62,1,0,0,0,63,64,1,0,0,0,64,65,1,0,0,0,65,66,5,7,
+        0,0,66,70,5,3,0,0,67,69,3,22,11,0,68,67,1,0,0,0,69,72,1,0,0,0,70,
+        68,1,0,0,0,70,71,1,0,0,0,71,73,1,0,0,0,72,70,1,0,0,0,73,74,5,4,0,
+        0,74,7,1,0,0,0,75,78,3,12,6,0,76,78,5,8,0,0,77,75,1,0,0,0,77,76,
+        1,0,0,0,78,79,1,0,0,0,79,80,3,24,12,0,80,82,5,6,0,0,81,83,3,10,5,
+        0,82,81,1,0,0,0,82,83,1,0,0,0,83,84,1,0,0,0,84,85,5,7,0,0,85,89,
+        5,3,0,0,86,88,3,22,11,0,87,86,1,0,0,0,88,91,1,0,0,0,89,87,1,0,0,
+        0,89,90,1,0,0,0,90,92,1,0,0,0,91,89,1,0,0,0,92,93,5,4,0,0,93,9,1,
+        0,0,0,94,95,3,12,6,0,95,96,3,24,12,0,96,103,1,0,0,0,97,98,3,12,6,
+        0,98,99,3,24,12,0,99,100,5,9,0,0,100,101,3,10,5,0,101,103,1,0,0,
+        0,102,94,1,0,0,0,102,97,1,0,0,0,103,11,1,0,0,0,104,108,5,10,0,0,
+        105,108,5,11,0,0,106,108,3,24,12,0,107,104,1,0,0,0,107,105,1,0,0,
+        0,107,106,1,0,0,0,108,13,1,0,0,0,109,110,5,1,0,0,110,111,5,12,0,
+        0,111,112,5,3,0,0,112,113,5,13,0,0,113,114,5,14,0,0,114,115,5,8,
+        0,0,115,116,5,15,0,0,116,117,5,6,0,0,117,118,5,16,0,0,118,119,3,
+        24,12,0,119,120,5,17,0,0,120,121,5,18,0,0,121,122,5,7,0,0,122,126,
+        5,3,0,0,123,125,3,22,11,0,124,123,1,0,0,0,125,128,1,0,0,0,126,124,
+        1,0,0,0,126,127,1,0,0,0,127,129,1,0,0,0,128,126,1,0,0,0,129,130,
+        5,4,0,0,130,131,5,4,0,0,131,15,1,0,0,0,132,133,6,8,-1,0,133,173,
+        3,26,13,0,134,173,5,50,0,0,135,173,5,19,0,0,136,173,5,20,0,0,137,
+        173,5,21,0,0,138,173,5,22,0,0,139,140,5,6,0,0,140,141,3,16,8,0,141,
+        142,5,7,0,0,142,173,1,0,0,0,143,173,3,24,12,0,144,145,3,24,12,0,
+        145,146,5,24,0,0,146,147,3,16,8,10,147,173,1,0,0,0,148,149,3,24,
+        12,0,149,151,5,6,0,0,150,152,3,20,10,0,151,150,1,0,0,0,151,152,1,
+        0,0,0,152,153,1,0,0,0,153,154,5,7,0,0,154,173,1,0,0,0,155,156,5,
+        25,0,0,156,157,3,24,12,0,157,159,5,6,0,0,158,160,3,20,10,0,159,158,
+        1,0,0,0,159,160,1,0,0,0,160,161,1,0,0,0,161,162,5,7,0,0,162,173,
+        1,0,0,0,163,164,5,26,0,0,164,173,3,16,8,5,165,166,5,27,0,0,166,173,
+        3,16,8,4,167,168,5,6,0,0,168,169,3,12,6,0,169,170,5,7,0,0,170,171,
+        3,16,8,2,171,173,1,0,0,0,172,132,1,0,0,0,172,134,1,0,0,0,172,135,
+        1,0,0,0,172,136,1,0,0,0,172,137,1,0,0,0,172,138,1,0,0,0,172,139,
+        1,0,0,0,172,143,1,0,0,0,172,144,1,0,0,0,172,148,1,0,0,0,172,155,
+        1,0,0,0,172,163,1,0,0,0,172,165,1,0,0,0,172,167,1,0,0,0,173,201,
+        1,0,0,0,174,175,10,9,0,0,175,176,5,23,0,0,176,177,3,24,12,0,177,
+        178,5,24,0,0,178,179,3,16,8,10,179,200,1,0,0,0,180,181,10,3,0,0,
+        181,182,3,18,9,0,182,183,3,16,8,4,183,200,1,0,0,0,184,185,10,11,
+        0,0,185,186,5,23,0,0,186,200,3,24,12,0,187,188,10,7,0,0,188,189,
+        5,23,0,0,189,190,3,24,12,0,190,192,5,6,0,0,191,193,3,20,10,0,192,
+        191,1,0,0,0,192,193,1,0,0,0,193,194,1,0,0,0,194,195,5,7,0,0,195,
+        200,1,0,0,0,196,197,10,1,0,0,197,198,5,28,0,0,198,200,3,12,6,0,199,
+        174,1,0,0,0,199,180,1,0,0,0,199,184,1,0,0,0,199,187,1,0,0,0,199,
+        196,1,0,0,0,200,203,1,0,0,0,201,199,1,0,0,0,201,202,1,0,0,0,202,
+        17,1,0,0,0,203,201,1,0,0,0,204,205,7,0,0,0,205,19,1,0,0,0,206,212,
+        3,16,8,0,207,208,3,16,8,0,208,209,5,9,0,0,209,210,3,16,8,0,210,212,
+        1,0,0,0,211,206,1,0,0,0,211,207,1,0,0,0,212,21,1,0,0,0,213,270,5,
+        5,0,0,214,215,3,16,8,0,215,216,5,5,0,0,216,270,1,0,0,0,217,218,3,
+        12,6,0,218,219,3,24,12,0,219,220,5,5,0,0,220,270,1,0,0,0,221,222,
+        3,12,6,0,222,223,3,24,12,0,223,224,5,24,0,0,224,225,3,16,8,0,225,
+        226,5,5,0,0,226,270,1,0,0,0,227,228,5,41,0,0,228,229,5,6,0,0,229,
+        230,3,16,8,0,230,231,5,7,0,0,231,232,3,22,11,0,232,270,1,0,0,0,233,
+        234,5,41,0,0,234,235,5,6,0,0,235,236,3,16,8,0,236,237,5,7,0,0,237,
+        238,3,22,11,0,238,239,5,42,0,0,239,240,3,22,11,0,240,270,1,0,0,0,
+        241,242,5,43,0,0,242,244,5,6,0,0,243,245,3,16,8,0,244,243,1,0,0,
+        0,244,245,1,0,0,0,245,246,1,0,0,0,246,248,5,5,0,0,247,249,3,16,8,
+        0,248,247,1,0,0,0,248,249,1,0,0,0,249,250,1,0,0,0,250,252,5,5,0,
+        0,251,253,3,16,8,0,252,251,1,0,0,0,252,253,1,0,0,0,253,254,1,0,0,
+        0,254,255,5,7,0,0,255,270,3,22,11,0,256,260,5,3,0,0,257,259,3,22,
+        11,0,258,257,1,0,0,0,259,262,1,0,0,0,260,258,1,0,0,0,260,261,1,0,
+        0,0,261,263,1,0,0,0,262,260,1,0,0,0,263,270,5,4,0,0,264,266,5,44,
+        0,0,265,267,3,16,8,0,266,265,1,0,0,0,266,267,1,0,0,0,267,268,1,0,
+        0,0,268,270,5,5,0,0,269,213,1,0,0,0,269,214,1,0,0,0,269,217,1,0,
+        0,0,269,221,1,0,0,0,269,227,1,0,0,0,269,233,1,0,0,0,269,241,1,0,
+        0,0,269,256,1,0,0,0,269,264,1,0,0,0,270,23,1,0,0,0,271,275,7,1,0,
+        0,272,274,7,2,0,0,273,272,1,0,0,0,274,277,1,0,0,0,275,273,1,0,0,
+        0,275,276,1,0,0,0,276,25,1,0,0,0,277,275,1,0,0,0,278,287,5,48,0,
+        0,279,283,5,49,0,0,280,282,5,46,0,0,281,280,1,0,0,0,282,285,1,0,
+        0,0,283,281,1,0,0,0,283,284,1,0,0,0,284,287,1,0,0,0,285,283,1,0,
+        0,0,286,278,1,0,0,0,286,279,1,0,0,0,287,27,1,0,0,0,28,31,41,47,58,
+        63,70,77,82,89,102,107,126,151,159,172,192,199,201,211,244,248,252,
+        260,266,269,275,283,286
     ]
 
 class juraParser ( Parser ):
@@ -134,25 +127,29 @@ class juraParser ( Parser ):
 
     sharedContextCache = PredictionContextCache()
 
-    literalNames = [ "<INVALID>", "'boolean'", "'class'", "'else'", "'extends'", 
-                     "'false'", "'for'", "'if'", "'instanceof'", "'int'", 
-                     "'new'", "'null'", "'public'", "'return'", "'static'", 
-                     "'this'", "'true'", "'void'", "'Main'", "'main'", "'String'", 
-                     "'='", "'=='", "'!='", "'<'", "'<='", "'>'", "'>='", 
-                     "'+'", "'-'", "'*'", "'/'", "'%'", "'&&'", "'||'", 
-                     "'!'", "'.'", "','", "';'", "'('", "')'", "'{'", "'}'", 
-                     "'['", "']'", "'_'", "<INVALID>", "<INVALID>", "'0'" ]
+    literalNames = [ "<INVALID>", "'class'", "'extends'", "'{'", "'}'", 
+                     "';'", "'('", "')'", "'void'", "','", "'boolean'", 
+                     "'int'", "'Main'", "'public'", "'static'", "'main'", 
+                     "'String'", "'['", "']'", "'true'", "'false'", "'this'", 
+                     "'null'", "'.'", "'='", "'new'", "'!'", "'-'", "'instanceof'", 
+                     "'=='", "'!='", "'<'", "'<='", "'>'", "'>='", "'+'", 
+                     "'*'", "'/'", "'%'", "'&&'", "'||'", "'if'", "'else'", 
+                     "'for'", "'return'", "'_'", "<INVALID>", "<INVALID>", 
+                     "'0'" ]
 
-    symbolicNames = [ "<INVALID>", "BOOLEAN", "CLASS", "ELSE", "EXTENDS", 
-                      "FALSE", "FOR", "IF", "INSTANCEOF", "INT", "NEW", 
-                      "NULL", "PUBLIC", "RETURN", "STATIC", "THIS", "TRUE", 
-                      "VOID", "MAIN", "MAIN_METHOD", "STRING_TYPE", "ASSIGN", 
-                      "EQ", "NE", "LT", "LE", "GT", "GE", "PLUS", "MINUS", 
-                      "MULT", "DIV", "MOD", "AND", "OR", "NOT", "DOT", "COMMA", 
-                      "SEMICOLON", "LPAREN", "RPAREN", "LBRACE", "RBRACE", 
-                      "LBRACK", "RBRACK", "UNDERSCORE", "DIGIT", "ALPHA", 
-                      "ZERO", "ONE_TO_NINE", "STRING", "WS", "COMMENT", 
-                      "BLOCK_COMMENT" ]
+    symbolicNames = [ "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
+                      "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
+                      "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
+                      "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
+                      "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
+                      "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
+                      "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
+                      "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
+                      "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
+                      "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
+                      "<INVALID>", "<INVALID>", "<INVALID>", "<INVALID>", 
+                      "<INVALID>", "UNDERSCORE", "DIGIT", "ALPHA", "ZERO", 
+                      "ONE_TO_NINE", "STRING", "WS", "COMMENT", "BLOCK_COMMENT" ]
 
     RULE_file = 0
     RULE_class = 1
@@ -168,57 +165,56 @@ class juraParser ( Parser ):
     RULE_stmt = 11
     RULE_ident = 12
     RULE_integer = 13
-    RULE_string = 14
 
     ruleNames =  [ "file", "class", "decl", "constructor", "method", "params", 
                    "type", "class_Main", "expr", "binop", "lexpr", "stmt", 
-                   "ident", "integer", "string" ]
+                   "ident", "integer" ]
 
     EOF = Token.EOF
-    BOOLEAN=1
-    CLASS=2
-    ELSE=3
-    EXTENDS=4
-    FALSE=5
-    FOR=6
-    IF=7
-    INSTANCEOF=8
-    INT=9
-    NEW=10
-    NULL=11
-    PUBLIC=12
-    RETURN=13
-    STATIC=14
-    THIS=15
-    TRUE=16
-    VOID=17
-    MAIN=18
-    MAIN_METHOD=19
-    STRING_TYPE=20
-    ASSIGN=21
-    EQ=22
-    NE=23
-    LT=24
-    LE=25
-    GT=26
-    GE=27
-    PLUS=28
-    MINUS=29
-    MULT=30
-    DIV=31
-    MOD=32
-    AND=33
-    OR=34
-    NOT=35
-    DOT=36
-    COMMA=37
-    SEMICOLON=38
-    LPAREN=39
-    RPAREN=40
-    LBRACE=41
-    RBRACE=42
-    LBRACK=43
-    RBRACK=44
+    T__0=1
+    T__1=2
+    T__2=3
+    T__3=4
+    T__4=5
+    T__5=6
+    T__6=7
+    T__7=8
+    T__8=9
+    T__9=10
+    T__10=11
+    T__11=12
+    T__12=13
+    T__13=14
+    T__14=15
+    T__15=16
+    T__16=17
+    T__17=18
+    T__18=19
+    T__19=20
+    T__20=21
+    T__21=22
+    T__22=23
+    T__23=24
+    T__24=25
+    T__25=26
+    T__26=27
+    T__27=28
+    T__28=29
+    T__29=30
+    T__30=31
+    T__31=32
+    T__32=33
+    T__33=34
+    T__34=35
+    T__35=36
+    T__36=37
+    T__37=38
+    T__38=39
+    T__39=40
+    T__40=41
+    T__41=42
+    T__42=43
+    T__43=44
     UNDERSCORE=45
     DIGIT=46
     ALPHA=47
@@ -279,20 +275,20 @@ class juraParser ( Parser ):
         self.enterRule(localctx, 0, self.RULE_file)
         try:
             self.enterOuterAlt(localctx, 1)
-            self.state = 33
+            self.state = 31
             self._errHandler.sync(self)
             _alt = self._interp.adaptivePredict(self._input,0,self._ctx)
             while _alt!=2 and _alt!=ATN.INVALID_ALT_NUMBER:
                 if _alt==1:
-                    self.state = 30
+                    self.state = 28
                     self.class_() 
-                self.state = 35
+                self.state = 33
                 self._errHandler.sync(self)
                 _alt = self._interp.adaptivePredict(self._input,0,self._ctx)
 
-            self.state = 36
+            self.state = 34
             self.class_Main()
-            self.state = 37
+            self.state = 35
             self.match(juraParser.EOF)
         except RecognitionException as re:
             localctx.exception = re
@@ -310,24 +306,12 @@ class juraParser ( Parser ):
             super().__init__(parent, invokingState)
             self.parser = parser
 
-        def CLASS(self):
-            return self.getToken(juraParser.CLASS, 0)
-
         def ident(self, i:int=None):
             if i is None:
                 return self.getTypedRuleContexts(juraParser.IdentContext)
             else:
                 return self.getTypedRuleContext(juraParser.IdentContext,i)
 
-
-        def LBRACE(self):
-            return self.getToken(juraParser.LBRACE, 0)
-
-        def RBRACE(self):
-            return self.getToken(juraParser.RBRACE, 0)
-
-        def EXTENDS(self):
-            return self.getToken(juraParser.EXTENDS, 0)
 
         def decl(self, i:int=None):
             if i is None:
@@ -357,34 +341,34 @@ class juraParser ( Parser ):
         self._la = 0 # Token type
         try:
             self.enterOuterAlt(localctx, 1)
-            self.state = 39
-            self.match(juraParser.CLASS)
-            self.state = 40
+            self.state = 37
+            self.match(juraParser.T__0)
+            self.state = 38
             self.ident()
-            self.state = 43
+            self.state = 41
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if _la==4:
-                self.state = 41
-                self.match(juraParser.EXTENDS)
-                self.state = 42
+            if _la==2:
+                self.state = 39
+                self.match(juraParser.T__1)
+                self.state = 40
                 self.ident()
 
 
-            self.state = 45
-            self.match(juraParser.LBRACE)
-            self.state = 49
+            self.state = 43
+            self.match(juraParser.T__2)
+            self.state = 47
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            while (((_la) & ~0x3f) == 0 and ((1 << _la) & 175921860575746) != 0):
-                self.state = 46
+            while (((_la) & ~0x3f) == 0 and ((1 << _la) & 175921860447488) != 0):
+                self.state = 44
                 self.decl()
-                self.state = 51
+                self.state = 49
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
 
-            self.state = 52
-            self.match(juraParser.RBRACE)
+            self.state = 50
+            self.match(juraParser.T__3)
         except RecognitionException as re:
             localctx.exception = re
             self._errHandler.reportError(self, re)
@@ -408,9 +392,6 @@ class juraParser ( Parser ):
         def ident(self):
             return self.getTypedRuleContext(juraParser.IdentContext,0)
 
-
-        def SEMICOLON(self):
-            return self.getToken(juraParser.SEMICOLON, 0)
 
         def constructor(self):
             return self.getTypedRuleContext(juraParser.ConstructorContext,0)
@@ -439,28 +420,28 @@ class juraParser ( Parser ):
         localctx = juraParser.DeclContext(self, self._ctx, self.state)
         self.enterRule(localctx, 4, self.RULE_decl)
         try:
-            self.state = 60
+            self.state = 58
             self._errHandler.sync(self)
             la_ = self._interp.adaptivePredict(self._input,3,self._ctx)
             if la_ == 1:
                 self.enterOuterAlt(localctx, 1)
-                self.state = 54
+                self.state = 52
                 self.type_()
-                self.state = 55
+                self.state = 53
                 self.ident()
-                self.state = 56
-                self.match(juraParser.SEMICOLON)
+                self.state = 54
+                self.match(juraParser.T__4)
                 pass
 
             elif la_ == 2:
                 self.enterOuterAlt(localctx, 2)
-                self.state = 58
+                self.state = 56
                 self.constructor()
                 pass
 
             elif la_ == 3:
                 self.enterOuterAlt(localctx, 3)
-                self.state = 59
+                self.state = 57
                 self.method()
                 pass
 
@@ -484,18 +465,6 @@ class juraParser ( Parser ):
         def ident(self):
             return self.getTypedRuleContext(juraParser.IdentContext,0)
 
-
-        def LPAREN(self):
-            return self.getToken(juraParser.LPAREN, 0)
-
-        def RPAREN(self):
-            return self.getToken(juraParser.RPAREN, 0)
-
-        def LBRACE(self):
-            return self.getToken(juraParser.LBRACE, 0)
-
-        def RBRACE(self):
-            return self.getToken(juraParser.RBRACE, 0)
 
         def params(self):
             return self.getTypedRuleContext(juraParser.ParamsContext,0)
@@ -529,34 +498,34 @@ class juraParser ( Parser ):
         self._la = 0 # Token type
         try:
             self.enterOuterAlt(localctx, 1)
-            self.state = 62
+            self.state = 60
             self.ident()
+            self.state = 61
+            self.match(juraParser.T__5)
             self.state = 63
-            self.match(juraParser.LPAREN)
-            self.state = 65
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if (((_la) & ~0x3f) == 0 and ((1 << _la) & 175921860444674) != 0):
-                self.state = 64
+            if (((_la) & ~0x3f) == 0 and ((1 << _la) & 175921860447232) != 0):
+                self.state = 62
                 self.params()
 
 
-            self.state = 67
-            self.match(juraParser.RPAREN)
-            self.state = 68
-            self.match(juraParser.LBRACE)
-            self.state = 72
+            self.state = 65
+            self.match(juraParser.T__6)
+            self.state = 66
+            self.match(juraParser.T__2)
+            self.state = 70
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            while (((_la) & ~0x3f) == 0 and ((1 << _la) & 2149305251114722) != 0):
-                self.state = 69
+            while (((_la) & ~0x3f) == 0 and ((1 << _la) & 2174834242489448) != 0):
+                self.state = 67
                 self.stmt()
-                self.state = 74
+                self.state = 72
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
 
-            self.state = 75
-            self.match(juraParser.RBRACE)
+            self.state = 73
+            self.match(juraParser.T__3)
         except RecognitionException as re:
             localctx.exception = re
             self._errHandler.reportError(self, re)
@@ -577,24 +546,9 @@ class juraParser ( Parser ):
             return self.getTypedRuleContext(juraParser.IdentContext,0)
 
 
-        def LPAREN(self):
-            return self.getToken(juraParser.LPAREN, 0)
-
-        def RPAREN(self):
-            return self.getToken(juraParser.RPAREN, 0)
-
-        def LBRACE(self):
-            return self.getToken(juraParser.LBRACE, 0)
-
-        def RBRACE(self):
-            return self.getToken(juraParser.RBRACE, 0)
-
         def type_(self):
             return self.getTypedRuleContext(juraParser.TypeContext,0)
 
-
-        def VOID(self):
-            return self.getToken(juraParser.VOID, 0)
 
         def params(self):
             return self.getTypedRuleContext(juraParser.ParamsContext,0)
@@ -628,48 +582,48 @@ class juraParser ( Parser ):
         self._la = 0 # Token type
         try:
             self.enterOuterAlt(localctx, 1)
-            self.state = 79
+            self.state = 77
             self._errHandler.sync(self)
             token = self._input.LA(1)
-            if token in [1, 9, 45, 47]:
-                self.state = 77
+            if token in [10, 11, 45, 47]:
+                self.state = 75
                 self.type_()
                 pass
-            elif token in [17]:
-                self.state = 78
-                self.match(juraParser.VOID)
+            elif token in [8]:
+                self.state = 76
+                self.match(juraParser.T__7)
                 pass
             else:
                 raise NoViableAltException(self)
 
-            self.state = 81
+            self.state = 79
             self.ident()
+            self.state = 80
+            self.match(juraParser.T__5)
             self.state = 82
-            self.match(juraParser.LPAREN)
-            self.state = 84
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            if (((_la) & ~0x3f) == 0 and ((1 << _la) & 175921860444674) != 0):
-                self.state = 83
+            if (((_la) & ~0x3f) == 0 and ((1 << _la) & 175921860447232) != 0):
+                self.state = 81
                 self.params()
 
 
-            self.state = 86
-            self.match(juraParser.RPAREN)
-            self.state = 87
-            self.match(juraParser.LBRACE)
-            self.state = 91
+            self.state = 84
+            self.match(juraParser.T__6)
+            self.state = 85
+            self.match(juraParser.T__2)
+            self.state = 89
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            while (((_la) & ~0x3f) == 0 and ((1 << _la) & 2149305251114722) != 0):
-                self.state = 88
+            while (((_la) & ~0x3f) == 0 and ((1 << _la) & 2174834242489448) != 0):
+                self.state = 86
                 self.stmt()
-                self.state = 93
+                self.state = 91
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
 
-            self.state = 94
-            self.match(juraParser.RBRACE)
+            self.state = 92
+            self.match(juraParser.T__3)
         except RecognitionException as re:
             localctx.exception = re
             self._errHandler.reportError(self, re)
@@ -686,25 +640,17 @@ class juraParser ( Parser ):
             super().__init__(parent, invokingState)
             self.parser = parser
 
-        def type_(self, i:int=None):
-            if i is None:
-                return self.getTypedRuleContexts(juraParser.TypeContext)
-            else:
-                return self.getTypedRuleContext(juraParser.TypeContext,i)
+        def type_(self):
+            return self.getTypedRuleContext(juraParser.TypeContext,0)
 
 
-        def ident(self, i:int=None):
-            if i is None:
-                return self.getTypedRuleContexts(juraParser.IdentContext)
-            else:
-                return self.getTypedRuleContext(juraParser.IdentContext,i)
+        def ident(self):
+            return self.getTypedRuleContext(juraParser.IdentContext,0)
 
 
-        def COMMA(self, i:int=None):
-            if i is None:
-                return self.getTokens(juraParser.COMMA)
-            else:
-                return self.getToken(juraParser.COMMA, i)
+        def params(self):
+            return self.getTypedRuleContext(juraParser.ParamsContext,0)
+
 
         def getRuleIndex(self):
             return juraParser.RULE_params
@@ -724,26 +670,30 @@ class juraParser ( Parser ):
 
         localctx = juraParser.ParamsContext(self, self._ctx, self.state)
         self.enterRule(localctx, 10, self.RULE_params)
-        self._la = 0 # Token type
         try:
-            self.enterOuterAlt(localctx, 1)
-            self.state = 96
-            self.type_()
-            self.state = 97
-            self.ident()
-            self.state = 104
+            self.state = 102
             self._errHandler.sync(self)
-            _la = self._input.LA(1)
-            while _la==37:
-                self.state = 98
-                self.match(juraParser.COMMA)
-                self.state = 99
+            la_ = self._interp.adaptivePredict(self._input,9,self._ctx)
+            if la_ == 1:
+                self.enterOuterAlt(localctx, 1)
+                self.state = 94
                 self.type_()
-                self.state = 100
+                self.state = 95
                 self.ident()
-                self.state = 106
-                self._errHandler.sync(self)
-                _la = self._input.LA(1)
+                pass
+
+            elif la_ == 2:
+                self.enterOuterAlt(localctx, 2)
+                self.state = 97
+                self.type_()
+                self.state = 98
+                self.ident()
+                self.state = 99
+                self.match(juraParser.T__8)
+                self.state = 100
+                self.params()
+                pass
+
 
         except RecognitionException as re:
             localctx.exception = re
@@ -760,12 +710,6 @@ class juraParser ( Parser ):
         def __init__(self, parser, parent:ParserRuleContext=None, invokingState:int=-1):
             super().__init__(parent, invokingState)
             self.parser = parser
-
-        def BOOLEAN(self):
-            return self.getToken(juraParser.BOOLEAN, 0)
-
-        def INT(self):
-            return self.getToken(juraParser.INT, 0)
 
         def ident(self):
             return self.getTypedRuleContext(juraParser.IdentContext,0)
@@ -790,22 +734,22 @@ class juraParser ( Parser ):
         localctx = juraParser.TypeContext(self, self._ctx, self.state)
         self.enterRule(localctx, 12, self.RULE_type)
         try:
-            self.state = 110
+            self.state = 107
             self._errHandler.sync(self)
             token = self._input.LA(1)
-            if token in [1]:
+            if token in [10]:
                 self.enterOuterAlt(localctx, 1)
-                self.state = 107
-                self.match(juraParser.BOOLEAN)
+                self.state = 104
+                self.match(juraParser.T__9)
                 pass
-            elif token in [9]:
+            elif token in [11]:
                 self.enterOuterAlt(localctx, 2)
-                self.state = 108
-                self.match(juraParser.INT)
+                self.state = 105
+                self.match(juraParser.T__10)
                 pass
             elif token in [45, 47]:
                 self.enterOuterAlt(localctx, 3)
-                self.state = 109
+                self.state = 106
                 self.ident()
                 pass
             else:
@@ -827,54 +771,9 @@ class juraParser ( Parser ):
             super().__init__(parent, invokingState)
             self.parser = parser
 
-        def CLASS(self):
-            return self.getToken(juraParser.CLASS, 0)
-
-        def MAIN(self):
-            return self.getToken(juraParser.MAIN, 0)
-
-        def LBRACE(self, i:int=None):
-            if i is None:
-                return self.getTokens(juraParser.LBRACE)
-            else:
-                return self.getToken(juraParser.LBRACE, i)
-
-        def PUBLIC(self):
-            return self.getToken(juraParser.PUBLIC, 0)
-
-        def STATIC(self):
-            return self.getToken(juraParser.STATIC, 0)
-
-        def VOID(self):
-            return self.getToken(juraParser.VOID, 0)
-
-        def MAIN_METHOD(self):
-            return self.getToken(juraParser.MAIN_METHOD, 0)
-
-        def LPAREN(self):
-            return self.getToken(juraParser.LPAREN, 0)
-
-        def STRING_TYPE(self):
-            return self.getToken(juraParser.STRING_TYPE, 0)
-
         def ident(self):
             return self.getTypedRuleContext(juraParser.IdentContext,0)
 
-
-        def LBRACK(self):
-            return self.getToken(juraParser.LBRACK, 0)
-
-        def RBRACK(self):
-            return self.getToken(juraParser.RBRACK, 0)
-
-        def RPAREN(self):
-            return self.getToken(juraParser.RPAREN, 0)
-
-        def RBRACE(self, i:int=None):
-            if i is None:
-                return self.getTokens(juraParser.RBRACE)
-            else:
-                return self.getToken(juraParser.RBRACE, i)
 
         def stmt(self, i:int=None):
             if i is None:
@@ -904,48 +803,48 @@ class juraParser ( Parser ):
         self._la = 0 # Token type
         try:
             self.enterOuterAlt(localctx, 1)
+            self.state = 109
+            self.match(juraParser.T__0)
+            self.state = 110
+            self.match(juraParser.T__11)
+            self.state = 111
+            self.match(juraParser.T__2)
             self.state = 112
-            self.match(juraParser.CLASS)
+            self.match(juraParser.T__12)
             self.state = 113
-            self.match(juraParser.MAIN)
+            self.match(juraParser.T__13)
             self.state = 114
-            self.match(juraParser.LBRACE)
+            self.match(juraParser.T__7)
             self.state = 115
-            self.match(juraParser.PUBLIC)
+            self.match(juraParser.T__14)
             self.state = 116
-            self.match(juraParser.STATIC)
+            self.match(juraParser.T__5)
             self.state = 117
-            self.match(juraParser.VOID)
+            self.match(juraParser.T__15)
             self.state = 118
-            self.match(juraParser.MAIN_METHOD)
-            self.state = 119
-            self.match(juraParser.LPAREN)
-            self.state = 120
-            self.match(juraParser.STRING_TYPE)
-            self.state = 121
             self.ident()
+            self.state = 119
+            self.match(juraParser.T__16)
+            self.state = 120
+            self.match(juraParser.T__17)
+            self.state = 121
+            self.match(juraParser.T__6)
             self.state = 122
-            self.match(juraParser.LBRACK)
-            self.state = 123
-            self.match(juraParser.RBRACK)
-            self.state = 124
-            self.match(juraParser.RPAREN)
-            self.state = 125
-            self.match(juraParser.LBRACE)
-            self.state = 129
+            self.match(juraParser.T__2)
+            self.state = 126
             self._errHandler.sync(self)
             _la = self._input.LA(1)
-            while (((_la) & ~0x3f) == 0 and ((1 << _la) & 2149305251114722) != 0):
-                self.state = 126
+            while (((_la) & ~0x3f) == 0 and ((1 << _la) & 2174834242489448) != 0):
+                self.state = 123
                 self.stmt()
-                self.state = 131
+                self.state = 128
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
 
-            self.state = 132
-            self.match(juraParser.RBRACE)
-            self.state = 133
-            self.match(juraParser.RBRACE)
+            self.state = 129
+            self.match(juraParser.T__3)
+            self.state = 130
+            self.match(juraParser.T__3)
         except RecognitionException as re:
             localctx.exception = re
             self._errHandler.reportError(self, re)
@@ -971,39 +870,14 @@ class juraParser ( Parser ):
             super().copyFrom(ctx)
 
 
-    class AndExprContext(ExprContext):
-
-        def __init__(self, parser, ctx:ParserRuleContext): # actually a juraParser.ExprContext
-            super().__init__(parser)
-            self.copyFrom(ctx)
-
-        def expr(self, i:int=None):
-            if i is None:
-                return self.getTypedRuleContexts(juraParser.ExprContext)
-            else:
-                return self.getTypedRuleContext(juraParser.ExprContext,i)
-
-        def AND(self):
-            return self.getToken(juraParser.AND, 0)
-
-        def enterRule(self, listener:ParseTreeListener):
-            if hasattr( listener, "enterAndExpr" ):
-                listener.enterAndExpr(self)
-
-        def exitRule(self, listener:ParseTreeListener):
-            if hasattr( listener, "exitAndExpr" ):
-                listener.exitAndExpr(self)
-
-
     class StringExprContext(ExprContext):
 
         def __init__(self, parser, ctx:ParserRuleContext): # actually a juraParser.ExprContext
             super().__init__(parser)
             self.copyFrom(ctx)
 
-        def string(self):
-            return self.getTypedRuleContext(juraParser.StringContext,0)
-
+        def STRING(self):
+            return self.getToken(juraParser.STRING, 0)
 
         def enterRule(self, listener:ParseTreeListener):
             if hasattr( listener, "enterStringExpr" ):
@@ -1033,42 +907,12 @@ class juraParser ( Parser ):
                 listener.exitIdentExpr(self)
 
 
-    class MultDivModExprContext(ExprContext):
-
-        def __init__(self, parser, ctx:ParserRuleContext): # actually a juraParser.ExprContext
-            super().__init__(parser)
-            self.copyFrom(ctx)
-
-        def expr(self, i:int=None):
-            if i is None:
-                return self.getTypedRuleContexts(juraParser.ExprContext)
-            else:
-                return self.getTypedRuleContext(juraParser.ExprContext,i)
-
-        def MULT(self):
-            return self.getToken(juraParser.MULT, 0)
-        def DIV(self):
-            return self.getToken(juraParser.DIV, 0)
-        def MOD(self):
-            return self.getToken(juraParser.MOD, 0)
-
-        def enterRule(self, listener:ParseTreeListener):
-            if hasattr( listener, "enterMultDivModExpr" ):
-                listener.enterMultDivModExpr(self)
-
-        def exitRule(self, listener:ParseTreeListener):
-            if hasattr( listener, "exitMultDivModExpr" ):
-                listener.exitMultDivModExpr(self)
-
-
     class TrueExprContext(ExprContext):
 
         def __init__(self, parser, ctx:ParserRuleContext): # actually a juraParser.ExprContext
             super().__init__(parser)
             self.copyFrom(ctx)
 
-        def TRUE(self):
-            return self.getToken(juraParser.TRUE, 0)
 
         def enterRule(self, listener:ParseTreeListener):
             if hasattr( listener, "enterTrueExpr" ):
@@ -1088,15 +932,9 @@ class juraParser ( Parser ):
         def expr(self):
             return self.getTypedRuleContext(juraParser.ExprContext,0)
 
-        def DOT(self):
-            return self.getToken(juraParser.DOT, 0)
         def ident(self):
             return self.getTypedRuleContext(juraParser.IdentContext,0)
 
-        def LPAREN(self):
-            return self.getToken(juraParser.LPAREN, 0)
-        def RPAREN(self):
-            return self.getToken(juraParser.RPAREN, 0)
         def lexpr(self):
             return self.getTypedRuleContext(juraParser.LexprContext,0)
 
@@ -1110,33 +948,23 @@ class juraParser ( Parser ):
                 listener.exitObjectMethodCallExpr(self)
 
 
-    class FieldAssignExprContext(ExprContext):
+    class MinusThisExprContext(ExprContext):
 
         def __init__(self, parser, ctx:ParserRuleContext): # actually a juraParser.ExprContext
             super().__init__(parser)
             self.copyFrom(ctx)
 
-        def expr(self, i:int=None):
-            if i is None:
-                return self.getTypedRuleContexts(juraParser.ExprContext)
-            else:
-                return self.getTypedRuleContext(juraParser.ExprContext,i)
+        def expr(self):
+            return self.getTypedRuleContext(juraParser.ExprContext,0)
 
-        def DOT(self):
-            return self.getToken(juraParser.DOT, 0)
-        def ident(self):
-            return self.getTypedRuleContext(juraParser.IdentContext,0)
-
-        def ASSIGN(self):
-            return self.getToken(juraParser.ASSIGN, 0)
 
         def enterRule(self, listener:ParseTreeListener):
-            if hasattr( listener, "enterFieldAssignExpr" ):
-                listener.enterFieldAssignExpr(self)
+            if hasattr( listener, "enterMinusThisExpr" ):
+                listener.enterMinusThisExpr(self)
 
         def exitRule(self, listener:ParseTreeListener):
-            if hasattr( listener, "exitFieldAssignExpr" ):
-                listener.exitFieldAssignExpr(self)
+            if hasattr( listener, "exitMinusThisExpr" ):
+                listener.exitMinusThisExpr(self)
 
 
     class InstanceofExprContext(ExprContext):
@@ -1148,8 +976,6 @@ class juraParser ( Parser ):
         def expr(self):
             return self.getTypedRuleContext(juraParser.ExprContext,0)
 
-        def INSTANCEOF(self):
-            return self.getToken(juraParser.INSTANCEOF, 0)
         def type_(self):
             return self.getTypedRuleContext(juraParser.TypeContext,0)
 
@@ -1163,94 +989,12 @@ class juraParser ( Parser ):
                 listener.exitInstanceofExpr(self)
 
 
-    class PlusMinusExprContext(ExprContext):
-
-        def __init__(self, parser, ctx:ParserRuleContext): # actually a juraParser.ExprContext
-            super().__init__(parser)
-            self.copyFrom(ctx)
-
-        def expr(self, i:int=None):
-            if i is None:
-                return self.getTypedRuleContexts(juraParser.ExprContext)
-            else:
-                return self.getTypedRuleContext(juraParser.ExprContext,i)
-
-        def PLUS(self):
-            return self.getToken(juraParser.PLUS, 0)
-        def MINUS(self):
-            return self.getToken(juraParser.MINUS, 0)
-
-        def enterRule(self, listener:ParseTreeListener):
-            if hasattr( listener, "enterPlusMinusExpr" ):
-                listener.enterPlusMinusExpr(self)
-
-        def exitRule(self, listener:ParseTreeListener):
-            if hasattr( listener, "exitPlusMinusExpr" ):
-                listener.exitPlusMinusExpr(self)
-
-
-    class RelationalExprContext(ExprContext):
-
-        def __init__(self, parser, ctx:ParserRuleContext): # actually a juraParser.ExprContext
-            super().__init__(parser)
-            self.copyFrom(ctx)
-
-        def expr(self, i:int=None):
-            if i is None:
-                return self.getTypedRuleContexts(juraParser.ExprContext)
-            else:
-                return self.getTypedRuleContext(juraParser.ExprContext,i)
-
-        def LT(self):
-            return self.getToken(juraParser.LT, 0)
-        def LE(self):
-            return self.getToken(juraParser.LE, 0)
-        def GT(self):
-            return self.getToken(juraParser.GT, 0)
-        def GE(self):
-            return self.getToken(juraParser.GE, 0)
-
-        def enterRule(self, listener:ParseTreeListener):
-            if hasattr( listener, "enterRelationalExpr" ):
-                listener.enterRelationalExpr(self)
-
-        def exitRule(self, listener:ParseTreeListener):
-            if hasattr( listener, "exitRelationalExpr" ):
-                listener.exitRelationalExpr(self)
-
-
-    class OrExprContext(ExprContext):
-
-        def __init__(self, parser, ctx:ParserRuleContext): # actually a juraParser.ExprContext
-            super().__init__(parser)
-            self.copyFrom(ctx)
-
-        def expr(self, i:int=None):
-            if i is None:
-                return self.getTypedRuleContexts(juraParser.ExprContext)
-            else:
-                return self.getTypedRuleContext(juraParser.ExprContext,i)
-
-        def OR(self):
-            return self.getToken(juraParser.OR, 0)
-
-        def enterRule(self, listener:ParseTreeListener):
-            if hasattr( listener, "enterOrExpr" ):
-                listener.enterOrExpr(self)
-
-        def exitRule(self, listener:ParseTreeListener):
-            if hasattr( listener, "exitOrExpr" ):
-                listener.exitOrExpr(self)
-
-
     class FalseExprContext(ExprContext):
 
         def __init__(self, parser, ctx:ParserRuleContext): # actually a juraParser.ExprContext
             super().__init__(parser)
             self.copyFrom(ctx)
 
-        def FALSE(self):
-            return self.getToken(juraParser.FALSE, 0)
 
         def enterRule(self, listener:ParseTreeListener):
             if hasattr( listener, "enterFalseExpr" ):
@@ -1267,8 +1011,6 @@ class juraParser ( Parser ):
             super().__init__(parser)
             self.copyFrom(ctx)
 
-        def NULL(self):
-            return self.getToken(juraParser.NULL, 0)
 
         def enterRule(self, listener:ParseTreeListener):
             if hasattr( listener, "enterNullExpr" ):
@@ -1277,30 +1019,6 @@ class juraParser ( Parser ):
         def exitRule(self, listener:ParseTreeListener):
             if hasattr( listener, "exitNullExpr" ):
                 listener.exitNullExpr(self)
-
-
-    class AssignExprContext(ExprContext):
-
-        def __init__(self, parser, ctx:ParserRuleContext): # actually a juraParser.ExprContext
-            super().__init__(parser)
-            self.copyFrom(ctx)
-
-        def ident(self):
-            return self.getTypedRuleContext(juraParser.IdentContext,0)
-
-        def ASSIGN(self):
-            return self.getToken(juraParser.ASSIGN, 0)
-        def expr(self):
-            return self.getTypedRuleContext(juraParser.ExprContext,0)
-
-
-        def enterRule(self, listener:ParseTreeListener):
-            if hasattr( listener, "enterAssignExpr" ):
-                listener.enterAssignExpr(self)
-
-        def exitRule(self, listener:ParseTreeListener):
-            if hasattr( listener, "exitAssignExpr" ):
-                listener.exitAssignExpr(self)
 
 
     class IntegerExprContext(ExprContext):
@@ -1328,16 +1046,12 @@ class juraParser ( Parser ):
             super().__init__(parser)
             self.copyFrom(ctx)
 
-        def expr(self, i:int=None):
-            if i is None:
-                return self.getTypedRuleContexts(juraParser.ExprContext)
-            else:
-                return self.getTypedRuleContext(juraParser.ExprContext,i)
+        def ident(self):
+            return self.getTypedRuleContext(juraParser.IdentContext,0)
 
-        def EQ(self):
-            return self.getToken(juraParser.EQ, 0)
-        def NE(self):
-            return self.getToken(juraParser.NE, 0)
+        def expr(self):
+            return self.getTypedRuleContext(juraParser.ExprContext,0)
+
 
         def enterRule(self, listener:ParseTreeListener):
             if hasattr( listener, "enterEqualityExpr" ):
@@ -1348,21 +1062,40 @@ class juraParser ( Parser ):
                 listener.exitEqualityExpr(self)
 
 
+    class JECONNAISPASContext(ExprContext):
+
+        def __init__(self, parser, ctx:ParserRuleContext): # actually a juraParser.ExprContext
+            super().__init__(parser)
+            self.copyFrom(ctx)
+
+        def expr(self, i:int=None):
+            if i is None:
+                return self.getTypedRuleContexts(juraParser.ExprContext)
+            else:
+                return self.getTypedRuleContext(juraParser.ExprContext,i)
+
+        def ident(self):
+            return self.getTypedRuleContext(juraParser.IdentContext,0)
+
+
+        def enterRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "enterJECONNAISPAS" ):
+                listener.enterJECONNAISPAS(self)
+
+        def exitRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "exitJECONNAISPAS" ):
+                listener.exitJECONNAISPAS(self)
+
+
     class NewExprContext(ExprContext):
 
         def __init__(self, parser, ctx:ParserRuleContext): # actually a juraParser.ExprContext
             super().__init__(parser)
             self.copyFrom(ctx)
 
-        def NEW(self):
-            return self.getToken(juraParser.NEW, 0)
         def ident(self):
             return self.getTypedRuleContext(juraParser.IdentContext,0)
 
-        def LPAREN(self):
-            return self.getToken(juraParser.LPAREN, 0)
-        def RPAREN(self):
-            return self.getToken(juraParser.RPAREN, 0)
         def lexpr(self):
             return self.getTypedRuleContext(juraParser.LexprContext,0)
 
@@ -1382,13 +1115,9 @@ class juraParser ( Parser ):
             super().__init__(parser)
             self.copyFrom(ctx)
 
-        def LPAREN(self):
-            return self.getToken(juraParser.LPAREN, 0)
         def type_(self):
             return self.getTypedRuleContext(juraParser.TypeContext,0)
 
-        def RPAREN(self):
-            return self.getToken(juraParser.RPAREN, 0)
         def expr(self):
             return self.getTypedRuleContext(juraParser.ExprContext,0)
 
@@ -1411,8 +1140,6 @@ class juraParser ( Parser ):
         def expr(self):
             return self.getTypedRuleContext(juraParser.ExprContext,0)
 
-        def DOT(self):
-            return self.getToken(juraParser.DOT, 0)
         def ident(self):
             return self.getTypedRuleContext(juraParser.IdentContext,0)
 
@@ -1426,40 +1153,15 @@ class juraParser ( Parser ):
                 listener.exitFieldAccessExpr(self)
 
 
-    class NotExprContext(ExprContext):
-
-        def __init__(self, parser, ctx:ParserRuleContext): # actually a juraParser.ExprContext
-            super().__init__(parser)
-            self.copyFrom(ctx)
-
-        def NOT(self):
-            return self.getToken(juraParser.NOT, 0)
-        def expr(self):
-            return self.getTypedRuleContext(juraParser.ExprContext,0)
-
-
-        def enterRule(self, listener:ParseTreeListener):
-            if hasattr( listener, "enterNotExpr" ):
-                listener.enterNotExpr(self)
-
-        def exitRule(self, listener:ParseTreeListener):
-            if hasattr( listener, "exitNotExpr" ):
-                listener.exitNotExpr(self)
-
-
     class ParenExprContext(ExprContext):
 
         def __init__(self, parser, ctx:ParserRuleContext): # actually a juraParser.ExprContext
             super().__init__(parser)
             self.copyFrom(ctx)
 
-        def LPAREN(self):
-            return self.getToken(juraParser.LPAREN, 0)
         def expr(self):
             return self.getTypedRuleContext(juraParser.ExprContext,0)
 
-        def RPAREN(self):
-            return self.getToken(juraParser.RPAREN, 0)
 
         def enterRule(self, listener:ParseTreeListener):
             if hasattr( listener, "enterParenExpr" ):
@@ -1470,14 +1172,31 @@ class juraParser ( Parser ):
                 listener.exitParenExpr(self)
 
 
+    class NotThisExpressionContext(ExprContext):
+
+        def __init__(self, parser, ctx:ParserRuleContext): # actually a juraParser.ExprContext
+            super().__init__(parser)
+            self.copyFrom(ctx)
+
+        def expr(self):
+            return self.getTypedRuleContext(juraParser.ExprContext,0)
+
+
+        def enterRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "enterNotThisExpression" ):
+                listener.enterNotThisExpression(self)
+
+        def exitRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "exitNotThisExpression" ):
+                listener.exitNotThisExpression(self)
+
+
     class ThisExprContext(ExprContext):
 
         def __init__(self, parser, ctx:ParserRuleContext): # actually a juraParser.ExprContext
             super().__init__(parser)
             self.copyFrom(ctx)
 
-        def THIS(self):
-            return self.getToken(juraParser.THIS, 0)
 
         def enterRule(self, listener:ParseTreeListener):
             if hasattr( listener, "enterThisExpr" ):
@@ -1497,10 +1216,6 @@ class juraParser ( Parser ):
         def ident(self):
             return self.getTypedRuleContext(juraParser.IdentContext,0)
 
-        def LPAREN(self):
-            return self.getToken(juraParser.LPAREN, 0)
-        def RPAREN(self):
-            return self.getToken(juraParser.RPAREN, 0)
         def lexpr(self):
             return self.getTypedRuleContext(juraParser.LexprContext,0)
 
@@ -1514,25 +1229,29 @@ class juraParser ( Parser ):
                 listener.exitMethodCallExpr(self)
 
 
-    class UnaryMinusExprContext(ExprContext):
+    class BinopExprContext(ExprContext):
 
         def __init__(self, parser, ctx:ParserRuleContext): # actually a juraParser.ExprContext
             super().__init__(parser)
             self.copyFrom(ctx)
 
-        def MINUS(self):
-            return self.getToken(juraParser.MINUS, 0)
-        def expr(self):
-            return self.getTypedRuleContext(juraParser.ExprContext,0)
+        def expr(self, i:int=None):
+            if i is None:
+                return self.getTypedRuleContexts(juraParser.ExprContext)
+            else:
+                return self.getTypedRuleContext(juraParser.ExprContext,i)
+
+        def binop(self):
+            return self.getTypedRuleContext(juraParser.BinopContext,0)
 
 
         def enterRule(self, listener:ParseTreeListener):
-            if hasattr( listener, "enterUnaryMinusExpr" ):
-                listener.enterUnaryMinusExpr(self)
+            if hasattr( listener, "enterBinopExpr" ):
+                listener.enterBinopExpr(self)
 
         def exitRule(self, listener:ParseTreeListener):
-            if hasattr( listener, "exitUnaryMinusExpr" ):
-                listener.exitUnaryMinusExpr(self)
+            if hasattr( listener, "exitBinopExpr" ):
+                listener.exitBinopExpr(self)
 
 
 
@@ -1546,169 +1265,169 @@ class juraParser ( Parser ):
         self._la = 0 # Token type
         try:
             self.enterOuterAlt(localctx, 1)
-            self.state = 175
+            self.state = 172
             self._errHandler.sync(self)
             la_ = self._interp.adaptivePredict(self._input,14,self._ctx)
             if la_ == 1:
-                localctx = juraParser.ParenExprContext(self, localctx)
-                self._ctx = localctx
-                _prevctx = localctx
-
-                self.state = 136
-                self.match(juraParser.LPAREN)
-                self.state = 137
-                self.expr(0)
-                self.state = 138
-                self.match(juraParser.RPAREN)
-                pass
-
-            elif la_ == 2:
                 localctx = juraParser.IntegerExprContext(self, localctx)
                 self._ctx = localctx
                 _prevctx = localctx
-                self.state = 140
+
+                self.state = 133
                 self.integer()
                 pass
 
-            elif la_ == 3:
+            elif la_ == 2:
                 localctx = juraParser.StringExprContext(self, localctx)
                 self._ctx = localctx
                 _prevctx = localctx
-                self.state = 141
-                self.string()
+                self.state = 134
+                self.match(juraParser.STRING)
                 pass
 
-            elif la_ == 4:
+            elif la_ == 3:
                 localctx = juraParser.TrueExprContext(self, localctx)
                 self._ctx = localctx
                 _prevctx = localctx
-                self.state = 142
-                self.match(juraParser.TRUE)
+                self.state = 135
+                self.match(juraParser.T__18)
                 pass
 
-            elif la_ == 5:
+            elif la_ == 4:
                 localctx = juraParser.FalseExprContext(self, localctx)
                 self._ctx = localctx
                 _prevctx = localctx
-                self.state = 143
-                self.match(juraParser.FALSE)
+                self.state = 136
+                self.match(juraParser.T__19)
                 pass
 
-            elif la_ == 6:
+            elif la_ == 5:
                 localctx = juraParser.ThisExprContext(self, localctx)
                 self._ctx = localctx
                 _prevctx = localctx
-                self.state = 144
-                self.match(juraParser.THIS)
+                self.state = 137
+                self.match(juraParser.T__20)
                 pass
 
-            elif la_ == 7:
+            elif la_ == 6:
                 localctx = juraParser.NullExprContext(self, localctx)
                 self._ctx = localctx
                 _prevctx = localctx
-                self.state = 145
-                self.match(juraParser.NULL)
+                self.state = 138
+                self.match(juraParser.T__21)
+                pass
+
+            elif la_ == 7:
+                localctx = juraParser.ParenExprContext(self, localctx)
+                self._ctx = localctx
+                _prevctx = localctx
+                self.state = 139
+                self.match(juraParser.T__5)
+                self.state = 140
+                self.expr(0)
+                self.state = 141
+                self.match(juraParser.T__6)
                 pass
 
             elif la_ == 8:
                 localctx = juraParser.IdentExprContext(self, localctx)
                 self._ctx = localctx
                 _prevctx = localctx
-                self.state = 146
+                self.state = 143
                 self.ident()
                 pass
 
             elif la_ == 9:
-                localctx = juraParser.NewExprContext(self, localctx)
+                localctx = juraParser.EqualityExprContext(self, localctx)
                 self._ctx = localctx
                 _prevctx = localctx
-                self.state = 147
-                self.match(juraParser.NEW)
-                self.state = 148
+                self.state = 144
                 self.ident()
-                self.state = 149
-                self.match(juraParser.LPAREN)
-                self.state = 151
-                self._errHandler.sync(self)
-                _la = self._input.LA(1)
-                if (((_la) & ~0x3f) == 0 and ((1 << _la) & 2146831349943328) != 0):
-                    self.state = 150
-                    self.lexpr()
-
-
-                self.state = 153
-                self.match(juraParser.RPAREN)
+                self.state = 145
+                self.match(juraParser.T__23)
+                self.state = 146
+                self.expr(10)
                 pass
 
             elif la_ == 10:
                 localctx = juraParser.MethodCallExprContext(self, localctx)
                 self._ctx = localctx
                 _prevctx = localctx
-                self.state = 155
+                self.state = 148
                 self.ident()
-                self.state = 156
-                self.match(juraParser.LPAREN)
-                self.state = 158
+                self.state = 149
+                self.match(juraParser.T__5)
+                self.state = 151
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
-                if (((_la) & ~0x3f) == 0 and ((1 << _la) & 2146831349943328) != 0):
-                    self.state = 157
+                if (((_la) & ~0x3f) == 0 and ((1 << _la) & 2146246940164160) != 0):
+                    self.state = 150
                     self.lexpr()
 
 
-                self.state = 160
-                self.match(juraParser.RPAREN)
+                self.state = 153
+                self.match(juraParser.T__6)
                 pass
 
             elif la_ == 11:
-                localctx = juraParser.CastExprContext(self, localctx)
+                localctx = juraParser.NewExprContext(self, localctx)
                 self._ctx = localctx
                 _prevctx = localctx
-                self.state = 162
-                self.match(juraParser.LPAREN)
-                self.state = 163
-                self.type_()
-                self.state = 164
-                self.match(juraParser.RPAREN)
-                self.state = 165
-                self.expr(12)
+                self.state = 155
+                self.match(juraParser.T__24)
+                self.state = 156
+                self.ident()
+                self.state = 157
+                self.match(juraParser.T__5)
+                self.state = 159
+                self._errHandler.sync(self)
+                _la = self._input.LA(1)
+                if (((_la) & ~0x3f) == 0 and ((1 << _la) & 2146246940164160) != 0):
+                    self.state = 158
+                    self.lexpr()
+
+
+                self.state = 161
+                self.match(juraParser.T__6)
                 pass
 
             elif la_ == 12:
-                localctx = juraParser.UnaryMinusExprContext(self, localctx)
+                localctx = juraParser.NotThisExpressionContext(self, localctx)
                 self._ctx = localctx
                 _prevctx = localctx
-                self.state = 167
-                self.match(juraParser.MINUS)
-                self.state = 168
-                self.expr(11)
+                self.state = 163
+                self.match(juraParser.T__25)
+                self.state = 164
+                self.expr(5)
                 pass
 
             elif la_ == 13:
-                localctx = juraParser.NotExprContext(self, localctx)
+                localctx = juraParser.MinusThisExprContext(self, localctx)
                 self._ctx = localctx
                 _prevctx = localctx
-                self.state = 169
-                self.match(juraParser.NOT)
-                self.state = 170
-                self.expr(10)
+                self.state = 165
+                self.match(juraParser.T__26)
+                self.state = 166
+                self.expr(4)
                 pass
 
             elif la_ == 14:
-                localctx = juraParser.AssignExprContext(self, localctx)
+                localctx = juraParser.CastExprContext(self, localctx)
                 self._ctx = localctx
                 _prevctx = localctx
-                self.state = 171
-                self.ident()
-                self.state = 172
-                self.match(juraParser.ASSIGN)
-                self.state = 173
+                self.state = 167
+                self.match(juraParser.T__5)
+                self.state = 168
+                self.type_()
+                self.state = 169
+                self.match(juraParser.T__6)
+                self.state = 170
                 self.expr(2)
                 pass
 
 
             self._ctx.stop = self._input.LT(-1)
-            self.state = 218
+            self.state = 201
             self._errHandler.sync(self)
             _alt = self._interp.adaptivePredict(self._input,17,self._ctx)
             while _alt!=2 and _alt!=ATN.INVALID_ALT_NUMBER:
@@ -1716,177 +1435,92 @@ class juraParser ( Parser ):
                     if self._parseListeners is not None:
                         self.triggerExitRuleEvent()
                     _prevctx = localctx
-                    self.state = 216
+                    self.state = 199
                     self._errHandler.sync(self)
                     la_ = self._interp.adaptivePredict(self._input,16,self._ctx)
                     if la_ == 1:
-                        localctx = juraParser.MultDivModExprContext(self, juraParser.ExprContext(self, _parentctx, _parentState))
+                        localctx = juraParser.JECONNAISPASContext(self, juraParser.ExprContext(self, _parentctx, _parentState))
                         self.pushNewRecursionContext(localctx, _startState, self.RULE_expr)
-                        self.state = 177
+                        self.state = 174
                         if not self.precpred(self._ctx, 9):
                             from antlr4.error.Errors import FailedPredicateException
                             raise FailedPredicateException(self, "self.precpred(self._ctx, 9)")
+                        self.state = 175
+                        self.match(juraParser.T__22)
+                        self.state = 176
+                        self.ident()
+                        self.state = 177
+                        self.match(juraParser.T__23)
                         self.state = 178
-                        _la = self._input.LA(1)
-                        if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 7516192768) != 0)):
-                            self._errHandler.recoverInline(self)
-                        else:
-                            self._errHandler.reportMatch(self)
-                            self.consume()
-                        self.state = 179
                         self.expr(10)
                         pass
 
                     elif la_ == 2:
-                        localctx = juraParser.PlusMinusExprContext(self, juraParser.ExprContext(self, _parentctx, _parentState))
+                        localctx = juraParser.BinopExprContext(self, juraParser.ExprContext(self, _parentctx, _parentState))
                         self.pushNewRecursionContext(localctx, _startState, self.RULE_expr)
                         self.state = 180
-                        if not self.precpred(self._ctx, 8):
-                            from antlr4.error.Errors import FailedPredicateException
-                            raise FailedPredicateException(self, "self.precpred(self._ctx, 8)")
-                        self.state = 181
-                        _la = self._input.LA(1)
-                        if not(_la==28 or _la==29):
-                            self._errHandler.recoverInline(self)
-                        else:
-                            self._errHandler.reportMatch(self)
-                            self.consume()
-                        self.state = 182
-                        self.expr(9)
-                        pass
-
-                    elif la_ == 3:
-                        localctx = juraParser.RelationalExprContext(self, juraParser.ExprContext(self, _parentctx, _parentState))
-                        self.pushNewRecursionContext(localctx, _startState, self.RULE_expr)
-                        self.state = 183
-                        if not self.precpred(self._ctx, 7):
-                            from antlr4.error.Errors import FailedPredicateException
-                            raise FailedPredicateException(self, "self.precpred(self._ctx, 7)")
-                        self.state = 184
-                        _la = self._input.LA(1)
-                        if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 251658240) != 0)):
-                            self._errHandler.recoverInline(self)
-                        else:
-                            self._errHandler.reportMatch(self)
-                            self.consume()
-                        self.state = 185
-                        self.expr(8)
-                        pass
-
-                    elif la_ == 4:
-                        localctx = juraParser.EqualityExprContext(self, juraParser.ExprContext(self, _parentctx, _parentState))
-                        self.pushNewRecursionContext(localctx, _startState, self.RULE_expr)
-                        self.state = 186
-                        if not self.precpred(self._ctx, 5):
-                            from antlr4.error.Errors import FailedPredicateException
-                            raise FailedPredicateException(self, "self.precpred(self._ctx, 5)")
-                        self.state = 187
-                        _la = self._input.LA(1)
-                        if not(_la==22 or _la==23):
-                            self._errHandler.recoverInline(self)
-                        else:
-                            self._errHandler.reportMatch(self)
-                            self.consume()
-                        self.state = 188
-                        self.expr(6)
-                        pass
-
-                    elif la_ == 5:
-                        localctx = juraParser.AndExprContext(self, juraParser.ExprContext(self, _parentctx, _parentState))
-                        self.pushNewRecursionContext(localctx, _startState, self.RULE_expr)
-                        self.state = 189
-                        if not self.precpred(self._ctx, 4):
-                            from antlr4.error.Errors import FailedPredicateException
-                            raise FailedPredicateException(self, "self.precpred(self._ctx, 4)")
-                        self.state = 190
-                        self.match(juraParser.AND)
-                        self.state = 191
-                        self.expr(5)
-                        pass
-
-                    elif la_ == 6:
-                        localctx = juraParser.OrExprContext(self, juraParser.ExprContext(self, _parentctx, _parentState))
-                        self.pushNewRecursionContext(localctx, _startState, self.RULE_expr)
-                        self.state = 192
                         if not self.precpred(self._ctx, 3):
                             from antlr4.error.Errors import FailedPredicateException
                             raise FailedPredicateException(self, "self.precpred(self._ctx, 3)")
-                        self.state = 193
-                        self.match(juraParser.OR)
-                        self.state = 194
+                        self.state = 181
+                        self.binop()
+                        self.state = 182
                         self.expr(4)
                         pass
 
-                    elif la_ == 7:
-                        localctx = juraParser.FieldAssignExprContext(self, juraParser.ExprContext(self, _parentctx, _parentState))
-                        self.pushNewRecursionContext(localctx, _startState, self.RULE_expr)
-                        self.state = 195
-                        if not self.precpred(self._ctx, 1):
-                            from antlr4.error.Errors import FailedPredicateException
-                            raise FailedPredicateException(self, "self.precpred(self._ctx, 1)")
-                        self.state = 196
-                        self.match(juraParser.DOT)
-                        self.state = 197
-                        self.ident()
-                        self.state = 198
-                        self.match(juraParser.ASSIGN)
-                        self.state = 199
-                        self.expr(2)
-                        pass
-
-                    elif la_ == 8:
+                    elif la_ == 3:
                         localctx = juraParser.FieldAccessExprContext(self, juraParser.ExprContext(self, _parentctx, _parentState))
                         self.pushNewRecursionContext(localctx, _startState, self.RULE_expr)
-                        self.state = 201
-                        if not self.precpred(self._ctx, 15):
+                        self.state = 184
+                        if not self.precpred(self._ctx, 11):
                             from antlr4.error.Errors import FailedPredicateException
-                            raise FailedPredicateException(self, "self.precpred(self._ctx, 15)")
-                        self.state = 202
-                        self.match(juraParser.DOT)
-                        self.state = 203
+                            raise FailedPredicateException(self, "self.precpred(self._ctx, 11)")
+                        self.state = 185
+                        self.match(juraParser.T__22)
+                        self.state = 186
                         self.ident()
                         pass
 
-                    elif la_ == 9:
+                    elif la_ == 4:
                         localctx = juraParser.ObjectMethodCallExprContext(self, juraParser.ExprContext(self, _parentctx, _parentState))
                         self.pushNewRecursionContext(localctx, _startState, self.RULE_expr)
-                        self.state = 204
-                        if not self.precpred(self._ctx, 13):
+                        self.state = 187
+                        if not self.precpred(self._ctx, 7):
                             from antlr4.error.Errors import FailedPredicateException
-                            raise FailedPredicateException(self, "self.precpred(self._ctx, 13)")
-                        self.state = 205
-                        self.match(juraParser.DOT)
-                        self.state = 206
+                            raise FailedPredicateException(self, "self.precpred(self._ctx, 7)")
+                        self.state = 188
+                        self.match(juraParser.T__22)
+                        self.state = 189
                         self.ident()
-                        self.state = 207
-                        self.match(juraParser.LPAREN)
-                        self.state = 209
+                        self.state = 190
+                        self.match(juraParser.T__5)
+                        self.state = 192
                         self._errHandler.sync(self)
                         _la = self._input.LA(1)
-                        if (((_la) & ~0x3f) == 0 and ((1 << _la) & 2146831349943328) != 0):
-                            self.state = 208
+                        if (((_la) & ~0x3f) == 0 and ((1 << _la) & 2146246940164160) != 0):
+                            self.state = 191
                             self.lexpr()
 
 
-                        self.state = 211
-                        self.match(juraParser.RPAREN)
+                        self.state = 194
+                        self.match(juraParser.T__6)
                         pass
 
-                    elif la_ == 10:
+                    elif la_ == 5:
                         localctx = juraParser.InstanceofExprContext(self, juraParser.ExprContext(self, _parentctx, _parentState))
                         self.pushNewRecursionContext(localctx, _startState, self.RULE_expr)
-                        self.state = 213
-                        if not self.precpred(self._ctx, 6):
+                        self.state = 196
+                        if not self.precpred(self._ctx, 1):
                             from antlr4.error.Errors import FailedPredicateException
-                            raise FailedPredicateException(self, "self.precpred(self._ctx, 6)")
-                        self.state = 214
-                        self.match(juraParser.INSTANCEOF)
-                        self.state = 215
+                            raise FailedPredicateException(self, "self.precpred(self._ctx, 1)")
+                        self.state = 197
+                        self.match(juraParser.T__27)
+                        self.state = 198
                         self.type_()
                         pass
 
              
-                self.state = 220
+                self.state = 203
                 self._errHandler.sync(self)
                 _alt = self._interp.adaptivePredict(self._input,17,self._ctx)
 
@@ -1906,44 +1540,6 @@ class juraParser ( Parser ):
             super().__init__(parent, invokingState)
             self.parser = parser
 
-        def EQ(self):
-            return self.getToken(juraParser.EQ, 0)
-
-        def NE(self):
-            return self.getToken(juraParser.NE, 0)
-
-        def LT(self):
-            return self.getToken(juraParser.LT, 0)
-
-        def LE(self):
-            return self.getToken(juraParser.LE, 0)
-
-        def GT(self):
-            return self.getToken(juraParser.GT, 0)
-
-        def GE(self):
-            return self.getToken(juraParser.GE, 0)
-
-        def PLUS(self):
-            return self.getToken(juraParser.PLUS, 0)
-
-        def MINUS(self):
-            return self.getToken(juraParser.MINUS, 0)
-
-        def MULT(self):
-            return self.getToken(juraParser.MULT, 0)
-
-        def DIV(self):
-            return self.getToken(juraParser.DIV, 0)
-
-        def MOD(self):
-            return self.getToken(juraParser.MOD, 0)
-
-        def AND(self):
-            return self.getToken(juraParser.AND, 0)
-
-        def OR(self):
-            return self.getToken(juraParser.OR, 0)
 
         def getRuleIndex(self):
             return juraParser.RULE_binop
@@ -1966,9 +1562,9 @@ class juraParser ( Parser ):
         self._la = 0 # Token type
         try:
             self.enterOuterAlt(localctx, 1)
-            self.state = 221
+            self.state = 204
             _la = self._input.LA(1)
-            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 34355544064) != 0)):
+            if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 2198620602368) != 0)):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
@@ -1996,12 +1592,6 @@ class juraParser ( Parser ):
                 return self.getTypedRuleContext(juraParser.ExprContext,i)
 
 
-        def COMMA(self, i:int=None):
-            if i is None:
-                return self.getTokens(juraParser.COMMA)
-            else:
-                return self.getToken(juraParser.COMMA, i)
-
         def getRuleIndex(self):
             return juraParser.RULE_lexpr
 
@@ -2020,22 +1610,26 @@ class juraParser ( Parser ):
 
         localctx = juraParser.LexprContext(self, self._ctx, self.state)
         self.enterRule(localctx, 20, self.RULE_lexpr)
-        self._la = 0 # Token type
         try:
-            self.enterOuterAlt(localctx, 1)
-            self.state = 223
-            self.expr(0)
-            self.state = 228
+            self.state = 211
             self._errHandler.sync(self)
-            _la = self._input.LA(1)
-            while _la==37:
-                self.state = 224
-                self.match(juraParser.COMMA)
-                self.state = 225
+            la_ = self._interp.adaptivePredict(self._input,18,self._ctx)
+            if la_ == 1:
+                self.enterOuterAlt(localctx, 1)
+                self.state = 206
                 self.expr(0)
-                self.state = 230
-                self._errHandler.sync(self)
-                _la = self._input.LA(1)
+                pass
+
+            elif la_ == 2:
+                self.enterOuterAlt(localctx, 2)
+                self.state = 207
+                self.expr(0)
+                self.state = 208
+                self.match(juraParser.T__8)
+                self.state = 209
+                self.expr(0)
+                pass
+
 
         except RecognitionException as re:
             localctx.exception = re
@@ -2069,23 +1663,12 @@ class juraParser ( Parser ):
             super().__init__(parser)
             self.copyFrom(ctx)
 
-        def IF(self):
-            return self.getToken(juraParser.IF, 0)
-        def LPAREN(self):
-            return self.getToken(juraParser.LPAREN, 0)
         def expr(self):
             return self.getTypedRuleContext(juraParser.ExprContext,0)
 
-        def RPAREN(self):
-            return self.getToken(juraParser.RPAREN, 0)
-        def stmt(self, i:int=None):
-            if i is None:
-                return self.getTypedRuleContexts(juraParser.StmtContext)
-            else:
-                return self.getTypedRuleContext(juraParser.StmtContext,i)
+        def stmt(self):
+            return self.getTypedRuleContext(juraParser.StmtContext,0)
 
-        def ELSE(self):
-            return self.getToken(juraParser.ELSE, 0)
 
         def enterRule(self, listener:ParseTreeListener):
             if hasattr( listener, "enterIfStmt" ):
@@ -2105,8 +1688,6 @@ class juraParser ( Parser ):
         def expr(self):
             return self.getTypedRuleContext(juraParser.ExprContext,0)
 
-        def SEMICOLON(self):
-            return self.getToken(juraParser.SEMICOLON, 0)
 
         def enterRule(self, listener:ParseTreeListener):
             if hasattr( listener, "enterExprStmt" ):
@@ -2115,6 +1696,31 @@ class juraParser ( Parser ):
         def exitRule(self, listener:ParseTreeListener):
             if hasattr( listener, "exitExprStmt" ):
                 listener.exitExprStmt(self)
+
+
+    class IfElseStmtContext(StmtContext):
+
+        def __init__(self, parser, ctx:ParserRuleContext): # actually a juraParser.StmtContext
+            super().__init__(parser)
+            self.copyFrom(ctx)
+
+        def expr(self):
+            return self.getTypedRuleContext(juraParser.ExprContext,0)
+
+        def stmt(self, i:int=None):
+            if i is None:
+                return self.getTypedRuleContexts(juraParser.StmtContext)
+            else:
+                return self.getTypedRuleContext(juraParser.StmtContext,i)
+
+
+        def enterRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "enterIfElseStmt" ):
+                listener.enterIfElseStmt(self)
+
+        def exitRule(self, listener:ParseTreeListener):
+            if hasattr( listener, "exitIfElseStmt" ):
+                listener.exitIfElseStmt(self)
 
 
     class VarDeclStmtContext(StmtContext):
@@ -2129,8 +1735,6 @@ class juraParser ( Parser ):
         def ident(self):
             return self.getTypedRuleContext(juraParser.IdentContext,0)
 
-        def SEMICOLON(self):
-            return self.getToken(juraParser.SEMICOLON, 0)
 
         def enterRule(self, listener:ParseTreeListener):
             if hasattr( listener, "enterVarDeclStmt" ):
@@ -2147,10 +1751,6 @@ class juraParser ( Parser ):
             super().__init__(parser)
             self.copyFrom(ctx)
 
-        def LBRACE(self):
-            return self.getToken(juraParser.LBRACE, 0)
-        def RBRACE(self):
-            return self.getToken(juraParser.RBRACE, 0)
         def stmt(self, i:int=None):
             if i is None:
                 return self.getTypedRuleContexts(juraParser.StmtContext)
@@ -2173,8 +1773,6 @@ class juraParser ( Parser ):
             super().__init__(parser)
             self.copyFrom(ctx)
 
-        def SEMICOLON(self):
-            return self.getToken(juraParser.SEMICOLON, 0)
 
         def enterRule(self, listener:ParseTreeListener):
             if hasattr( listener, "enterEmptyStmt" ):
@@ -2191,17 +1789,6 @@ class juraParser ( Parser ):
             super().__init__(parser)
             self.copyFrom(ctx)
 
-        def FOR(self):
-            return self.getToken(juraParser.FOR, 0)
-        def LPAREN(self):
-            return self.getToken(juraParser.LPAREN, 0)
-        def SEMICOLON(self, i:int=None):
-            if i is None:
-                return self.getTokens(juraParser.SEMICOLON)
-            else:
-                return self.getToken(juraParser.SEMICOLON, i)
-        def RPAREN(self):
-            return self.getToken(juraParser.RPAREN, 0)
         def stmt(self):
             return self.getTypedRuleContext(juraParser.StmtContext,0)
 
@@ -2227,10 +1814,6 @@ class juraParser ( Parser ):
             super().__init__(parser)
             self.copyFrom(ctx)
 
-        def RETURN(self):
-            return self.getToken(juraParser.RETURN, 0)
-        def SEMICOLON(self):
-            return self.getToken(juraParser.SEMICOLON, 0)
         def expr(self):
             return self.getTypedRuleContext(juraParser.ExprContext,0)
 
@@ -2256,13 +1839,9 @@ class juraParser ( Parser ):
         def ident(self):
             return self.getTypedRuleContext(juraParser.IdentContext,0)
 
-        def ASSIGN(self):
-            return self.getToken(juraParser.ASSIGN, 0)
         def expr(self):
             return self.getTypedRuleContext(juraParser.ExprContext,0)
 
-        def SEMICOLON(self):
-            return self.getToken(juraParser.SEMICOLON, 0)
 
         def enterRule(self, listener:ParseTreeListener):
             if hasattr( listener, "enterVarDeclAssignStmt" ):
@@ -2280,151 +1859,160 @@ class juraParser ( Parser ):
         self.enterRule(localctx, 22, self.RULE_stmt)
         self._la = 0 # Token type
         try:
-            self.state = 282
+            self.state = 269
             self._errHandler.sync(self)
-            la_ = self._interp.adaptivePredict(self._input,25,self._ctx)
+            la_ = self._interp.adaptivePredict(self._input,24,self._ctx)
             if la_ == 1:
                 localctx = juraParser.EmptyStmtContext(self, localctx)
                 self.enterOuterAlt(localctx, 1)
-                self.state = 231
-                self.match(juraParser.SEMICOLON)
+                self.state = 213
+                self.match(juraParser.T__4)
                 pass
 
             elif la_ == 2:
                 localctx = juraParser.ExprStmtContext(self, localctx)
                 self.enterOuterAlt(localctx, 2)
-                self.state = 232
+                self.state = 214
                 self.expr(0)
-                self.state = 233
-                self.match(juraParser.SEMICOLON)
+                self.state = 215
+                self.match(juraParser.T__4)
                 pass
 
             elif la_ == 3:
                 localctx = juraParser.VarDeclStmtContext(self, localctx)
                 self.enterOuterAlt(localctx, 3)
-                self.state = 235
+                self.state = 217
                 self.type_()
-                self.state = 236
+                self.state = 218
                 self.ident()
-                self.state = 237
-                self.match(juraParser.SEMICOLON)
+                self.state = 219
+                self.match(juraParser.T__4)
                 pass
 
             elif la_ == 4:
                 localctx = juraParser.VarDeclAssignStmtContext(self, localctx)
                 self.enterOuterAlt(localctx, 4)
-                self.state = 239
+                self.state = 221
                 self.type_()
-                self.state = 240
+                self.state = 222
                 self.ident()
-                self.state = 241
-                self.match(juraParser.ASSIGN)
-                self.state = 242
+                self.state = 223
+                self.match(juraParser.T__23)
+                self.state = 224
                 self.expr(0)
-                self.state = 243
-                self.match(juraParser.SEMICOLON)
+                self.state = 225
+                self.match(juraParser.T__4)
                 pass
 
             elif la_ == 5:
                 localctx = juraParser.IfStmtContext(self, localctx)
                 self.enterOuterAlt(localctx, 5)
-                self.state = 245
-                self.match(juraParser.IF)
-                self.state = 246
-                self.match(juraParser.LPAREN)
-                self.state = 247
+                self.state = 227
+                self.match(juraParser.T__40)
+                self.state = 228
+                self.match(juraParser.T__5)
+                self.state = 229
                 self.expr(0)
-                self.state = 248
-                self.match(juraParser.RPAREN)
-                self.state = 249
+                self.state = 230
+                self.match(juraParser.T__6)
+                self.state = 231
                 self.stmt()
-                self.state = 252
-                self._errHandler.sync(self)
-                la_ = self._interp.adaptivePredict(self._input,19,self._ctx)
-                if la_ == 1:
-                    self.state = 250
-                    self.match(juraParser.ELSE)
-                    self.state = 251
-                    self.stmt()
-
-
                 pass
 
             elif la_ == 6:
-                localctx = juraParser.ForStmtContext(self, localctx)
+                localctx = juraParser.IfElseStmtContext(self, localctx)
                 self.enterOuterAlt(localctx, 6)
-                self.state = 254
-                self.match(juraParser.FOR)
-                self.state = 255
-                self.match(juraParser.LPAREN)
-                self.state = 257
-                self._errHandler.sync(self)
-                _la = self._input.LA(1)
-                if (((_la) & ~0x3f) == 0 and ((1 << _la) & 2146831349943328) != 0):
-                    self.state = 256
-                    self.expr(0)
-
-
-                self.state = 259
-                self.match(juraParser.SEMICOLON)
-                self.state = 261
-                self._errHandler.sync(self)
-                _la = self._input.LA(1)
-                if (((_la) & ~0x3f) == 0 and ((1 << _la) & 2146831349943328) != 0):
-                    self.state = 260
-                    self.expr(0)
-
-
-                self.state = 263
-                self.match(juraParser.SEMICOLON)
-                self.state = 265
-                self._errHandler.sync(self)
-                _la = self._input.LA(1)
-                if (((_la) & ~0x3f) == 0 and ((1 << _la) & 2146831349943328) != 0):
-                    self.state = 264
-                    self.expr(0)
-
-
-                self.state = 267
-                self.match(juraParser.RPAREN)
-                self.state = 268
+                self.state = 233
+                self.match(juraParser.T__40)
+                self.state = 234
+                self.match(juraParser.T__5)
+                self.state = 235
+                self.expr(0)
+                self.state = 236
+                self.match(juraParser.T__6)
+                self.state = 237
+                self.stmt()
+                self.state = 238
+                self.match(juraParser.T__41)
+                self.state = 239
                 self.stmt()
                 pass
 
             elif la_ == 7:
-                localctx = juraParser.BlockStmtContext(self, localctx)
+                localctx = juraParser.ForStmtContext(self, localctx)
                 self.enterOuterAlt(localctx, 7)
-                self.state = 269
-                self.match(juraParser.LBRACE)
-                self.state = 273
+                self.state = 241
+                self.match(juraParser.T__42)
+                self.state = 242
+                self.match(juraParser.T__5)
+                self.state = 244
                 self._errHandler.sync(self)
                 _la = self._input.LA(1)
-                while (((_la) & ~0x3f) == 0 and ((1 << _la) & 2149305251114722) != 0):
-                    self.state = 270
-                    self.stmt()
-                    self.state = 275
-                    self._errHandler.sync(self)
-                    _la = self._input.LA(1)
-
-                self.state = 276
-                self.match(juraParser.RBRACE)
-                pass
-
-            elif la_ == 8:
-                localctx = juraParser.ReturnStmtContext(self, localctx)
-                self.enterOuterAlt(localctx, 8)
-                self.state = 277
-                self.match(juraParser.RETURN)
-                self.state = 279
-                self._errHandler.sync(self)
-                _la = self._input.LA(1)
-                if (((_la) & ~0x3f) == 0 and ((1 << _la) & 2146831349943328) != 0):
-                    self.state = 278
+                if (((_la) & ~0x3f) == 0 and ((1 << _la) & 2146246940164160) != 0):
+                    self.state = 243
                     self.expr(0)
 
 
-                self.state = 281
-                self.match(juraParser.SEMICOLON)
+                self.state = 246
+                self.match(juraParser.T__4)
+                self.state = 248
+                self._errHandler.sync(self)
+                _la = self._input.LA(1)
+                if (((_la) & ~0x3f) == 0 and ((1 << _la) & 2146246940164160) != 0):
+                    self.state = 247
+                    self.expr(0)
+
+
+                self.state = 250
+                self.match(juraParser.T__4)
+                self.state = 252
+                self._errHandler.sync(self)
+                _la = self._input.LA(1)
+                if (((_la) & ~0x3f) == 0 and ((1 << _la) & 2146246940164160) != 0):
+                    self.state = 251
+                    self.expr(0)
+
+
+                self.state = 254
+                self.match(juraParser.T__6)
+                self.state = 255
+                self.stmt()
+                pass
+
+            elif la_ == 8:
+                localctx = juraParser.BlockStmtContext(self, localctx)
+                self.enterOuterAlt(localctx, 8)
+                self.state = 256
+                self.match(juraParser.T__2)
+                self.state = 260
+                self._errHandler.sync(self)
+                _la = self._input.LA(1)
+                while (((_la) & ~0x3f) == 0 and ((1 << _la) & 2174834242489448) != 0):
+                    self.state = 257
+                    self.stmt()
+                    self.state = 262
+                    self._errHandler.sync(self)
+                    _la = self._input.LA(1)
+
+                self.state = 263
+                self.match(juraParser.T__3)
+                pass
+
+            elif la_ == 9:
+                localctx = juraParser.ReturnStmtContext(self, localctx)
+                self.enterOuterAlt(localctx, 9)
+                self.state = 264
+                self.match(juraParser.T__43)
+                self.state = 266
+                self._errHandler.sync(self)
+                _la = self._input.LA(1)
+                if (((_la) & ~0x3f) == 0 and ((1 << _la) & 2146246940164160) != 0):
+                    self.state = 265
+                    self.expr(0)
+
+
+                self.state = 268
+                self.match(juraParser.T__4)
                 pass
 
 
@@ -2483,28 +2071,28 @@ class juraParser ( Parser ):
         self._la = 0 # Token type
         try:
             self.enterOuterAlt(localctx, 1)
-            self.state = 284
+            self.state = 271
             _la = self._input.LA(1)
             if not(_la==45 or _la==47):
                 self._errHandler.recoverInline(self)
             else:
                 self._errHandler.reportMatch(self)
                 self.consume()
-            self.state = 288
+            self.state = 275
             self._errHandler.sync(self)
-            _alt = self._interp.adaptivePredict(self._input,26,self._ctx)
+            _alt = self._interp.adaptivePredict(self._input,25,self._ctx)
             while _alt!=2 and _alt!=ATN.INVALID_ALT_NUMBER:
                 if _alt==1:
-                    self.state = 285
+                    self.state = 272
                     _la = self._input.LA(1)
                     if not((((_la) & ~0x3f) == 0 and ((1 << _la) & 246290604621824) != 0)):
                         self._errHandler.recoverInline(self)
                     else:
                         self._errHandler.reportMatch(self)
                         self.consume() 
-                self.state = 290
+                self.state = 277
                 self._errHandler.sync(self)
-                _alt = self._interp.adaptivePredict(self._input,26,self._ctx)
+                _alt = self._interp.adaptivePredict(self._input,25,self._ctx)
 
         except RecognitionException as re:
             localctx.exception = re
@@ -2553,74 +2141,33 @@ class juraParser ( Parser ):
         localctx = juraParser.IntegerContext(self, self._ctx, self.state)
         self.enterRule(localctx, 26, self.RULE_integer)
         try:
-            self.state = 299
+            self.state = 286
             self._errHandler.sync(self)
             token = self._input.LA(1)
             if token in [48]:
                 self.enterOuterAlt(localctx, 1)
-                self.state = 291
+                self.state = 278
                 self.match(juraParser.ZERO)
                 pass
             elif token in [49]:
                 self.enterOuterAlt(localctx, 2)
-                self.state = 292
+                self.state = 279
                 self.match(juraParser.ONE_TO_NINE)
-                self.state = 296
+                self.state = 283
                 self._errHandler.sync(self)
-                _alt = self._interp.adaptivePredict(self._input,27,self._ctx)
+                _alt = self._interp.adaptivePredict(self._input,26,self._ctx)
                 while _alt!=2 and _alt!=ATN.INVALID_ALT_NUMBER:
                     if _alt==1:
-                        self.state = 293
+                        self.state = 280
                         self.match(juraParser.DIGIT) 
-                    self.state = 298
+                    self.state = 285
                     self._errHandler.sync(self)
-                    _alt = self._interp.adaptivePredict(self._input,27,self._ctx)
+                    _alt = self._interp.adaptivePredict(self._input,26,self._ctx)
 
                 pass
             else:
                 raise NoViableAltException(self)
 
-        except RecognitionException as re:
-            localctx.exception = re
-            self._errHandler.reportError(self, re)
-            self._errHandler.recover(self, re)
-        finally:
-            self.exitRule()
-        return localctx
-
-
-    class StringContext(ParserRuleContext):
-        __slots__ = 'parser'
-
-        def __init__(self, parser, parent:ParserRuleContext=None, invokingState:int=-1):
-            super().__init__(parent, invokingState)
-            self.parser = parser
-
-        def STRING(self):
-            return self.getToken(juraParser.STRING, 0)
-
-        def getRuleIndex(self):
-            return juraParser.RULE_string
-
-        def enterRule(self, listener:ParseTreeListener):
-            if hasattr( listener, "enterString" ):
-                listener.enterString(self)
-
-        def exitRule(self, listener:ParseTreeListener):
-            if hasattr( listener, "exitString" ):
-                listener.exitString(self)
-
-
-
-
-    def string(self):
-
-        localctx = juraParser.StringContext(self, self._ctx, self.state)
-        self.enterRule(localctx, 28, self.RULE_string)
-        try:
-            self.enterOuterAlt(localctx, 1)
-            self.state = 301
-            self.match(juraParser.STRING)
         except RecognitionException as re:
             localctx.exception = re
             self._errHandler.reportError(self, re)
@@ -2647,39 +2194,19 @@ class juraParser ( Parser ):
          
 
             if predIndex == 1:
-                return self.precpred(self._ctx, 8)
-         
-
-            if predIndex == 2:
-                return self.precpred(self._ctx, 7)
-         
-
-            if predIndex == 3:
-                return self.precpred(self._ctx, 5)
-         
-
-            if predIndex == 4:
-                return self.precpred(self._ctx, 4)
-         
-
-            if predIndex == 5:
                 return self.precpred(self._ctx, 3)
          
 
-            if predIndex == 6:
+            if predIndex == 2:
+                return self.precpred(self._ctx, 11)
+         
+
+            if predIndex == 3:
+                return self.precpred(self._ctx, 7)
+         
+
+            if predIndex == 4:
                 return self.precpred(self._ctx, 1)
-         
-
-            if predIndex == 7:
-                return self.precpred(self._ctx, 15)
-         
-
-            if predIndex == 8:
-                return self.precpred(self._ctx, 13)
-         
-
-            if predIndex == 9:
-                return self.precpred(self._ctx, 6)
          
 
 
