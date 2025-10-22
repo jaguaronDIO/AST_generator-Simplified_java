@@ -16,7 +16,7 @@ public class mediumParser extends Parser {
 	protected static final PredictionContextCache _sharedContextCache =
 		new PredictionContextCache();
 	public static final int
-		EQUAL=1, MULT=2, IDF=3, NB=4, WS=5;
+		EQUAL=1, MULT=2, IDF=3, WS=4;
 	public static final int
 		RULE_s_prime = 0, RULE_s = 1, RULE_g = 2, RULE_d = 3;
 	private static String[] makeRuleNames() {
@@ -34,7 +34,7 @@ public class mediumParser extends Parser {
 	private static final String[] _LITERAL_NAMES = makeLiteralNames();
 	private static String[] makeSymbolicNames() {
 		return new String[] {
-			null, "EQUAL", "MULT", "IDF", "NB", "WS"
+			null, "EQUAL", "MULT", "IDF", "WS"
 		};
 	}
 	private static final String[] _SYMBOLIC_NAMES = makeSymbolicNames();
@@ -97,19 +97,10 @@ public class mediumParser extends Parser {
 		public SContext s() {
 			return getRuleContext(SContext.class,0);
 		}
-		public TerminalNode EOF() { return getToken(mediumParser.EOF, 0); }
 		public S_primeContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_s_prime; }
-		@Override
-		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof mediumListener ) ((mediumListener)listener).enterS_prime(this);
-		}
-		@Override
-		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof mediumListener ) ((mediumListener)listener).exitS_prime(this);
-		}
 	}
 
 	public final S_primeContext s_prime() throws RecognitionException {
@@ -120,8 +111,6 @@ public class mediumParser extends Parser {
 			{
 			setState(8);
 			s();
-			setState(9);
-			match(EOF);
 			}
 		}
 		catch (RecognitionException re) {
@@ -148,31 +137,23 @@ public class mediumParser extends Parser {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_s; }
-		@Override
-		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof mediumListener ) ((mediumListener)listener).enterS(this);
-		}
-		@Override
-		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof mediumListener ) ((mediumListener)listener).exitS(this);
-		}
 	}
 
 	public final SContext s() throws RecognitionException {
 		SContext _localctx = new SContext(_ctx, getState());
 		enterRule(_localctx, 2, RULE_s);
 		try {
-			setState(17);
+			setState(16);
 			_errHandler.sync(this);
 			switch ( getInterpreter().adaptivePredict(_input,0,_ctx) ) {
 			case 1:
 				enterOuterAlt(_localctx, 1);
 				{
+				setState(10);
+				g();
 				setState(11);
-				g(0);
-				setState(12);
 				match(EQUAL);
-				setState(13);
+				setState(12);
 				d();
 				 
 				if hasattr(self, '_last_was_assign'): 
@@ -184,7 +165,7 @@ public class mediumParser extends Parser {
 			case 2:
 				enterOuterAlt(_localctx, 2);
 				{
-				setState(16);
+				setState(15);
 				d();
 				}
 				break;
@@ -203,127 +184,42 @@ public class mediumParser extends Parser {
 
 	@SuppressWarnings("CheckReturnValue")
 	public static class GContext extends ParserRuleContext {
-		public TerminalNode IDF() { return getToken(mediumParser.IDF, 0); }
-		public TerminalNode NB() { return getToken(mediumParser.NB, 0); }
-		public GContext g() {
-			return getRuleContext(GContext.class,0);
-		}
 		public TerminalNode MULT() { return getToken(mediumParser.MULT, 0); }
 		public DContext d() {
 			return getRuleContext(DContext.class,0);
 		}
+		public TerminalNode IDF() { return getToken(mediumParser.IDF, 0); }
 		public GContext(ParserRuleContext parent, int invokingState) {
 			super(parent, invokingState);
 		}
 		@Override public int getRuleIndex() { return RULE_g; }
-		@Override
-		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof mediumListener ) ((mediumListener)listener).enterG(this);
-		}
-		@Override
-		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof mediumListener ) ((mediumListener)listener).exitG(this);
-		}
 	}
 
 	public final GContext g() throws RecognitionException {
-		return g(0);
-	}
-
-	private GContext g(int _p) throws RecognitionException {
-		ParserRuleContext _parentctx = _ctx;
-		int _parentState = getState();
-		GContext _localctx = new GContext(_ctx, _parentState);
-		GContext _prevctx = _localctx;
-		int _startState = 4;
-		enterRecursionRule(_localctx, 4, RULE_g, _p);
+		GContext _localctx = new GContext(_ctx, getState());
+		enterRule(_localctx, 4, RULE_g);
 		try {
-			int _alt;
-			enterOuterAlt(_localctx, 1);
-			{
-			setState(22);
+			setState(21);
 			_errHandler.sync(this);
 			switch (_input.LA(1)) {
+			case MULT:
+				enterOuterAlt(_localctx, 1);
+				{
+				setState(18);
+				match(MULT);
+				setState(19);
+				d();
+				}
+				break;
 			case IDF:
+				enterOuterAlt(_localctx, 2);
 				{
 				setState(20);
 				match(IDF);
 				}
 				break;
-			case NB:
-				{
-				setState(21);
-				match(NB);
-				}
-				break;
 			default:
 				throw new NoViableAltException(this);
-			}
-			_ctx.stop = _input.LT(-1);
-			setState(29);
-			_errHandler.sync(this);
-			_alt = getInterpreter().adaptivePredict(_input,2,_ctx);
-			while ( _alt!=2 && _alt!=org.antlr.v4.runtime.atn.ATN.INVALID_ALT_NUMBER ) {
-				if ( _alt==1 ) {
-					if ( _parseListeners!=null ) triggerExitRuleEvent();
-					_prevctx = _localctx;
-					{
-					{
-					_localctx = new GContext(_parentctx, _parentState);
-					pushNewRecursionContext(_localctx, _startState, RULE_g);
-					setState(24);
-					if (!(precpred(_ctx, 3))) throw new FailedPredicateException(this, "precpred(_ctx, 3)");
-					setState(25);
-					match(MULT);
-					setState(26);
-					d();
-					}
-					} 
-				}
-				setState(31);
-				_errHandler.sync(this);
-				_alt = getInterpreter().adaptivePredict(_input,2,_ctx);
-			}
-			}
-		}
-		catch (RecognitionException re) {
-			_localctx.exception = re;
-			_errHandler.reportError(this, re);
-			_errHandler.recover(this, re);
-		}
-		finally {
-			unrollRecursionContexts(_parentctx);
-		}
-		return _localctx;
-	}
-
-	@SuppressWarnings("CheckReturnValue")
-	public static class DContext extends ParserRuleContext {
-		public GContext g() {
-			return getRuleContext(GContext.class,0);
-		}
-		public DContext(ParserRuleContext parent, int invokingState) {
-			super(parent, invokingState);
-		}
-		@Override public int getRuleIndex() { return RULE_d; }
-		@Override
-		public void enterRule(ParseTreeListener listener) {
-			if ( listener instanceof mediumListener ) ((mediumListener)listener).enterD(this);
-		}
-		@Override
-		public void exitRule(ParseTreeListener listener) {
-			if ( listener instanceof mediumListener ) ((mediumListener)listener).exitD(this);
-		}
-	}
-
-	public final DContext d() throws RecognitionException {
-		DContext _localctx = new DContext(_ctx, getState());
-		enterRule(_localctx, 6, RULE_d);
-		try {
-			enterOuterAlt(_localctx, 1);
-			{
-			setState(32);
-			g(0);
 			}
 		}
 		catch (RecognitionException re) {
@@ -337,45 +233,56 @@ public class mediumParser extends Parser {
 		return _localctx;
 	}
 
-	public boolean sempred(RuleContext _localctx, int ruleIndex, int predIndex) {
-		switch (ruleIndex) {
-		case 2:
-			return g_sempred((GContext)_localctx, predIndex);
+	@SuppressWarnings("CheckReturnValue")
+	public static class DContext extends ParserRuleContext {
+		public GContext g() {
+			return getRuleContext(GContext.class,0);
 		}
-		return true;
+		public DContext(ParserRuleContext parent, int invokingState) {
+			super(parent, invokingState);
+		}
+		@Override public int getRuleIndex() { return RULE_d; }
 	}
-	private boolean g_sempred(GContext _localctx, int predIndex) {
-		switch (predIndex) {
-		case 0:
-			return precpred(_ctx, 3);
+
+	public final DContext d() throws RecognitionException {
+		DContext _localctx = new DContext(_ctx, getState());
+		enterRule(_localctx, 6, RULE_d);
+		try {
+			enterOuterAlt(_localctx, 1);
+			{
+			setState(23);
+			g();
+			}
 		}
-		return true;
+		catch (RecognitionException re) {
+			_localctx.exception = re;
+			_errHandler.reportError(this, re);
+			_errHandler.recover(this, re);
+		}
+		finally {
+			exitRule();
+		}
+		return _localctx;
 	}
 
 	public static final String _serializedATN =
-		"\u0004\u0001\u0005#\u0002\u0000\u0007\u0000\u0002\u0001\u0007\u0001\u0002"+
-		"\u0002\u0007\u0002\u0002\u0003\u0007\u0003\u0001\u0000\u0001\u0000\u0001"+
-		"\u0000\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001"+
-		"\u0001\u0003\u0001\u0012\b\u0001\u0001\u0002\u0001\u0002\u0001\u0002\u0003"+
-		"\u0002\u0017\b\u0002\u0001\u0002\u0001\u0002\u0001\u0002\u0005\u0002\u001c"+
-		"\b\u0002\n\u0002\f\u0002\u001f\t\u0002\u0001\u0003\u0001\u0003\u0001\u0003"+
-		"\u0000\u0001\u0004\u0004\u0000\u0002\u0004\u0006\u0000\u0000!\u0000\b"+
-		"\u0001\u0000\u0000\u0000\u0002\u0011\u0001\u0000\u0000\u0000\u0004\u0016"+
-		"\u0001\u0000\u0000\u0000\u0006 \u0001\u0000\u0000\u0000\b\t\u0003\u0002"+
-		"\u0001\u0000\t\n\u0005\u0000\u0000\u0001\n\u0001\u0001\u0000\u0000\u0000"+
-		"\u000b\f\u0003\u0004\u0002\u0000\f\r\u0005\u0001\u0000\u0000\r\u000e\u0003"+
-		"\u0006\u0003\u0000\u000e\u000f\u0006\u0001\uffff\uffff\u0000\u000f\u0012"+
-		"\u0001\u0000\u0000\u0000\u0010\u0012\u0003\u0006\u0003\u0000\u0011\u000b"+
-		"\u0001\u0000\u0000\u0000\u0011\u0010\u0001\u0000\u0000\u0000\u0012\u0003"+
-		"\u0001\u0000\u0000\u0000\u0013\u0014\u0006\u0002\uffff\uffff\u0000\u0014"+
-		"\u0017\u0005\u0003\u0000\u0000\u0015\u0017\u0005\u0004\u0000\u0000\u0016"+
-		"\u0013\u0001\u0000\u0000\u0000\u0016\u0015\u0001\u0000\u0000\u0000\u0017"+
-		"\u001d\u0001\u0000\u0000\u0000\u0018\u0019\n\u0003\u0000\u0000\u0019\u001a"+
-		"\u0005\u0002\u0000\u0000\u001a\u001c\u0003\u0006\u0003\u0000\u001b\u0018"+
-		"\u0001\u0000\u0000\u0000\u001c\u001f\u0001\u0000\u0000\u0000\u001d\u001b"+
-		"\u0001\u0000\u0000\u0000\u001d\u001e\u0001\u0000\u0000\u0000\u001e\u0005"+
-		"\u0001\u0000\u0000\u0000\u001f\u001d\u0001\u0000\u0000\u0000 !\u0003\u0004"+
-		"\u0002\u0000!\u0007\u0001\u0000\u0000\u0000\u0003\u0011\u0016\u001d";
+		"\u0004\u0001\u0004\u001a\u0002\u0000\u0007\u0000\u0002\u0001\u0007\u0001"+
+		"\u0002\u0002\u0007\u0002\u0002\u0003\u0007\u0003\u0001\u0000\u0001\u0000"+
+		"\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001"+
+		"\u0003\u0001\u0011\b\u0001\u0001\u0002\u0001\u0002\u0001\u0002\u0003\u0002"+
+		"\u0016\b\u0002\u0001\u0003\u0001\u0003\u0001\u0003\u0000\u0000\u0004\u0000"+
+		"\u0002\u0004\u0006\u0000\u0000\u0017\u0000\b\u0001\u0000\u0000\u0000\u0002"+
+		"\u0010\u0001\u0000\u0000\u0000\u0004\u0015\u0001\u0000\u0000\u0000\u0006"+
+		"\u0017\u0001\u0000\u0000\u0000\b\t\u0003\u0002\u0001\u0000\t\u0001\u0001"+
+		"\u0000\u0000\u0000\n\u000b\u0003\u0004\u0002\u0000\u000b\f\u0005\u0001"+
+		"\u0000\u0000\f\r\u0003\u0006\u0003\u0000\r\u000e\u0006\u0001\uffff\uffff"+
+		"\u0000\u000e\u0011\u0001\u0000\u0000\u0000\u000f\u0011\u0003\u0006\u0003"+
+		"\u0000\u0010\n\u0001\u0000\u0000\u0000\u0010\u000f\u0001\u0000\u0000\u0000"+
+		"\u0011\u0003\u0001\u0000\u0000\u0000\u0012\u0013\u0005\u0002\u0000\u0000"+
+		"\u0013\u0016\u0003\u0006\u0003\u0000\u0014\u0016\u0005\u0003\u0000\u0000"+
+		"\u0015\u0012\u0001\u0000\u0000\u0000\u0015\u0014\u0001\u0000\u0000\u0000"+
+		"\u0016\u0005\u0001\u0000\u0000\u0000\u0017\u0018\u0003\u0004\u0002\u0000"+
+		"\u0018\u0007\u0001\u0000\u0000\u0000\u0002\u0010\u0015";
 	public static final ATN _ATN =
 		new ATNDeserializer().deserialize(_serializedATN.toCharArray());
 	static {
