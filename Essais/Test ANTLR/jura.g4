@@ -9,77 +9,76 @@ grammar jura; // grammaire du projet
 file : class* class_Main EOF ;
 
 // Classe
-class : CLASS ident (EXTENDS ident)? LBRACE decl* RBRACE ;
+class : 'class' ident ('extends' ident)? '{' decl* '}' ;
 
 // Déclarations
-decl : type ident SEMICOLON
+decl : type ident ';'
      | constructor
      | method
      ;
 
 // Constructeur
-constructor : ident LPAREN params? RPAREN LBRACE stmt* RBRACE ;
+constructor : ident '(' params? ')' '{' stmt* '}' ;
 
 // Méthode
-method : (type | VOID) ident LPAREN params? RPAREN LBRACE stmt* RBRACE ;
+method : (type | 'void') ident '(' params? ')' '{' stmt* '}' ;
 
 // Paramètres
-params : type ident (COMMA type ident)* ;
+params : type ident
+       | type ident ',' params
+       ;
 
 // Types
-type : BOOLEAN
-     | INT
+type : 'boolean'
+     | 'int'
      | ident
      ;
 
 // Classe Main
-class_Main : CLASS MAIN LBRACE
-             PUBLIC STATIC VOID MAIN_METHOD LPAREN STRING_TYPE ident LBRACK RBRACK RPAREN LBRACE stmt* RBRACE
-             RBRACE
+class_Main : 'class' 'Main' '{'
+             'public' 'static' 'void' 'main' '(' 'String' ident '[' ']' ')' '{' stmt* '}'
+             '}'
            ;
 
 // Expressions avec gestion de la précédence
-expr : LPAREN expr RPAREN                                    # ParenExpr
-     | integer                                               # IntegerExpr
+expr : integer                                               # IntegerExpr
      | STRING                                                # StringExpr
-     | TRUE                                                  # TrueExpr
-     | FALSE                                                 # FalseExpr
-     | THIS                                                  # ThisExpr
-     | NULL                                                  # NullExpr
+     | 'true'                                                  # TrueExpr
+     | 'false'                                                 # FalseExpr
+     | 'this'                                                  # ThisExpr
+     | 'null'                                                  # NullExpr
+     | '(' expr ')'                                    # ParenExpr
      | ident                                                 # IdentExpr
-     | NEW ident LPAREN lexpr? RPAREN                        # NewExpr
-     | expr DOT ident                                        # FieldAccessExpr
-     | ident LPAREN lexpr? RPAREN                            # MethodCallExpr
-     | expr DOT ident LPAREN lexpr? RPAREN                   # ObjectMethodCallExpr
-     | LPAREN type RPAREN expr                               # CastExpr
-     | MINUS expr                                            # UnaryMinusExpr
-     | NOT expr                                              # NotExpr
-     | expr (MULT | DIV | MOD) expr                          # MultDivModExpr
-     | expr (PLUS | MINUS) expr                              # PlusMinusExpr
-     | expr (LT | LE | GT | GE) expr                         # RelationalExpr
-     | expr INSTANCEOF type                                  # InstanceofExpr
-     | expr (EQ | NE) expr                                   # EqualityExpr
-     | expr AND expr                                         # AndExpr
-     | expr OR expr                                          # OrExpr
-     | ident ASSIGN expr                                     # AssignExpr
-     | expr DOT ident ASSIGN expr                            # FieldAssignExpr
+     | expr '.' ident                                        # FieldAccessExpr
+     | ident '=' expr                                   # EqualityExpr
+     | expr '.' ident '=' expr                          # JECONNAISPAS
+     | ident '(' lexpr? ')'                            # MethodCallExpr
+     | expr '.' ident '(' lexpr? ')'                   # ObjectMethodCallExpr
+     | 'new' ident '(' lexpr? ')'                        # NewExpr
+     | '!' expr                                         # NotThisExpression
+     | '-' expr                                         # MinusThisExpr
+     | expr binop expr                                 # BinopExpr
+     | '(' type ')' expr                               # CastExpr
+     | expr 'instanceof' type                                  # InstanceofExpr
      ;
 
 // Opérateurs binaires (non utilisé car intégré dans expr)
-binop : EQ | NE | LT | LE | GT | GE | PLUS | MINUS | MULT | DIV | MOD | AND | OR ;
+binop : '==' | '!=' | '<' | '<=' | '>' | '>=' | '+' | '-' | '*' | '/' | '%' | '&&' | '||' ;
 
 // Liste d'expressions
-lexpr : expr (COMMA expr)* ;
+lexpr : expr
+      | expr ',' expr ;
 
 // Instructions
-stmt : SEMICOLON                                                        # EmptyStmt
-     | expr SEMICOLON                                                   # ExprStmt
-     | type ident SEMICOLON                                             # VarDeclStmt
-     | type ident ASSIGN expr SEMICOLON                                 # VarDeclAssignStmt
-     | IF LPAREN expr RPAREN stmt (ELSE stmt)?                          # IfStmt
-     | FOR LPAREN expr? SEMICOLON expr? SEMICOLON expr? RPAREN stmt     # ForStmt
-     | LBRACE stmt* RBRACE                                              # BlockStmt
-     | RETURN expr? SEMICOLON                                           # ReturnStmt
+stmt : ';'                                                        # EmptyStmt
+     | expr ';'                                                   # ExprStmt
+     | type ident ';'                                             # VarDeclStmt
+     | type ident '=' expr ';'                                 # VarDeclAssignStmt
+     | 'if' '(' expr ')' stmt                          # IfStmt
+     | 'if' '(' expr ')' stmt 'else' stmt             # IfElseStmt
+     | 'for' '(' expr? ';' expr? ';' expr? ')' stmt     # ForStmt
+     | '{' stmt* '}'                                              # BlockStmt
+     | 'return' expr? ';'                                           # ReturnStmt
      ;
 
 
@@ -96,53 +95,7 @@ integer : ZERO | ONE_TO_NINE DIGIT*;
 
 // Tokens 
 
-// Mot-clés
-BOOLEAN : 'boolean' ;
-CLASS : 'class' ;
-ELSE : 'else' ;
-EXTENDS : 'extends' ;
-FALSE : 'false' ;
-FOR : 'for' ;
-IF : 'if' ;
-INSTANCEOF : 'instanceof' ;
-INT : 'int' ;
-NEW : 'new' ;
-NULL : 'null' ;
-PUBLIC : 'public' ;
-RETURN : 'return' ;
-STATIC : 'static' ;
-THIS : 'this' ;
-TRUE : 'true' ;
-VOID : 'void' ;
-MAIN : 'Main' ;
-MAIN_METHOD : 'main' ;
-STRING_TYPE : 'String' ;
-
 // Opérateurs et symboles
-ASSIGN : '=' ;
-EQ : '==' ;
-NE : '!=' ;
-LT : '<' ;
-LE : '<=' ;
-GT : '>' ;
-GE : '>=' ;
-PLUS : '+' ;
-MINUS : '-' ;
-MULT : '*' ;
-DIV : '/' ;
-MOD : '%' ;
-AND : '&&' ;
-OR : '||' ;
-NOT : '!' ;
-DOT : '.' ;
-COMMA : ',' ;
-SEMICOLON : ';' ;
-LPAREN : '(' ;
-RPAREN : ')' ;
-LBRACE : '{' ;
-RBRACE : '}' ;
-LBRACK : '[' ;
-RBRACK : ']' ;
 UNDERSCORE : '_' ;
 
 // chiffre et lettres

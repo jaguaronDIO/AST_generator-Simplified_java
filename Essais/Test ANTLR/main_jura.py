@@ -3,7 +3,7 @@ from juraLexer import juraLexer
 from juraParser import juraParser
 from juraListener import juraListener
 
-input_text = input('> ')
+input_text = input('Entrez du texte\n> ')
 lexer = juraLexer(InputStream(input_text))
 stream = CommonTokenStream(lexer)
 parser = juraParser(stream)
