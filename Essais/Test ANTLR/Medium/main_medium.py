@@ -43,10 +43,17 @@ stream.seek(0)
 
 try:
     tree = parser.s_prime()
+
+    # Vérifier si tous les tokens ont été consommés par l'analyseur
+    if stream.LT(1).type != Token.EOF:  # ce n'est pas la fin du stream, il reste des tokens
+        token = stream.LT(1)
+        msg = f"Token inattendu: '{token.text}'. Erreur :"
+        parser_error_listener.syntaxError(parser, token, token.line, token.column, msg, None) # ajoute l'erreur
+
     print("\n=== ARBRE SYNTAXIQUE ===")
     print(tree.toStringTree(recog=parser))
     
-    # Afficher les erreurs capturées
+        # Afficher les erreurs capturées
     if lexer_error_listener.errors or parser_error_listener.errors:
         print("\n=== ERREURS DÉTECTÉES ===")
         for error in lexer_error_listener.errors + parser_error_listener.errors:
