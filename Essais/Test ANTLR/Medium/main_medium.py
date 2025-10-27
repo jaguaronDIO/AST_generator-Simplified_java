@@ -61,10 +61,16 @@ try:
     else:
         print("\nAucune erreur détectée")
     
-    # Walker
-    print("\n=== PARCOURS DE L'ARBRE ===")
+    # Walker = parcours l'arbre noeud par noeud et le listener contient des méthodes qui sont utilisées lorsque le walkeur entre ou sort d'un noeud.
+    print("\n=== CONSTRUCTION DE L'AST ===")
+    listener = mediumListener()
     walker = ParseTreeWalker()
-    walker.walk(mediumListener(), tree)
+    walker.walk(listener, tree)
+
+    # Récupérer et afficher l'AST
+    ast = listener.get_ast()
+    print("\n=== AST CONSTRUIT ===")
+    print(ast)
     
 except Exception as e:
     print(f"\nException levée: {e}")
