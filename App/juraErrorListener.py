@@ -1,4 +1,6 @@
+from antlr4 import *
 from antlr4.error.ErrorListener import ErrorListener
+from antlr4.error.Errors import NoViableAltException, InputMismatchException
 
 class JuraErrorListener(ErrorListener):
     """
@@ -14,6 +16,29 @@ class JuraErrorListener(ErrorListener):
         """
         Called when a syntax error is detected
         """
+        
+        # vérification de si c'est une erreur
+        if isinstance(recognizer, Lexer):
+            print("Non reconnu par le lexer")
+        elif isinstance(recognizer, Parser):
+            print("Non reconnu par la grammaire")
+            
+        exception_type = type(e).__name__
+        print(f"Exception type: {exception_type}")
+        
+        if isinstance(e, NoViableAltException):
+            print("Parser couldn't find a valid path")
+            # e.startToken - where the problem started
+            # e.offendingToken - the problematic token
+            
+        elif isinstance(e, InputMismatchException):
+            print("Token didn't match what was expected")
+            # e.offendingToken - the wrong token
+            
+        # Access the offending token from exception
+        if hasattr(e, 'offendingToken'):
+            print(f"Problematic token: {e.offendingToken.text}")
+    
         # Store error information
         error_info = {
             'line': line,
