@@ -4,8 +4,7 @@ from antlr4.error.Errors import NoViableAltException, InputMismatchException
 
 class JuraErrorListener(ErrorListener):
     """
-    Custom error listener for Jura parser that displays
-    errors with context and visual indicators
+    Error listener personnalisé
     """
     def __init__(self, input_text):
         super().__init__()
@@ -14,30 +13,8 @@ class JuraErrorListener(ErrorListener):
     
     def syntaxError(self, recognizer, offendingSymbol, line, column, msg, e):
         """
-        Called when a syntax error is detected
+        Appelé quand une erreur grammaticale est détectée
         """
-        
-        # vérification de si c'est une erreur
-        if isinstance(recognizer, Lexer):
-            print("Non reconnu par le lexer")
-        elif isinstance(recognizer, Parser):
-            print("Non reconnu par la grammaire")
-            
-        exception_type = type(e).__name__
-        print(f"Exception type: {exception_type}")
-        
-        if isinstance(e, NoViableAltException):
-            print("Parser couldn't find a valid path")
-            # e.startToken - where the problem started
-            # e.offendingToken - the problematic token
-            
-        elif isinstance(e, InputMismatchException):
-            print("Token didn't match what was expected")
-            # e.offendingToken - the wrong token
-            
-        # Access the offending token from exception
-        if hasattr(e, 'offendingToken'):
-            print(f"Problematic token: {e.offendingToken.text}")
     
         # Store error information
         error_info = {
@@ -53,10 +30,10 @@ class JuraErrorListener(ErrorListener):
     
     def _display_error(self, line, column, msg, offendingSymbol):
         """
-        Display error with visual indicator showing exact position
+        Affiche les erreurs avec un maximum de détails
         """
         print(f"\n{'='*70}")
-        print(f"SYNTAX ERROR at line {line}, column {column}")
+        print(f"Erreur grammaticale à la ligne {line} et la colonne {column}")
         print(f"{'='*70}")
         
         # Get the problematic line (line numbers are 1-indexed)
@@ -84,7 +61,7 @@ class JuraErrorListener(ErrorListener):
             
             # Show context: previous and next lines if available
             if line > 1 and line - 1 <= len(self.lines):
-                print(f"\n  Context:")
+                print(f"\n  Contexte:")
                 print(f"  {line - 1} | {self.lines[line - 2]}")
             
             print(f"  {line} | {error_line}")
@@ -93,28 +70,28 @@ class JuraErrorListener(ErrorListener):
                 print(f"  {line + 1} | {self.lines[line]}")
         
         # Display error message
-        print(f"\n  Error: {msg}")
+        print(f"\n  Message d'erreur d'antlr : {msg}")
         
         if offendingSymbol:
             symbol_text = offendingSymbol.text if offendingSymbol.text else '<EOF>'
-            print(f"  Problematic token: '{symbol_text}'")
+            print(f"  Token problématique: '{symbol_text}'")
         
         print(f"{'='*70}\n")
     
     def has_errors(self):
-        """Check if any errors were detected"""
+        """Regarde si des erreurs ont été détectées"""
         return len(self.errors) > 0
     
     def get_error_summary(self):
-        """Get a summary of all errors"""
+        """Résumé des erreurs détectées"""
         if not self.has_errors():
-            return "No errors found."
+            return "Aucune erreur trouvé."
         
         summary = f"\n{'='*70}\n"
-        summary += f"SUMMARY: Found {len(self.errors)} error(s)\n"
+        summary += f"Résumé: {len(self.errors)} erreurs trouvées \n"
         summary += f"{'='*70}\n"
         
         for i, error in enumerate(self.errors, 1):
-            summary += f"\n{i}. Line {error['line']}:{error['column']} - {error['message']}\n"
+            summary += f"\n{i}. Ligne {error['line']}, Colonne {error['column']} : {error['message']}\n"
         
         return summary

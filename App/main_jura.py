@@ -4,8 +4,7 @@ from juraParser import juraParser
 from juraListener import juraListener
 from juraErrorListener import JuraErrorListener
 
-error_code_1 = """
-class Test {
+error_code_1 = """class Test {
     int x
 }
 
