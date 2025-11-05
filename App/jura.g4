@@ -76,7 +76,7 @@ expr : INTEGER                                              # IntegerExpr
      | expr '.' IDENT '(' lexpr? ')'                   # ObjectMethodCallExpr
      | 'new' IDENT '(' lexpr? ')'                        # NewExpr
      | ('!' | '-' | '(' type ')') expr                                        # UnaryExpr
-     | expr ('*' | '//' | '%') expr                          # MultDivModExpr
+     | expr ('*' | '/' | '%') expr                          # MultDivModExpr
      | expr ('+' | '-') expr                              # PlusMinusExpr
      | expr ('<' | '<=' | '>' | '>=') expr                         # RelationalExpr
      | expr 'instanceof' type                                  # InstanceofExpr
