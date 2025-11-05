@@ -9,61 +9,98 @@ grammar jura; // grammaire du projet
 file : class* class_Main EOF ;
 
 // Classe
-class : 'class' ident ('extends' ident)? '{' decl* '}' ;
+class : 'class' IDENT ('extends' IDENT)? '{' decl* '}' ;
 
 // Déclarations
-decl : type ident ';'
+decl : type IDENT ';'
      | constructor
      | method
      ;
 
 // Constructeur
-constructor : ident '(' params? ')' '{' stmt* '}' ;
+constructor : IDENT '(' params? ')' '{' stmt* '}' ;
 
 // Méthode
-method : (type | 'void') ident '(' params? ')' '{' stmt* '}' ;
+method : (type | 'void') IDENT '(' params? ')' '{' stmt* '}' ;
 
 // Paramètres
-params : type ident
-       | type ident ',' params
+params : type IDENT
+       | type IDENT ',' params
        ;
 
 // Types
 type : 'boolean'
      | 'int'
-     | ident
+     | IDENT
      ;
 
 // Classe Main
 class_Main : 'class' 'Main' '{'
-             'public' 'static' 'void' 'main' '(' 'String' ident '[' ']' ')' '{' stmt* '}'
+             'public' 'static' 'void' 'main' '(' 'String' IDENT '[' ']' ')' '{' stmt* '}'
              '}'
            ;
 
 // Expressions avec gestion de la précédence
-expr : integer                                               # IntegerExpr
+// expr : INTEGER                                               # IntegerExpr
+//     | STRING                                                # StringExpr
+//     | 'true'                                                  # TrueExpr
+//     | 'false'                                                 # FalseExpr
+//     | 'this'                                                  # ThisExpr
+//     | 'null'                                                  # NullExpr
+//     | '(' expr ')'                                    # ParenExpr
+//     | IDENT                                                 # IdentExpr
+//     | expr '.' IDENT                                        # FieldAccessExpr
+//     | IDENT '=' expr                                   # EqualityExpr
+//     | expr '.' IDENT '=' expr                          # JECONNAISPAS
+//     | IDENT '(' lexpr? ')'                            # MethodCallExpr
+//     | expr '.' IDENT '(' lexpr? ')'                   # ObjectMethodCallExpr
+//     | 'new' IDENT '(' lexpr? ')'                        # NewExpr
+//     | '!' expr                                         # NotThisExpression
+//     | '-' expr                                         # MinusThisExpr
+//     | binop                         # BinopExpr
+//     | '(' type ')' expr                               # CastExpr
+//     | expr 'instanceof' type                                  # InstanceofExpr
+//     ;
+
+expr : INTEGER                                              # IntegerExpr
      | STRING                                                # StringExpr
      | 'true'                                                  # TrueExpr
      | 'false'                                                 # FalseExpr
+     | '(' expr ')'                                             # ParenExpr
      | 'this'                                                  # ThisExpr
      | 'null'                                                  # NullExpr
-     | '(' expr ')'                                    # ParenExpr
-     | ident                                                 # IdentExpr
-     | expr '.' ident                                        # FieldAccessExpr
-     | ident '=' expr                                   # EqualityExpr
-     | expr '.' ident '=' expr                          # JECONNAISPAS
-     | ident '(' lexpr? ')'                            # MethodCallExpr
-     | expr '.' ident '(' lexpr? ')'                   # ObjectMethodCallExpr
-     | 'new' ident '(' lexpr? ')'                        # NewExpr
-     | '!' expr                                         # NotThisExpression
-     | '-' expr                                         # MinusThisExpr
-     | expr binop expr                                 # BinopExpr
-     | '(' type ')' expr                               # CastExpr
+     | IDENT                                                 # IdentExpr
+     | expr '.' IDENT                                        # FieldAccessExpr
+     | expr '.' IDENT '=' expr                           # PropertyAssignExpr
+     | IDENT '(' lexpr? ')'                            # MethodCallExpr
+     | expr '.' IDENT '(' lexpr? ')'                   # ObjectMethodCallExpr
+     | 'new' IDENT '(' lexpr? ')'                        # NewExpr
+     | ('!' | '-' | '(' type ')') expr                                        # UnaryExpr
+     | expr ('*' | '//' | '%') expr                          # MultDivModExpr
+     | expr ('+' | '-') expr                              # PlusMinusExpr
+     | expr ('<' | '<=' | '>' | '>=') expr                         # RelationalExpr
      | expr 'instanceof' type                                  # InstanceofExpr
+     | expr ('==' | '!=') expr                                   # EqualityExpr
+     | expr '&&' expr                                         # AndExpr
+     | expr '||' expr                                          # OrExpr
+     | IDENT '=' expr                                       # AssignExpr
+//     | (IDENT | expr '.' IDENT) '=' expr                                     # AssignExpr
+
      ;
 
 // Opérateurs binaires (non utilisé car intégré dans expr)
 binop : '==' | '!=' | '<' | '<=' | '>' | '>=' | '+' | '-' | '*' | '/' | '%' | '&&' | '||' ;
+
+//'.'
+//'-' | (unaire) | '!' | 'cast' -----> assoc droite
+//'*' '//' '%'
+//'+' '-' ---------> assoc gauche
+//'<' '<=' '>' '>=' instanceof
+//'==' '!='
+//'&&'
+//'||'
+//'=' ------>assoc droite
+
 
 // Liste d'expressions
 lexpr : expr
@@ -72,8 +109,8 @@ lexpr : expr
 // Instructions
 stmt : ';'                                                        # EmptyStmt
      | expr ';'                                                   # ExprStmt
-     | type ident ';'                                             # VarDeclStmt
-     | type ident '=' expr ';'                                 # VarDeclAssignStmt
+     | type IDENT ';'                                             # VarDeclStmt
+     | type IDENT '=' expr ';'                                 # VarDeclAssignStmt
      | 'if' '(' expr ')' stmt                          # IfStmt
      | 'if' '(' expr ')' stmt 'else' stmt             # IfElseStmt
      | 'for' '(' expr? ';' expr? ';' expr? ')' stmt     # ForStmt
@@ -84,8 +121,8 @@ stmt : ';'                                                        # EmptyStmt
 
 // REGLES-TOKENS
 
-ident : (ALPHA | UNDERSCORE) (ALPHA | UNDERSCORE | DIGIT)*;
-integer : ZERO | ONE_TO_NINE DIGIT*;
+IDENT : (ALPHA | UNDERSCORE) (ALPHA | UNDERSCORE | DIGIT)*;
+INTEGER : ZERO | ONE_TO_NINE DIGIT*;
 
 
 
