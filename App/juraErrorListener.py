@@ -16,7 +16,7 @@ class JuraErrorListener(ErrorListener):
         Appelé quand une erreur grammaticale est détectée
         """
     
-        # Store error information
+        # Stocke les infos de l'erreur trouvée dans l'attribut errors de l'error listener
         error_info = {
             'line': line,
             'column': column,
@@ -25,7 +25,7 @@ class JuraErrorListener(ErrorListener):
         }
         self.errors.append(error_info)
         
-        # Display the error with context
+        # Affiche l'erreur trouvée avec un plusieurs détails
         self._display_error(line, column, msg, offendingSymbol)
     
     def _display_error(self, line, column, msg, offendingSymbol):
@@ -36,30 +36,28 @@ class JuraErrorListener(ErrorListener):
         print(f"Erreur grammaticale à la ligne {line} et la colonne {column}")
         print(f"{'='*70}")
         
-        # Get the problematic line (line numbers are 1-indexed)
+        # Récupérer la ligne où il y a le problème (Les lignes commencent à 1)
         if 0 < line <= len(self.lines):
             error_line = self.lines[line - 1]
             
-            # Display line with line number
-            print(f"\n  {line} | {error_line}")
-            
-            # Create pointer to error position
-            # Account for line number prefix length
+            # affiche la ligne à problème avec son numéro
             line_prefix = f"  {line} | "
+            print(f"\n{line_prefix}{error_line}")
+            
+            # créé le pointeur qui montre ou l'erreur est graphiqument
             pointer = ' ' * (len(line_prefix) + column) + '^'
             
-            # If we have the offending symbol, show it with more context
+            # Si il y a un token qui a provoqué l'erreur on va chercher à mettre des ^ tout en dessous de lui
             if offendingSymbol:
                 symbol_text = offendingSymbol.text if offendingSymbol.text else '<EOF>'
                 symbol_length = len(symbol_text) if symbol_text != '<EOF>' else 1
                 
-                # Underline the entire symbol
                 if symbol_length > 1:
                     pointer = ' ' * (len(line_prefix) + column) + '^' + '~' * (symbol_length - 1)
             
             print(f"{pointer}")
             
-            # Show context: previous and next lines if available
+            # On affiches les lignes précedentes et suivantes si elles existent
             if line > 1 and line - 1 <= len(self.lines):
                 print(f"\n  Contexte:")
                 print(f"  {line - 1} | {self.lines[line - 2]}")
@@ -69,7 +67,7 @@ class JuraErrorListener(ErrorListener):
             if line < len(self.lines):
                 print(f"  {line + 1} | {self.lines[line]}")
         
-        # Display error message
+        # Affiche le message d'erreur antlr
         print(f"\n  Message d'erreur d'antlr : {msg}")
         
         if offendingSymbol:
