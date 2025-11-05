@@ -33,7 +33,7 @@ class JuraErrorListener(ErrorListener):
         Affiche les erreurs avec un maximum de détails
         """
         print(f"\n{'='*70}")
-        print(f"Erreur grammaticale à la ligne {line} et la colonne {column}")
+        print(f"Erreur grammaticale à la ligne {line} et la colonne {column+1}")
         print(f"{'='*70}")
         
         # Récupérer la ligne où il y a le problème (Les lignes commencent à 1)
@@ -90,6 +90,6 @@ class JuraErrorListener(ErrorListener):
         summary += f"{'='*70}\n"
         
         for i, error in enumerate(self.errors, 1):
-            summary += f"\n{i}. Ligne {error['line']}, Colonne {error['column']} : {error['message']}\n"
+            summary += f"\n{i}. Ligne {error['line']}, Colonne {error['column']+1} : {error['message']}\n"
         
         return summary
