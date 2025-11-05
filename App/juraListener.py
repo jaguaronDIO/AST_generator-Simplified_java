@@ -314,21 +314,21 @@ class juraListener(ParseTreeListener):
         pass
 
 
-    # Enter a parse tree produced by juraParser#VarDeclAssignStmt.
-    def enterVarDeclAssignStmt(self, ctx:juraParser.VarDeclAssignStmtContext):
-        pass
-
-    # Exit a parse tree produced by juraParser#VarDeclAssignStmt.
-    def exitVarDeclAssignStmt(self, ctx:juraParser.VarDeclAssignStmtContext):
-        pass
-
-
     # Enter a parse tree produced by juraParser#VarDeclStmt.
     def enterVarDeclStmt(self, ctx:juraParser.VarDeclStmtContext):
         pass
 
     # Exit a parse tree produced by juraParser#VarDeclStmt.
     def exitVarDeclStmt(self, ctx:juraParser.VarDeclStmtContext):
+        pass
+
+
+    # Enter a parse tree produced by juraParser#VarDeclAssignStmt.
+    def enterVarDeclAssignStmt(self, ctx:juraParser.VarDeclAssignStmtContext):
+        pass
+
+    # Exit a parse tree produced by juraParser#VarDeclAssignStmt.
+    def exitVarDeclAssignStmt(self, ctx:juraParser.VarDeclAssignStmtContext):
         pass
 
 
