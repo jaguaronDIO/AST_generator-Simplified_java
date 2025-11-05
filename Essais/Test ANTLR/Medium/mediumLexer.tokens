@@ -1,7 +1,6 @@
 EQUAL=1
 MULT=2
 IDF=3
-NB=4
-WS=5
+WS=4
 '='=1
 '*'=2

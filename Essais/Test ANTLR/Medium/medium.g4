@@ -7,7 +7,7 @@ grammar medium; // grammaire un peu plus complète pour tester les erreurs et la
 
 // grammaire
 
-s_prime : s EOF ;
+s_prime : s ;
 
 s : g EQUAL d    { 
 if hasattr(self, '_last_was_assign'): 
@@ -16,7 +16,7 @@ if hasattr(self, '_last_was_assign'):
 }
   | d ;
 
-g : g MULT d | IDF | NB;
+g : MULT d | IDF;
 d : g;
 
 // tokens
@@ -24,6 +24,5 @@ d : g;
 EQUAL : '=';
 MULT : '*'; 
 IDF : [a-z]+;
-NB : '0'|[1-9][0-9]*;
 
 WS : [ \t\r\n]+ -> skip ;
