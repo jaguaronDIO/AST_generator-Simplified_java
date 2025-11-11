@@ -1,12 +1,22 @@
 # Generated from jura.g4 by ANTLR 4.13.1
+from PrettyPrint import PrettyPrintTree
+
 from antlr4 import *
 if "." in __name__:
     from .juraParser import juraParser
 else:
     from juraParser import juraParser
 
+from nodes import *
+
 # This class defines a complete listener for a parse tree produced by juraParser.
 class juraListener(ParseTreeListener):
+
+    def __init__(self):
+        self.stack = []
+
+    def get_stack(self):
+        return self.stack
 
     # Enter a parse tree produced by juraParser#file.
     def enterFile(self, ctx:juraParser.FileContext):
@@ -23,7 +33,27 @@ class juraListener(ParseTreeListener):
 
     # Exit a parse tree produced by juraParser#class.
     def exitClass(self, ctx:juraParser.ClassContext):
-        pass
+        if ctx.IDENT():
+            class_name = ""
+            class_extends = None
+            declarations = None
+            if (len(ctx.IDENT()) >= 1):
+                class_name = IDENT(ctx.IDENT()[0].getText())
+            if (len(ctx.IDENT()) >= 2):
+                class_extends = IDENT(ctx.IDENT()[1].getText())
+            # Obtenir les declarations
+            declarations = []
+            nb_decl = len(ctx.decl())
+            for i in range(nb_decl):
+                declarations.append(self.stack.pop())
+            if len(declarations) == 0:
+                declarations = None
+            else:
+                declarations.reverse()
+            class_node = Class(class_name, class_extends, declarations)
+            self.stack.append(class_node)
+        else:
+            print("[exitClass] The class isn't correct!")
 
 
     # Enter a parse tree produced by juraParser#decl.
@@ -32,7 +62,24 @@ class juraListener(ParseTreeListener):
 
     # Exit a parse tree produced by juraParser#decl.
     def exitDecl(self, ctx:juraParser.DeclContext):
-        pass
+        # if ctx.type_():
+        #     print("type:", ctx.type_().getText())
+        if ctx.IDENT():
+            ident = IDENT(ctx.IDENT().getText())
+            type = self.stack.pop()
+            decl = VarDeclaration(type, ident)
+            self.stack.append(decl)
+            print("Added declaration:", type.value, ident.value)
+        # else:
+        #     print("[exitDecl] No ident given after type declaration!")
+        if ctx.constructor():
+            constructor = self.stack.pop()
+
+            print("Added constructor:", constructor)
+        if ctx.method():
+            method = self.stack.pop()
+            print("Added method:", method)
+            self.stack.append(MethodDeclaration(method))
 
 
     # Enter a parse tree produced by juraParser#constructor.
@@ -41,7 +88,19 @@ class juraListener(ParseTreeListener):
 
     # Exit a parse tree produced by juraParser#constructor.
     def exitConstructor(self, ctx:juraParser.ConstructorContext):
-        pass
+        if ctx.IDENT():
+            print(self.stack)
+            constructor_name = IDENT(ctx.IDENT().getText())
+            params = None
+            if ctx.params():
+                params = self.stack.pop()
+            statements = []
+            while len(self.stack) != 0:
+                statements.append(self.stack.pop())
+            if len(statements) == 0:
+                statements = None
+            method = Constructor(constructor_name, params, statements)
+            self.stack.append(method)
 
 
     # Enter a parse tree produced by juraParser#method.
@@ -50,7 +109,40 @@ class juraListener(ParseTreeListener):
 
     # Exit a parse tree produced by juraParser#method.
     def exitMethod(self, ctx:juraParser.MethodContext):
-        pass
+        if ctx.type_():
+            type = self.stack.pop()
+            print("Non void method! type:", type)
+            #TODO
+        else:
+            print("-----void method-----")
+            if ctx.IDENT():
+                method_name = IDENT(ctx.IDENT().getText())
+
+                statements = []
+                reading_statements = len(self.stack) != 0
+                print("stack:", self.stack)
+                pt = PrettyPrintTree(get_children=lambda x: x.get_children(), get_val=lambda x: str(x))
+                for item in self.stack:
+                    pt(item)
+                    print()
+                nb_stmts = len(ctx.stmt())
+
+                for i in range(nb_stmts):
+                    statement = self.stack.pop()
+                    statements.append(statement)
+
+                if len(statements) == 0:
+                    statements = None
+                else:
+                    statements.reverse()
+
+                params = None
+                if ctx.params():
+                    params = self.stack.pop()
+
+                method = Method("void", method_name, params, statements)
+                self.stack.append(method)
+
 
 
     # Enter a parse tree produced by juraParser#params.
@@ -59,7 +151,14 @@ class juraListener(ParseTreeListener):
 
     # Exit a parse tree produced by juraParser#params.
     def exitParams(self, ctx:juraParser.ParamsContext):
-        pass
+        if ctx.IDENT():
+            ident = IDENT(ctx.IDENT().getText())
+            params = None
+            if ctx.params():
+                params = self.stack.pop()
+            type = self.stack.pop()
+            self.stack.append(Params(type, ident, params))
+            print("Added params:", type.value, ident.value, params)
 
 
     # Enter a parse tree produced by juraParser#type.
@@ -68,7 +167,14 @@ class juraListener(ParseTreeListener):
 
     # Exit a parse tree produced by juraParser#type.
     def exitType(self, ctx:juraParser.TypeContext):
-        pass
+        if ctx.IDENT():
+            val = IDENT(ctx.IDENT().getText())
+        else:
+            val = ctx.getText()
+
+        self.stack.append(Type(val))
+        print("Added type:", val)
+
 
 
     # Enter a parse tree produced by juraParser#class_Main.
@@ -320,7 +426,12 @@ class juraListener(ParseTreeListener):
 
     # Exit a parse tree produced by juraParser#VarDeclStmt.
     def exitVarDeclStmt(self, ctx:juraParser.VarDeclStmtContext):
-        pass
+        if ctx.IDENT():
+            ident = IDENT(ctx.IDENT().getText())
+            type = self.stack.pop()
+            stmt = Statement() # [ident, type]
+            self.stack.append(stmt)
+            print("Added var declaration statement:", type.value, ident.value)
 
 
     # Enter a parse tree produced by juraParser#VarDeclAssignStmt.
@@ -374,7 +485,11 @@ class juraListener(ParseTreeListener):
 
     # Exit a parse tree produced by juraParser#ReturnStmt.
     def exitReturnStmt(self, ctx:juraParser.ReturnStmtContext):
-        pass
+        expr = None
+        if ctx.expr():
+            expr = self.stack.pop()
+        self.stack.append(Return(expr))
+        print("Added return statement", expr)
 
 
 

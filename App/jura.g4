@@ -40,28 +40,6 @@ class_Main : 'class' 'Main' '{'
              '}'
            ;
 
-// Expressions avec gestion de la précédence
-// expr : INTEGER                                               # IntegerExpr
-//     | STRING                                                # StringExpr
-//     | 'true'                                                  # TrueExpr
-//     | 'false'                                                 # FalseExpr
-//     | 'this'                                                  # ThisExpr
-//     | 'null'                                                  # NullExpr
-//     | '(' expr ')'                                    # ParenExpr
-//     | IDENT                                                 # IdentExpr
-//     | expr '.' IDENT                                        # FieldAccessExpr
-//     | IDENT '=' expr                                   # EqualityExpr
-//     | expr '.' IDENT '=' expr                          # JECONNAISPAS
-//     | IDENT '(' lexpr? ')'                            # MethodCallExpr
-//     | expr '.' IDENT '(' lexpr? ')'                   # ObjectMethodCallExpr
-//     | 'new' IDENT '(' lexpr? ')'                        # NewExpr
-//     | '!' expr                                         # NotThisExpression
-//     | '-' expr                                         # MinusThisExpr
-//     | binop                         # BinopExpr
-//     | '(' type ')' expr                               # CastExpr
-//     | expr 'instanceof' type                                  # InstanceofExpr
-//     ;
-
 expr : INTEGER                                              # IntegerExpr
      | STRING                                                # StringExpr
      | 'true'                                                  # TrueExpr
