@@ -16,7 +16,29 @@ class MediumErrorListener(ErrorListener):
             error_msg += f" (Token: '{offendingSymbol.text}')"
         self.errors.append(error_msg)
 
-input_text = input('> ')
+#input_text = input('> ')
+input_text = """class quoi {
+
+	int feur;
+	
+	quoi(int x){
+		this.feur = x
+	}
+
+
+class Main { 
+	public static void main(String args[]) {
+		
+		int x;
+		
+		quoi = new quoi(5);
+		
+		x = -quoi.feur + !0 * 86 // 45 - 6 && 1 <= (int) 1,1 + 1 || 0 ;
+		
+		return x;
+		}
+	}
+"""
 
 lexer = juraLexer(InputStream(input_text))
 lexer_error_listener = MediumErrorListener()
@@ -70,9 +92,9 @@ try:
     walker.walk(listener, tree)
 
     # Récupérer et afficher l'AST
-    ast = listener.get_ast()
-    print("\n=== AST CONSTRUIT ===")
-    print(ast)
+    #ast = listener.get_ast()
+    #print("\n=== AST CONSTRUIT ===")
+    #print(ast)
     
 except Exception as e:
     print(f"\nException levée: {e}")

@@ -1,10 +1,5 @@
 grammar jura; // grammaire du projet
 
-
-
-
-// grammaire
-
 // Axiome
 file : class* class_Main EOF ;
 
@@ -119,30 +114,11 @@ stmt : ';'                                                        # EmptyStmt
      ;
 
 
-// REGLES-TOKENS
+// TOKENS
 
-IDENT : (ALPHA | UNDERSCORE) (ALPHA | UNDERSCORE | DIGIT)*;
-INTEGER : ZERO | ONE_TO_NINE DIGIT*;
-
-
-
-
-
-
-
-// Tokens 
-
-// Opérateurs et symboles
-UNDERSCORE : '_' ;
-
-// chiffre et lettres
-DIGIT : [0-9];
-ALPHA : [a-z] | [A-Z];
-ZERO : '0';
-ONE_TO_NINE: [1-9];
-
-//Strings
-STRING : '"' (~["])* '"' ;
+IDENT : [a-zA-Z_] [a-zA-Z_0-9]*;
+INTEGER : '0' | [1-9] [0-9]*;
+STRING  : '"' (~["\r\n])* '"' ;
 
 // Espaces blancs
 WS : [ \t\r\n]+ -> skip ;
