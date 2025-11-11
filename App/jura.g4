@@ -109,7 +109,7 @@ stmt : ';'                                                        # EmptyStmt
 // TOKENS
 IDENT : [a-zA-Z_] [a-zA-Z_0-9]*;
 INTEGER : '0' | [1-9] [0-9]*;
-STRING  : '"' (~["\r\n])* '"' ;
+STRING  : '"' ( '\\"' | ~["\\] )* '"' ;
 
 // Espaces blancs
 WS : [ \t\r\n]+ -> skip ;

@@ -9,7 +9,7 @@ error_code_1 = """class quoi {
     int feur;
     
     quoi(int x){
-        this.feur = x;
+        this.feur = "c\\"x";
     }
  }
 
