@@ -22,9 +22,9 @@ input_text = """class quoi {
 	int feur;
 	
 	quoi(int x){
-		this.feur = x
+		this.feur = x;
 	}
-
+}
 
 class Main { 
 	public static void main(String args[]) {
@@ -33,7 +33,7 @@ class Main {
 		
 		quoi = new quoi(5);
 		
-		x = -quoi.feur + !0 * 86 // 45 - 6 && 1 <= (int) 1,1 + 1 || 0 ;
+		x = -quoi.feur + !0 * 86 || 45 - 6 && 1 <= (int) 1 + 1 || 0 + 2;
 		
 		return x;
 		}
