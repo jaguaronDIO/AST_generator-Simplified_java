@@ -25,8 +25,7 @@ class JuraVisitor(ParseTreeVisitor):
         """decl : type IDENT ';'
                 | constructor
                 | method ;"""
-        # Dans le parser Python, la règle 'type' est nommée 'type_' pour éviter le conflit avec le mot réservé Python.
-        if hasattr(ctx, 'type_') and ctx.type_() and ctx.IDENT():
+        if ctx.type_() and ctx.IDENT():
             return FieldDeclNode(ctx.type_().getText(), ctx.IDENT().getText())
         if ctx.constructor():
             return self.visit(ctx.constructor())
@@ -45,7 +44,7 @@ class JuraVisitor(ParseTreeVisitor):
     # Méthode
     def visitMethod(self, ctx: juraParser.MethodContext):
         """method : (type | 'void') IDENT '(' params? ')' '{' stmt* '}' ;"""
-        return_type = ctx.type_().getText() if hasattr(ctx, 'type_') and ctx.type_() else None  # None => void 
+        return_type = ctx.type_().getText() if ctx.type_() else None
         name = ctx.IDENT().getText()  # IDENT
         params = self.visit(ctx.params()) if ctx.params() else []  # params?
         body = [self.visit(s) for s in ctx.stmt()]  # stmt*
@@ -190,7 +189,7 @@ class JuraVisitor(ParseTreeVisitor):
             if i < n and ctx.getChild(i).getText() == '(':
                 i += 1
                 args: List[ExprNode] = []
-                # args présents ?
+                # lexpr ?
                 if i < n and ctx.getChild(i).getText() != ')':
                     args = self.visit(ctx.getChild(i))
                     i += 1
@@ -252,7 +251,6 @@ class JuraVisitor(ParseTreeVisitor):
         if ctx.getChildCount() == 3 and ctx.getChild(0).getText() == '(':
             return self.visit(ctx.getChild(1))
 
-        # Fallback
         return self.visitChildren(ctx)
 
     def visitLexpr(self, ctx: juraParser.LexprContext):

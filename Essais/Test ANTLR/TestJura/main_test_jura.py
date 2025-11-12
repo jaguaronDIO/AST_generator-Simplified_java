@@ -44,8 +44,6 @@ parser.removeErrorListeners()  # Retirer le listener par défaut
 parser.addErrorListener(parser_error_listener)
 
 try:
-    # Le parser généré définit la méthode d'entrée comme `file_()` (note le suffixe underscore)
-    # (cf. juraParser.py) — appeler la bonne méthode pour obtenir la racine.
     tree = parser.file_()
 
     # Vérifier si tous les tokens ont été consommés par l'analyseur
