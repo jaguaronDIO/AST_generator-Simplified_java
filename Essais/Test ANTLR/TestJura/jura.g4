@@ -84,9 +84,6 @@ finalExpr : INTEGER
     ;
 
 
-// Opérateurs binaires (non utilisé car intégré dans expr)
-binop : '==' | '!=' | '<' | '<=' | '>' | '>=' | '+' | '-' | '*' | '/' | '%' | '&&' | '||' ;
-
 // Liste d'expressions
 lexpr : expr
       | expr ',' lexpr ;
@@ -95,15 +92,13 @@ lexpr : expr
 stmt : ';'                                                        # EmptyStmt
      | expr ';'                                                   # ExprStmt
      | type IDENT ';'                                             # VarDeclStmt
-     | type IDENT '=' expr ';'                                 # VarDeclAssignStmt
-     | 'if' '(' expr ')' stmt                          # IfStmt
-     | 'if' '(' expr ')' stmt 'else' stmt             # IfElseStmt
-     | 'for' '(' expr? ';' expr? ';' expr? ')' stmt     # ForStmt
+     | type IDENT '=' expr ';'                                    # VarDeclAssignStmt
+     | 'if' '(' expr ')' stmt                                     # IfStmt
+     | 'if' '(' expr ')' stmt 'else' stmt                         # IfElseStmt
+     | 'for' '(' expr? ';' expr? ';' expr? ')' stmt               # ForStmt
      | '{' stmt* '}'                                              # BlockStmt
-     | 'return' expr? ';'                                           # ReturnStmt
+     | 'return' expr? ';'                                         # ReturnStmt
      ;
-
-
 
 
 // TOKENS
@@ -117,4 +112,3 @@ WS : [ \t\r\n]+ -> skip ;
 // Commentaires
 COMMENT : '//' ~[\r\n]* -> skip ;
 BLOCK_COMMENT : '/*' .*? '*/' -> skip ;
-

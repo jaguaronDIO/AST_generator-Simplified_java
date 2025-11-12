@@ -18,23 +18,14 @@ class JuraErrorListener(ErrorListener):
             error_msg += f" (Token: '{offendingSymbol.text}')"
         self.errors.append(error_msg)
 
-input_text = """class quoi {
-
-	int feur;
-	
-	quoi(int x){
-		this.feur = x;
-	}
-}
-
+input_text = """
 class Main { 
 	public static void main(String args[]) {
 		
 		int x;
 		
-		quoi = new quoi(5);
 		
-		x = -quoi.feur + 2;
+		x = 5 / 4 + 2;
 		
 		return x;
 		}
