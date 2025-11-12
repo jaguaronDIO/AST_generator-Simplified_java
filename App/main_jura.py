@@ -6,14 +6,12 @@ from juraErrorListener import JuraErrorListener
 from Test.test import *
 
 
-error_code_1 = Test_method_no_parentheses
-
-input_text = error_code_1
+input_text = Test_method_no_parentheses
 
 lexer = juraLexer(InputStream(input_text))
 lexer.removeErrorListeners()
 
-error_listener = JuraErrorListener(error_code_1)
+error_listener = JuraErrorListener(input_text)
 lexer.addErrorListener(error_listener)
 
 stream = CommonTokenStream(lexer)
