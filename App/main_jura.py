@@ -6,27 +6,30 @@ from juraErrorListener import JuraErrorListener
 from Test.test import *
 
 
-input_text = Test_method_no_parentheses
+input_text = input()
 
-lexer = juraLexer(InputStream(input_text))
-lexer.removeErrorListeners()
-
-error_listener = JuraErrorListener(input_text)
-lexer.addErrorListener(error_listener)
-
-stream = CommonTokenStream(lexer)
-parser = juraParser(stream)
-parser.removeErrorListeners()
-parser.addErrorListener(error_listener)
-
-tree = parser.file_()
-
-print(tree.toStringTree(recog=parser))
-
-if error_listener.has_errors():
-    print(error_listener.get_error_summary())
+if input_text == "Test":
+    foncion_test_success()
 else:
-    print("✓ Parsing successful!")
+    lexer = juraLexer(InputStream(input_text))
+    lexer.removeErrorListeners()
 
-walker = ParseTreeWalker()
-walker.walk(juraListener(), tree)
+    error_listener = JuraErrorListener(input_text)
+    lexer.addErrorListener(error_listener)
+
+    stream = CommonTokenStream(lexer)
+    parser = juraParser(stream)
+    parser.removeErrorListeners()
+    parser.addErrorListener(error_listener)
+
+    tree = parser.file_()
+
+    print(tree.toStringTree(recog=parser))
+
+    if error_listener.has_errors():
+        print(error_listener.get_error_summary())
+    else:
+        print("✓ Parsing successful!")
+
+    walker = ParseTreeWalker()
+    walker.walk(juraListener(), tree)
