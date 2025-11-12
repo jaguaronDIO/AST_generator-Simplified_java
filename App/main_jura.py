@@ -3,33 +3,15 @@ from juraLexer import juraLexer
 from juraParser import juraParser
 from juraListener import juraListener
 from juraErrorListener import JuraErrorListener
+from Test.test import *
 
-error_code_1 = """class quoi {
 
-    int feur;
-    
-    quoi(int x){
-        this.feur = "c\\"x";
-    }
- }
-
-class Main {
-    public static void main(String args[]) {    
-        int x;
-        quoi = new quoi(5);
-        x = -quoi.feur + !0 * 86 || 45 - 6 && 1 <= (int) 1 + 1 || 0 +2 ;
-  
-        return x;
-        }
-    }
-"""
-
-input_text = error_code_1
+input_text = Test_method_no_parentheses
 
 lexer = juraLexer(InputStream(input_text))
 lexer.removeErrorListeners()
 
-error_listener = JuraErrorListener(error_code_1)
+error_listener = JuraErrorListener(input_text)
 lexer.addErrorListener(error_listener)
 
 stream = CommonTokenStream(lexer)
