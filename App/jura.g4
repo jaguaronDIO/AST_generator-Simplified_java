@@ -1,9 +1,4 @@
-grammar jura; // grammaire du projet
-
-
-
-
-// grammaire
+grammar jura; // Grammaire du projet - pour ANTLR4
 
 // Axiome
 file : class* class_Main EOF ;
@@ -40,71 +35,61 @@ class_Main : 'class' 'Main' '{'
              '}'
            ;
 
-// Expressions avec gestion de la précédence
-// expr : INTEGER                                               # IntegerExpr
-//     | STRING                                                # StringExpr
-//     | 'true'                                                  # TrueExpr
-//     | 'false'                                                 # FalseExpr
-//     | 'this'                                                  # ThisExpr
-//     | 'null'                                                  # NullExpr
-//     | '(' expr ')'                                    # ParenExpr
-//     | IDENT                                                 # IdentExpr
-//     | expr '.' IDENT                                        # FieldAccessExpr
-//     | IDENT '=' expr                                   # EqualityExpr
-//     | expr '.' IDENT '=' expr                          # JECONNAISPAS
-//     | IDENT '(' lexpr? ')'                            # MethodCallExpr
-//     | expr '.' IDENT '(' lexpr? ')'                   # ObjectMethodCallExpr
-//     | 'new' IDENT '(' lexpr? ')'                        # NewExpr
-//     | '!' expr                                         # NotThisExpression
-//     | '-' expr                                         # MinusThisExpr
-//     | binop                         # BinopExpr
-//     | '(' type ')' expr                               # CastExpr
-//     | expr 'instanceof' type                                  # InstanceofExpr
-//     ;
+// Expressions
+// plus la règle est basse dans la hiérarchie, plus la priorité est haute
+// la récursivité à gauche permet de gérer l'associativité à gauche
+// la récursivité à droite permet de gérer l'associativité à droite
 
-expr : INTEGER                                              # IntegerExpr
-     | STRING                                                # StringExpr
-     | 'true'                                                  # TrueExpr
-     | 'false'                                                 # FalseExpr
-     | '(' expr ')'                                             # ParenExpr
-     | 'this'                                                  # ThisExpr
-     | 'null'                                                  # NullExpr
-     | IDENT                                                 # IdentExpr
-     | expr '.' IDENT                                        # FieldAccessExpr
-     | expr '.' IDENT '=' expr                           # PropertyAssignExpr
-     | IDENT '(' lexpr? ')'                            # MethodCallExpr
-     | expr '.' IDENT '(' lexpr? ')'                   # ObjectMethodCallExpr
-     | 'new' IDENT '(' lexpr? ')'                        # NewExpr
-     | ('!' | '-' | '(' type ')') expr                                        # UnaryExpr
-     | expr ('*' | '/' | '%') expr                          # MultDivModExpr
-     | expr ('+' | '-') expr                              # PlusMinusExpr
-     | expr ('<' | '<=' | '>' | '>=') expr                         # RelationalExpr
-     | expr 'instanceof' type                                  # InstanceofExpr
-     | expr ('==' | '!=') expr                                   # EqualityExpr
-     | expr '&&' expr                                         # AndExpr
-     | expr '||' expr                                          # OrExpr
-     | IDENT '=' expr                                       # AssignExpr
-//     | (IDENT | expr '.' IDENT) '=' expr                                     # AssignExpr
+expr : orExpr ('=' expr)? 
+    ;
 
-     ;
+orExpr : andExpr ('||' andExpr)*
+    ;
+
+andExpr : equalityExpr ('&&' equalityExpr)*
+    ;
+
+equalityExpr : relationalExpr (('==' | '!=') relationalExpr)*
+    ;
+
+relationalExpr : additiveExpr (('<' | '<=' | '>' | '>=' | 'instanceof') additiveExpr)*
+    ;
+
+additiveExpr : multiplicativeExpr (('+' | '-') multiplicativeExpr)*
+    ;
+
+multiplicativeExpr : unaryExpr (('*' | '/' | '%') unaryExpr)*
+    ;
+
+unaryExpr : ('!' | '-') unaryExpr
+    | castExpr
+    ;
+
+castExpr : '(' type ')' unaryExpr
+    | pointExpr
+    ;
+
+pointExpr : finalExpr ('.' IDENT ('(' lexpr? ')')? )*
+    ;
+
+finalExpr : INTEGER
+    | STRING
+    | 'true'
+    | 'false'
+    | 'this'
+    | 'null'
+    | IDENT ('(' lexpr? ')')?
+    | 'new' IDENT '(' lexpr? ')'
+    | '(' expr ')'
+    ;
+
 
 // Opérateurs binaires (non utilisé car intégré dans expr)
 binop : '==' | '!=' | '<' | '<=' | '>' | '>=' | '+' | '-' | '*' | '/' | '%' | '&&' | '||' ;
 
-//'.'
-//'-' | (unaire) | '!' | 'cast' -----> assoc droite
-//'*' '//' '%'
-//'+' '-' ---------> assoc gauche
-//'<' '<=' '>' '>=' instanceof
-//'==' '!='
-//'&&'
-//'||'
-//'=' ------>assoc droite
-
-
 // Liste d'expressions
 lexpr : expr
-      | expr ',' expr ;
+      | expr ',' lexpr ;
 
 // Instructions
 stmt : ';'                                                        # EmptyStmt
@@ -119,30 +104,12 @@ stmt : ';'                                                        # EmptyStmt
      ;
 
 
-// REGLES-TOKENS
-
-IDENT : (ALPHA | UNDERSCORE) (ALPHA | UNDERSCORE | DIGIT)*;
-INTEGER : ZERO | ONE_TO_NINE DIGIT*;
 
 
-
-
-
-
-
-// Tokens 
-
-// Opérateurs et symboles
-UNDERSCORE : '_' ;
-
-// chiffre et lettres
-DIGIT : [0-9];
-ALPHA : [a-z] | [A-Z];
-ZERO : '0';
-ONE_TO_NINE: [1-9];
-
-//Strings
-STRING : '"' (~["])* '"' ;
+// TOKENS
+IDENT : [a-zA-Z_] [a-zA-Z_0-9]*;
+INTEGER : '0' | [1-9] [0-9]*;
+STRING  : '"' ( '\\"' | ~["\\] )* '"' ;
 
 // Espaces blancs
 WS : [ \t\r\n]+ -> skip ;

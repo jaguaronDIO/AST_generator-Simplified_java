@@ -1,4 +1,4 @@
-# Generated from jura.g4 by ANTLR 4.13.1
+# Generated from jura.g4 by ANTLR 4.13.2
 from antlr4 import *
 if "." in __name__:
     from .juraParser import juraParser
@@ -80,174 +80,102 @@ class juraListener(ParseTreeListener):
         pass
 
 
-    # Enter a parse tree produced by juraParser#StringExpr.
-    def enterStringExpr(self, ctx:juraParser.StringExprContext):
+    # Enter a parse tree produced by juraParser#expr.
+    def enterExpr(self, ctx:juraParser.ExprContext):
         pass
 
-    # Exit a parse tree produced by juraParser#StringExpr.
-    def exitStringExpr(self, ctx:juraParser.StringExprContext):
-        pass
-
-
-    # Enter a parse tree produced by juraParser#IdentExpr.
-    def enterIdentExpr(self, ctx:juraParser.IdentExprContext):
-        pass
-
-    # Exit a parse tree produced by juraParser#IdentExpr.
-    def exitIdentExpr(self, ctx:juraParser.IdentExprContext):
+    # Exit a parse tree produced by juraParser#expr.
+    def exitExpr(self, ctx:juraParser.ExprContext):
         pass
 
 
-    # Enter a parse tree produced by juraParser#TrueExpr.
-    def enterTrueExpr(self, ctx:juraParser.TrueExprContext):
+    # Enter a parse tree produced by juraParser#orExpr.
+    def enterOrExpr(self, ctx:juraParser.OrExprContext):
         pass
 
-    # Exit a parse tree produced by juraParser#TrueExpr.
-    def exitTrueExpr(self, ctx:juraParser.TrueExprContext):
-        pass
-
-
-    # Enter a parse tree produced by juraParser#ObjectMethodCallExpr.
-    def enterObjectMethodCallExpr(self, ctx:juraParser.ObjectMethodCallExprContext):
-        pass
-
-    # Exit a parse tree produced by juraParser#ObjectMethodCallExpr.
-    def exitObjectMethodCallExpr(self, ctx:juraParser.ObjectMethodCallExprContext):
+    # Exit a parse tree produced by juraParser#orExpr.
+    def exitOrExpr(self, ctx:juraParser.OrExprContext):
         pass
 
 
-    # Enter a parse tree produced by juraParser#MinusThisExpr.
-    def enterMinusThisExpr(self, ctx:juraParser.MinusThisExprContext):
+    # Enter a parse tree produced by juraParser#andExpr.
+    def enterAndExpr(self, ctx:juraParser.AndExprContext):
         pass
 
-    # Exit a parse tree produced by juraParser#MinusThisExpr.
-    def exitMinusThisExpr(self, ctx:juraParser.MinusThisExprContext):
-        pass
-
-
-    # Enter a parse tree produced by juraParser#InstanceofExpr.
-    def enterInstanceofExpr(self, ctx:juraParser.InstanceofExprContext):
-        pass
-
-    # Exit a parse tree produced by juraParser#InstanceofExpr.
-    def exitInstanceofExpr(self, ctx:juraParser.InstanceofExprContext):
+    # Exit a parse tree produced by juraParser#andExpr.
+    def exitAndExpr(self, ctx:juraParser.AndExprContext):
         pass
 
 
-    # Enter a parse tree produced by juraParser#FalseExpr.
-    def enterFalseExpr(self, ctx:juraParser.FalseExprContext):
-        pass
-
-    # Exit a parse tree produced by juraParser#FalseExpr.
-    def exitFalseExpr(self, ctx:juraParser.FalseExprContext):
-        pass
-
-
-    # Enter a parse tree produced by juraParser#NullExpr.
-    def enterNullExpr(self, ctx:juraParser.NullExprContext):
-        pass
-
-    # Exit a parse tree produced by juraParser#NullExpr.
-    def exitNullExpr(self, ctx:juraParser.NullExprContext):
-        pass
-
-
-    # Enter a parse tree produced by juraParser#IntegerExpr.
-    def enterIntegerExpr(self, ctx:juraParser.IntegerExprContext):
-        pass
-
-    # Exit a parse tree produced by juraParser#IntegerExpr.
-    def exitIntegerExpr(self, ctx:juraParser.IntegerExprContext):
-        pass
-
-
-    # Enter a parse tree produced by juraParser#EqualityExpr.
+    # Enter a parse tree produced by juraParser#equalityExpr.
     def enterEqualityExpr(self, ctx:juraParser.EqualityExprContext):
         pass
 
-    # Exit a parse tree produced by juraParser#EqualityExpr.
+    # Exit a parse tree produced by juraParser#equalityExpr.
     def exitEqualityExpr(self, ctx:juraParser.EqualityExprContext):
         pass
 
 
-    # Enter a parse tree produced by juraParser#JECONNAISPAS.
-    def enterJECONNAISPAS(self, ctx:juraParser.JECONNAISPASContext):
+    # Enter a parse tree produced by juraParser#relationalExpr.
+    def enterRelationalExpr(self, ctx:juraParser.RelationalExprContext):
         pass
 
-    # Exit a parse tree produced by juraParser#JECONNAISPAS.
-    def exitJECONNAISPAS(self, ctx:juraParser.JECONNAISPASContext):
-        pass
-
-
-    # Enter a parse tree produced by juraParser#NewExpr.
-    def enterNewExpr(self, ctx:juraParser.NewExprContext):
-        pass
-
-    # Exit a parse tree produced by juraParser#NewExpr.
-    def exitNewExpr(self, ctx:juraParser.NewExprContext):
+    # Exit a parse tree produced by juraParser#relationalExpr.
+    def exitRelationalExpr(self, ctx:juraParser.RelationalExprContext):
         pass
 
 
-    # Enter a parse tree produced by juraParser#CastExpr.
+    # Enter a parse tree produced by juraParser#additiveExpr.
+    def enterAdditiveExpr(self, ctx:juraParser.AdditiveExprContext):
+        pass
+
+    # Exit a parse tree produced by juraParser#additiveExpr.
+    def exitAdditiveExpr(self, ctx:juraParser.AdditiveExprContext):
+        pass
+
+
+    # Enter a parse tree produced by juraParser#multiplicativeExpr.
+    def enterMultiplicativeExpr(self, ctx:juraParser.MultiplicativeExprContext):
+        pass
+
+    # Exit a parse tree produced by juraParser#multiplicativeExpr.
+    def exitMultiplicativeExpr(self, ctx:juraParser.MultiplicativeExprContext):
+        pass
+
+
+    # Enter a parse tree produced by juraParser#unaryExpr.
+    def enterUnaryExpr(self, ctx:juraParser.UnaryExprContext):
+        pass
+
+    # Exit a parse tree produced by juraParser#unaryExpr.
+    def exitUnaryExpr(self, ctx:juraParser.UnaryExprContext):
+        pass
+
+
+    # Enter a parse tree produced by juraParser#castExpr.
     def enterCastExpr(self, ctx:juraParser.CastExprContext):
         pass
 
-    # Exit a parse tree produced by juraParser#CastExpr.
+    # Exit a parse tree produced by juraParser#castExpr.
     def exitCastExpr(self, ctx:juraParser.CastExprContext):
         pass
 
 
-    # Enter a parse tree produced by juraParser#FieldAccessExpr.
-    def enterFieldAccessExpr(self, ctx:juraParser.FieldAccessExprContext):
+    # Enter a parse tree produced by juraParser#pointExpr.
+    def enterPointExpr(self, ctx:juraParser.PointExprContext):
         pass
 
-    # Exit a parse tree produced by juraParser#FieldAccessExpr.
-    def exitFieldAccessExpr(self, ctx:juraParser.FieldAccessExprContext):
-        pass
-
-
-    # Enter a parse tree produced by juraParser#ParenExpr.
-    def enterParenExpr(self, ctx:juraParser.ParenExprContext):
-        pass
-
-    # Exit a parse tree produced by juraParser#ParenExpr.
-    def exitParenExpr(self, ctx:juraParser.ParenExprContext):
+    # Exit a parse tree produced by juraParser#pointExpr.
+    def exitPointExpr(self, ctx:juraParser.PointExprContext):
         pass
 
 
-    # Enter a parse tree produced by juraParser#NotThisExpression.
-    def enterNotThisExpression(self, ctx:juraParser.NotThisExpressionContext):
+    # Enter a parse tree produced by juraParser#finalExpr.
+    def enterFinalExpr(self, ctx:juraParser.FinalExprContext):
         pass
 
-    # Exit a parse tree produced by juraParser#NotThisExpression.
-    def exitNotThisExpression(self, ctx:juraParser.NotThisExpressionContext):
-        pass
-
-
-    # Enter a parse tree produced by juraParser#ThisExpr.
-    def enterThisExpr(self, ctx:juraParser.ThisExprContext):
-        pass
-
-    # Exit a parse tree produced by juraParser#ThisExpr.
-    def exitThisExpr(self, ctx:juraParser.ThisExprContext):
-        pass
-
-
-    # Enter a parse tree produced by juraParser#MethodCallExpr.
-    def enterMethodCallExpr(self, ctx:juraParser.MethodCallExprContext):
-        pass
-
-    # Exit a parse tree produced by juraParser#MethodCallExpr.
-    def exitMethodCallExpr(self, ctx:juraParser.MethodCallExprContext):
-        pass
-
-
-    # Enter a parse tree produced by juraParser#BinopExpr.
-    def enterBinopExpr(self, ctx:juraParser.BinopExprContext):
-        pass
-
-    # Exit a parse tree produced by juraParser#BinopExpr.
-    def exitBinopExpr(self, ctx:juraParser.BinopExprContext):
+    # Exit a parse tree produced by juraParser#finalExpr.
+    def exitFinalExpr(self, ctx:juraParser.FinalExprContext):
         pass
 
 
@@ -347,24 +275,6 @@ class juraListener(ParseTreeListener):
 
     # Exit a parse tree produced by juraParser#ReturnStmt.
     def exitReturnStmt(self, ctx:juraParser.ReturnStmtContext):
-        pass
-
-
-    # Enter a parse tree produced by juraParser#ident.
-    def enterIdent(self, ctx:juraParser.IdentContext):
-        pass
-
-    # Exit a parse tree produced by juraParser#ident.
-    def exitIdent(self, ctx:juraParser.IdentContext):
-        pass
-
-
-    # Enter a parse tree produced by juraParser#integer.
-    def enterInteger(self, ctx:juraParser.IntegerContext):
-        pass
-
-    # Exit a parse tree produced by juraParser#integer.
-    def exitInteger(self, ctx:juraParser.IntegerContext):
         pass
 
 

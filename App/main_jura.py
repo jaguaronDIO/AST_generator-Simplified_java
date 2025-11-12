@@ -4,15 +4,24 @@ from juraParser import juraParser
 from juraListener import juraListener
 from juraErrorListener import JuraErrorListener
 
-error_code_1 = """class Test {
-    int x;
-}
+error_code_1 = """class quoi {
+
+    int feur;
+    
+    quoi(int x){
+        this.feur = "c\\"x";
+    }
+ }
 
 class Main {
-    public static void main(String args[]) {
-    ;    
+    public static void main(String args[]) {    
+        int x;
+        quoi = new quoi(5);
+        x = -quoi.feur + !0 * 86 || 45 - 6 && 1 <= (int) 1 + 1 || 0 +2 ;
+  
+        return x;
+        }
     }
-}
 """
 
 input_text = error_code_1
