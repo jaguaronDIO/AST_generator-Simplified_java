@@ -8,7 +8,7 @@ from Test.test import *
 
 input_text = input()
 
-if input_text == "Test":
+if input_text == "Test" // "test":
     foncion_test_success()
 else:
     lexer = juraLexer(InputStream(input_text))
