@@ -25,10 +25,10 @@ class JuraErrorListener(ErrorListener):
         }
         self.errors.append(error_info)
         
-        # Affiche l'erreur trouvée avec un plusieurs détails
-        self._display_error(line, column, msg, offendingSymbol)
+        # Affiche l'erreur trouvée avec plusieurs détails
+        self.display_error(line, column, msg, offendingSymbol, recognizer, e)
     
-    def _display_error(self, line, column, msg, offendingSymbol):
+    def display_error(self, line, column, msg, offendingSymbol, recognizer, e):
         """
         Affiche les erreurs avec un maximum de détails
         """
@@ -66,15 +66,42 @@ class JuraErrorListener(ErrorListener):
             
             if line < len(self.lines):
                 print(f"  {line + 1} | {self.lines[line]}")
-        
+                
         # Affiche le message d'erreur antlr
         print(f"\n  Message d'erreur d'antlr : {msg}")
         
         if offendingSymbol:
             symbol_text = offendingSymbol.text if offendingSymbol.text else '<EOF>'
-            print(f"  Token problématique: '{symbol_text}'")
+            print(f"  Token où l'erreur à été détectée: '{symbol_text}'")
+            
+        if isinstance(recognizer, Parser) and e is not None:
+            expected = recognizer.getExpectedTokens()
+            if expected:
+                # Convertion numéros de token en tokens
+                token_names = self.get_expected_tokens(expected, recognizer)
+                print(f"Il manque l'un des tokens suivants: {', '.join(token_names)}")
         
         print(f"{'='*70}\n")
+        
+    def get_expected_tokens(expected,recognizer):
+        token_names = []
+    
+        # Iterate through all intervals
+        for interval in expected.intervals:
+            # Iterate through the range of token types in this interval
+            for token_type in range(interval.start, interval.stop + 1):
+                # Try to get the literal name first (like ';', '{', etc.)
+                if token_type < len(recognizer.literalNames) and recognizer.literalNames[token_type]:
+                    literal = recognizer.literalNames[token_type]
+                    if literal != '<INVALID>':
+                        # Remove the quotes around literals
+                        token_names.append(literal.strip("'"))
+                # Otherwise get the symbolic name (like 'IDENT', 'INTEGER', etc.)
+                elif token_type < len(recognizer.symbolicNames) and recognizer.symbolicNames[token_type]:
+                    symbolic = recognizer.symbolicNames[token_type]
+                    if symbolic != '<INVALID>':
+                        token_names.append(symbolic)
+        return token_names
     
     def has_errors(self):
         """Regarde si des erreurs ont été détectées"""
