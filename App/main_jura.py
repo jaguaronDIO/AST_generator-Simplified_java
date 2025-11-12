@@ -3,26 +3,10 @@ from juraLexer import juraLexer
 from juraParser import juraParser
 from juraListener import juraListener
 from juraErrorListener import JuraErrorListener
+from Test.test import *
 
-error_code_1 = """class quoi {
 
-    int feur;
-    
-    quoi(int x){
-        this.feur = "c\\"x";
-    }
- }
-
-class Main {
-    public static void main(String args[]) {    
-        int x;
-        quoi = new quoi(5);
-        x = -quoi.feur + !0 * 86 || 45 - 6 && 1 <= (int) 1 + 1 || 0 +2 ;
-  
-        return x;
-        }
-    }
-"""
+error_code_1 = Test_method_no_parentheses
 
 input_text = error_code_1
 

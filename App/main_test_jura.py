@@ -3,6 +3,7 @@ from antlr4.error.ErrorListener import ErrorListener
 from juraLexer import juraLexer
 from juraParser import juraParser
 from juraListener import juraListener
+from Test.test import *
 
 # ErrorListener personnalisé
 class MediumErrorListener(ErrorListener):
@@ -17,28 +18,7 @@ class MediumErrorListener(ErrorListener):
         self.errors.append(error_msg)
 
 #input_text = input('> ')
-input_text = """class quoi {
-
-	int feur;
-	
-	quoi(int x){
-		this.feur = x;
-	}
-}
-
-class Main { 
-	public static void main(String args[]) {
-		
-		int x;
-		
-		quoi = new quoi(5);
-		
-		x = -quoi.feur + !0 * 86 || 45 - 6 && 1 <= (int) 1 + 1 || 0 + 2;
-		
-		return x;
-		}
-	}
-"""
+input_text =  Test_method_no_parentheses
 
 lexer = juraLexer(InputStream(input_text))
 lexer_error_listener = MediumErrorListener()
