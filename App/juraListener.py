@@ -179,15 +179,6 @@ class juraListener(ParseTreeListener):
         pass
 
 
-    # Enter a parse tree produced by juraParser#binop.
-    def enterBinop(self, ctx:juraParser.BinopContext):
-        pass
-
-    # Exit a parse tree produced by juraParser#binop.
-    def exitBinop(self, ctx:juraParser.BinopContext):
-        pass
-
-
     # Enter a parse tree produced by juraParser#lexpr.
     def enterLexpr(self, ctx:juraParser.LexprContext):
         pass

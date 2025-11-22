@@ -3,12 +3,13 @@ from antlr4.error.ErrorListener import ErrorListener
 from juraLexer import juraLexer
 from juraParser import juraParser
 from juraListener import juraListener
-from Test.test import *
+from juraVisitor import JuraVisitor
+from ast_to_dot import ast_to_dot
 
-# ErrorListener personnalisé
-class MediumErrorListener(ErrorListener):
+# ErrorListener personnalisé temporaire (à remplacer par le mieux de Nathael)
+class JuraErrorListener(ErrorListener):
     def __init__(self):
-        super(MediumErrorListener, self).__init__()
+        super(JuraErrorListener, self).__init__()
         self.errors = []
     
     def syntaxError(self, recognizer, offendingSymbol, line, column, msg, e):
@@ -17,35 +18,37 @@ class MediumErrorListener(ErrorListener):
             error_msg += f" (Token: '{offendingSymbol.text}')"
         self.errors.append(error_msg)
 
-#input_text = input('> ')
-input_text =  Test_method_no_parentheses
+input_text = """class quoi {
+    int result;
+
+    quoi(int seed) {
+        result = add(5, 10);
+    }
+
+    int feur;
+ }
+
+class Main {
+    public static void main(String args[]) {    
+        int x;
+        quoi q = new quoi(5);  
+        return x;
+        }
+    }
+"""
 
 lexer = juraLexer(InputStream(input_text))
-lexer_error_listener = MediumErrorListener()
+lexer_error_listener = JuraErrorListener()
 lexer.removeErrorListeners()  # Retirer le listener par défaut
 lexer.addErrorListener(lexer_error_listener) # et le remplacer le personnalisé
 
 stream = CommonTokenStream(lexer)
 parser = juraParser(stream)
-parser_error_listener = MediumErrorListener()
+parser_error_listener = JuraErrorListener()
 parser.removeErrorListeners()  # Retirer le listener par défaut
 parser.addErrorListener(parser_error_listener)
 
-"""
-# Afficher tous les tokens du stream
-print("\n=== TOKENS RECONNUS ===")
-stream.fill()  # Forcer la lecture de tous les tokens
-for token in stream.tokens:
-    token_name = parser.symbolicNames[token.type] if token.type < len(parser.symbolicNames) else "INCONNU"
-    print(f"Token: {token_name:10s} | Texte: '{token.text}'")
-
-# Reset du stream pour le parser
-stream.seek(0)
-"""
-
 try:
-    # Le parser généré définit la méthode d'entrée comme `file_()` (note le suffixe underscore)
-    # (cf. juraParser.py) — appeler la bonne méthode pour obtenir la racine.
     tree = parser.file_()
 
     # Vérifier si tous les tokens ont été consommés par l'analyseur
@@ -57,7 +60,7 @@ try:
     print("\n=== ARBRE SYNTAXIQUE ===")
     print(tree.toStringTree(recog=parser))
     
-        # Afficher les erreurs capturées
+    # Afficher les erreurs capturées
     if lexer_error_listener.errors or parser_error_listener.errors:
         print("\n=== ERREURS DÉTECTÉES ===")
         for error in lexer_error_listener.errors + parser_error_listener.errors:
@@ -65,16 +68,13 @@ try:
     else:
         print("\nAucune erreur détectée")
     
-    # Walker = parcours l'arbre noeud par noeud et le listener contient des méthodes qui sont utilisées lorsque le walkeur entre ou sort d'un noeud.
+    # Construction de l'AST avec le visiteur
     print("\n=== CONSTRUCTION DE L'AST ===")
-    listener = juraListener()
-    walker = ParseTreeWalker()
-    walker.walk(listener, tree)
+    visitor = JuraVisitor()
+    ast = visitor.visit(tree)
+    print(ast)
+    ast_to_dot(ast)
+  
 
-    # Récupérer et afficher l'AST
-    #ast = listener.get_ast()
-    #print("\n=== AST CONSTRUIT ===")
-    #print(ast)
-    
 except Exception as e:
     print(f"\nException levée: {e}")
