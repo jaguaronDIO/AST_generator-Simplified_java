@@ -19,17 +19,12 @@ class JuraErrorListener(ErrorListener):
         self.errors.append(error_msg)
 
 input_text = """
-class Main { 
-	public static void main(String args[]) {
-		
-		int x;
-		
-		
-		x = 5 / 4 + 2;
-		
-		return x;
-		}
-	}
+class Main {
+  public static void main(String args[]) {
+    int a; int b;
+    a = (b = 3 + 2);
+  }
+}
 """
 
 lexer = juraLexer(InputStream(input_text))

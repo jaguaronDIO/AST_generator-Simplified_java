@@ -70,16 +70,13 @@ class JuraVisitor(ParseTreeVisitor):
     def visitParams(self, ctx: juraParser.ParamsContext):
         """params : type IDENT (',' type IDENT)* ;"""
         params = []
-        
-        types = ctx.type_()  # Liste de tous les types
-        idents = ctx.IDENT()  # Liste de tous les IDENT
-        
-        for i in range(len(types)):
-            type_name = types[i].getText()
-            name = idents[i].getText()
-            params.append(ParamNode(type_name, name))
-        
+        type_name = ctx.type_().getText()  # type
+        name = ctx.IDENT().getText()  # IDENT
+        params.append(ParamNode(type_name, name))  # Premier paramètre
+        if ctx.params():
+            params.extend(self.visit(ctx.params()))  # Paramètres suivants
         return params
+
 
     # Classe Main
     def visitClass_Main(self, ctx: juraParser.Class_MainContext):
