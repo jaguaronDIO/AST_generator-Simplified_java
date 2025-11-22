@@ -1,7 +1,7 @@
 from typing import List, Optional, Any
 
 class ASTNode:
-    """Classe de base pour tous les nœuds de l'AST"""
+    """Classe de base pour tous les noeuds de l'AST"""
     pass
 
 class FileNode(ASTNode):
