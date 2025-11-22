@@ -84,8 +84,6 @@ finalExpr : INTEGER
     ;
 
 
-// Opérateurs binaires (non utilisé car intégré dans expr)
-binop : '==' | '!=' | '<' | '<=' | '>' | '>=' | '+' | '-' | '*' | '/' | '%' | '&&' | '||' ;
 
 // Liste d'expressions
 lexpr : expr
