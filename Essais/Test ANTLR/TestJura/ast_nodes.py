@@ -38,15 +38,14 @@ class FieldDeclNode(DeclNode):
 
 class MethodNode(DeclNode):
     """Représente une méthode : (type | 'void') IDENT '(' params? ')' '{' stmt* '}'"""
-    def __init__(self, return_type: Optional[str], name: str, params: List['ParamNode'], body: List['StmtNode']):
-        self.return_type = return_type  # None si void
+    def __init__(self, return_type: str, name: str, params: List['ParamNode'], body: List['StmtNode']):
+        self.return_type = return_type
         self.name = name
         self.params = params
         self.body = body
     
     def __repr__(self):
-        rt = self.return_type if self.return_type is not None else "void"
-        return f"Method(ret={rt}, name={self.name}, params={self.params})"
+        return f"Method(ret={self.return_type}, name={self.name}, params={self.params})"
 
 class ConstructorNode(DeclNode):
     """Représente un constructeur : IDENT '(' params? ')' '{' stmt* '}'"""
@@ -81,17 +80,17 @@ class StmtNode(ASTNode):
     """Classe de base pour les instructions"""
     pass
 
-class EmptyStmt(StmtNode):
+class EmptyStmtNode(StmtNode):
     def __repr__(self):
         return "Empty"
 
-class ExprStmt(StmtNode):
+class ExprStmtNode(StmtNode):
     def __init__(self, expr: 'ExprNode'):
         self.expr = expr
     def __repr__(self):
         return f"Expr({self.expr})"
 
-class VarDeclStmt(StmtNode):
+class VarDeclStmtNode(StmtNode):
     def __init__(self, type_name: str, name: str, init: Optional['ExprNode'] = None):
         self.type_name = type_name
         self.name = name
@@ -99,7 +98,7 @@ class VarDeclStmt(StmtNode):
     def __repr__(self):
         return f"DeclarationVar(type={self.type_name}, name={self.name}, init={self.init})"
 
-class IfStmt(StmtNode):
+class IfStmtNode(StmtNode):
     def __init__(self, condition: 'ExprNode', then_branch: 'StmtNode', else_branch: Optional['StmtNode'] = None):
         self.condition = condition
         self.then_branch = then_branch
@@ -107,7 +106,7 @@ class IfStmt(StmtNode):
     def __repr__(self):
         return f"IF(cond={self.condition}, then={self.then_branch}, else={self.else_branch})"
 
-class ForStmt(StmtNode):
+class ForStmtNode(StmtNode):
     def __init__(self, init: Optional['ExprNode'], condition: Optional['ExprNode'], update: Optional['ExprNode'], body: 'StmtNode'):
         self.init = init
         self.condition = condition
@@ -116,13 +115,13 @@ class ForStmt(StmtNode):
     def __repr__(self):
         return f"FOR(init={self.init}, cond={self.condition}, update={self.update}, body={self.body})"
 
-class BlockStmt(StmtNode):
+class BlockStmtNode(StmtNode):
     def __init__(self, statements: List['StmtNode']):
         self.statements = statements
     def __repr__(self):
         return f"BLOCK(n={len(self.statements)})"
 
-class ReturnStmt(StmtNode):
+class ReturnStmtNode(StmtNode):
     def __init__(self, expr: Optional['ExprNode']):
         self.expr = expr
     def __repr__(self):
@@ -132,14 +131,14 @@ class ReturnStmt(StmtNode):
 class ExprNode(ASTNode):
     pass
 
-class AssignExpr(ExprNode):
+class AssignExprNode(ExprNode):
     def __init__(self, target: ExprNode, value: ExprNode):
         self.target = target
         self.value = value
     def __repr__(self):
         return f"ASSIGN({self.target} = {self.value})"
 
-class BinaryExpr(ExprNode):
+class BinaryExprNode(ExprNode):
     def __init__(self, op: str, left: ExprNode, right: ExprNode):
         self.op = op
         self.left = left
@@ -147,28 +146,28 @@ class BinaryExpr(ExprNode):
     def __repr__(self):
         return f"({self.left} {self.op} {self.right})"
 
-class UnaryExpr(ExprNode):
+class UnaryExprNode(ExprNode):
     def __init__(self, op: str, expr: ExprNode):
         self.op = op
         self.expr = expr
     def __repr__(self):
         return f"({self.op}{self.expr})"
 
-class CastExpr(ExprNode):
+class CastExprNode(ExprNode):
     def __init__(self, type_name: str, expr: ExprNode):
         self.type_name = type_name
         self.expr = expr
     def __repr__(self):
         return f"(({self.type_name}) {self.expr})"
 
-class FieldAccess(ExprNode):
+class FieldAccessNode(ExprNode):
     def __init__(self, obj: ExprNode, name: str):
         self.obj = obj
         self.name = name
     def __repr__(self):
         return f"{self.obj}.{self.name}"
 
-class MethodCall(ExprNode):
+class MethodCallNode(ExprNode):
     def __init__(self, obj: ExprNode, name: str, args: List[ExprNode]):
         self.obj = obj
         self.name = name
@@ -176,47 +175,47 @@ class MethodCall(ExprNode):
     def __repr__(self):
         return f"{self.obj}.{self.name}({', '.join(map(str, self.args))})"
 
-class CallExpr(ExprNode):
+class CallExprNode(ExprNode):
     def __init__(self, callee: ExprNode, args: List[ExprNode]):
         self.callee = callee
         self.args = args
     def __repr__(self):
         return f"{self.callee}({', '.join(map(str, self.args))})"
 
-class NewExpr(ExprNode):
+class NewExprNode(ExprNode):
     def __init__(self, class_name: str, args: List[ExprNode]):
         self.class_name = class_name
         self.args = args
     def __repr__(self):
         return f"new {self.class_name}({', '.join(map(str, self.args))})"
 
-class IdentExpr(ExprNode):
+class IdentExprNode(ExprNode):
     def __init__(self, name: str):
         self.name = name
     def __repr__(self):
         return self.name
 
-class ThisExpr(ExprNode):
+class ThisExprNode(ExprNode):
     def __repr__(self):
         return "this"
 
-class NullLiteral(ExprNode):
+class NullLiteralNode(ExprNode):
     def __repr__(self):
         return "null"
 
-class IntLiteral(ExprNode):
+class IntLiteralNode(ExprNode):
     def __init__(self, value: int):
         self.value = value
     def __repr__(self):
         return str(self.value)
 
-class StringLiteral(ExprNode):
+class StringLiteralNode(ExprNode):
     def __init__(self, value: str):
         self.value = value
     def __repr__(self):
         return f"\"{self.value}\""
 
-class BoolLiteral(ExprNode):
+class BoolLiteralNode(ExprNode):
     def __init__(self, value: bool):
         self.value = value
     def __repr__(self):

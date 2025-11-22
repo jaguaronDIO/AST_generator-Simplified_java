@@ -6,7 +6,7 @@ from juraListener import juraListener
 from juraVisitor import JuraVisitor
 from ast_to_dot import ast_to_dot
 
-# ErrorListener personnalisé
+# ErrorListener personnalisé temporaire (à remplacer par le mieux de Nathael)
 class JuraErrorListener(ErrorListener):
     def __init__(self):
         super(JuraErrorListener, self).__init__()
@@ -55,7 +55,7 @@ try:
     print("\n=== ARBRE SYNTAXIQUE ===")
     print(tree.toStringTree(recog=parser))
     
-        # Afficher les erreurs capturées
+    # Afficher les erreurs capturées
     if lexer_error_listener.errors or parser_error_listener.errors:
         print("\n=== ERREURS DÉTECTÉES ===")
         for error in lexer_error_listener.errors + parser_error_listener.errors:

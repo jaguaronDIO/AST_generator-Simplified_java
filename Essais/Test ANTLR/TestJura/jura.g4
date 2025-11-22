@@ -19,9 +19,7 @@ constructor : IDENT '(' params? ')' '{' stmt* '}' ;
 method : (type | 'void') IDENT '(' params? ')' '{' stmt* '}' ;
 
 // Paramètres
-params : type IDENT
-       | type IDENT ',' params
-       ;
+params : type IDENT (',' type IDENT)* ;
 
 // Types
 type : 'boolean'
