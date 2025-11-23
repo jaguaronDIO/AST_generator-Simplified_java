@@ -13,7 +13,7 @@ class JuraErrorListener(ErrorListener):
     
     def syntaxError(self, recognizer, offendingSymbol, line, column, msg, e):
         """
-        Appelé quand une erreur grammaticale est détectée
+        Appelé quand une erreur est détectée
         """
     
         # Stocke les infos de l'erreur trouvée dans l'attribut errors de l'error listener
@@ -79,11 +79,11 @@ class JuraErrorListener(ErrorListener):
             if expected:
                 # Convertion numéros de token en tokens
                 token_names = self.get_expected_tokens(expected, recognizer)
-                print(f"Il manque l'un des tokens suivants: {', '.join(token_names)}")
+                print(f"Il manque l'un des tokens suivants: {' | '.join(token_names)}")
         
         print(f"{'='*70}\n")
         
-    def get_expected_tokens(expected,recognizer):
+    def get_expected_tokens(self,expected,recognizer):
         token_names = []
     
         # Iterate through all intervals
