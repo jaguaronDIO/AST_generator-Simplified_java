@@ -15,7 +15,11 @@ class JuraErrorListener(ErrorListener):
         """
         Appelé quand une erreur est détectée
         """
-    
+        print(recognizer.getRuleInvocationStack())
+        previous_token = self.get_previous_token(recognizer, offendingSymbol)
+        if previous_token:
+            print(f"  Token précédent: '{previous_token.text}'")
+        
         # Stocke les infos de l'erreur trouvée dans l'attribut errors de l'error listener
         error_info = {
             'line': line,
@@ -75,33 +79,35 @@ class JuraErrorListener(ErrorListener):
             print(f"  Token où l'erreur à été détectée: '{symbol_text}'")
             
         if isinstance(recognizer, Parser) and e is not None:
-            expected = recognizer.getExpectedTokens()
-            if expected:
-                # Convertion numéros de token en tokens
-                token_names = self.get_expected_tokens(expected, recognizer)
-                print(f"Il manque l'un des tokens suivants: {' | '.join(token_names)}")
+            # récupérer les tokens manquants possibles
+            pass
         
         print(f"{'='*70}\n")
-        
-    def get_expected_tokens(self,expected,recognizer):
-        token_names = []
     
-        # Iterate through all intervals
-        for interval in expected.intervals:
-            # Iterate through the range of token types in this interval
-            for token_type in range(interval.start, interval.stop + 1):
-                # Try to get the literal name first (like ';', '{', etc.)
-                if token_type < len(recognizer.literalNames) and recognizer.literalNames[token_type]:
-                    literal = recognizer.literalNames[token_type]
-                    if literal != '<INVALID>':
-                        # Remove the quotes around literals
-                        token_names.append(literal.strip("'"))
-                # Otherwise get the symbolic name (like 'IDENT', 'INTEGER', etc.)
-                elif token_type < len(recognizer.symbolicNames) and recognizer.symbolicNames[token_type]:
-                    symbolic = recognizer.symbolicNames[token_type]
-                    if symbolic != '<INVALID>':
-                        token_names.append(symbolic)
-        return token_names
+    
+    def get_previous_token(self, recognizer, offendingSymbol):
+        """
+        Récupère le token parsé juste avant l'erreur (méthode robuste)
+        """
+        if not isinstance(recognizer, Parser) or not offendingSymbol:
+            return None
+        
+        try:
+            # Récupère le stream de tokens
+            token_stream = recognizer._input
+            
+            # Accès direct à l'index du token en erreur
+            error_index = offendingSymbol.tokenIndex
+            
+            if error_index > 0:
+                # Le token précédent
+                previous_token = token_stream.get(error_index - 1)
+                return previous_token
+        except Exception:
+            pass
+        
+        return None
+    
     
     def has_errors(self):
         """Regarde si des erreurs ont été détectées"""
