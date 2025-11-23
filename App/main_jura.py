@@ -6,9 +6,17 @@ from juraErrorListener import JuraErrorListener
 from Test.test import *
 
 
-input_text = input()
+input_text = """class Test {
+    int x
+}
+class Main {
+    public static void main(String args[]) {
+    ;    
+    }
+}
+"""
 
-if input_text == "Test" // "test":
+if input_text == "Test" or input_text == "test":
     foncion_test_success()
 else:
     lexer = juraLexer(InputStream(input_text))
