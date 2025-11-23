@@ -84,11 +84,88 @@ class JuraErrorListener(ErrorListener):
             symbol_text = offendingSymbol.text if offendingSymbol.text else "<EOF>"
             print(f"  Token où l'erreur à été détectée: '{symbol_text}'")
 
-        if isinstance(recognizer, Parser) and e is not None:
-            # récupérer les tokens manquants possibles
-            pass
+        # ✨ NOUVELLE APPROCHE : déduire les tokens attendus via contexte
+        if isinstance(recognizer, Parser):
+            token_names = self.get_expected_tokens_from_context(recognizer, offendingSymbol)
+
+            if token_names:
+                # Convertit les noms en format lisible
+                readable_names = []
+                for name in token_names:
+                    # Si c'est un token littéral (déjà avec quotes stripées), garder tel quel
+                    if name in [";", "{", "}", "(", ")", "[", "]", ",", ".", "=", "==", "!="]:
+                        readable_names.append(name)
+                    else:
+                        readable_names.append(name)
+
+                print(f"Il manque l'un des tokens suivants: {' | '.join(readable_names)}")
+
+            # Debug : affiche la pile de règles et token précédent
+            rule_stack = recognizer.getRuleInvocationStack()
+            previous = self.get_previous_token(recognizer, offendingSymbol)
+            if rule_stack:
+                print(f"  [Debug] Contexte: {' → '.join(rule_stack)}, Token précédent: {previous}")
 
         print(f"{'='*70}\n")
+
+    def get_expected_tokens_from_context(self, recognizer, offendingSymbol):
+        """
+        Déduit les tokens attendus en fonction :
+        - de la règle courante (getRuleInvocationStack)
+        - du token précédent
+        """
+        rule_stack = recognizer.getRuleInvocationStack()
+        if not rule_stack:
+            return []
+
+        current_rule = rule_stack[0]
+        previous_token_name = self.get_previous_token(recognizer, offendingSymbol)
+
+        # Table de contexte : (règle, token_précédent) -> tokens attendus
+        context_table = {
+            # Dans decl : après type IDENT, on attend ;
+            ("decl", "IDENT"): [";"],
+            ("decl", "int"): ["IDENT"],
+            ("decl", "boolean"): ["IDENT"],
+            # Dans constructor/method : après params, on attend {
+            ("constructor", ")"): ["{"],
+            ("method", ")"): ["{"],
+            # Dans params : après IDENT, on attend , ou )
+            ("params", "IDENT"): [",", ")"],
+            ("params", ","): ["type", "int", "boolean"],
+            # Dans class : après }, on attend fin ou nouvelle classe
+            ("class", "}"): ["}"],
+            # Dans stmt (expressions) : après expr, on attend ;
+            ("ExprStmt", "INTEGER"): [";"],
+            ("ExprStmt", "IDENT"): [";"],
+            ("ExprStmt", ")"): [";"],
+            # Dans VarDeclStmt : après type IDENT, on attend ;
+            ("VarDeclStmt", "IDENT"): [";"],
+            ("VarDeclStmt", "int"): ["IDENT"],
+            ("VarDeclStmt", "boolean"): ["IDENT"],
+        }
+
+        # Cherche la clé (règle, token_précédent)
+        key = (current_rule, previous_token_name)
+
+        if key in context_table:
+            return context_table[key]
+
+        # Fallback : cherche juste par règle
+        rule_defaults = {
+            "decl": [";", "("],
+            "constructor": ["{", "("],
+            "method": ["{", "("],
+            "params": [",", ")"],
+            "stmt": [";", "{", "}"],
+            "expr": [";", ",", ")", "}"],
+            "class": ["}"],
+        }
+
+        if current_rule in rule_defaults:
+            return rule_defaults[current_rule]
+
+        return []
 
     def get_previous_token(self, recognizer, offendingSymbol):
         """
@@ -105,19 +182,9 @@ class JuraErrorListener(ErrorListener):
                 previous_token = token_stream.get(error_index - 1)
 
                 if previous_token:
-                    # Récupère le type du token
                     token_type = previous_token.type
 
-                    # Convertit le type en nom symbolique
-                    if (
-                        token_type < len(recognizer.symbolicNames)
-                        and recognizer.symbolicNames[token_type]
-                    ):
-                        symbolic_name = recognizer.symbolicNames[token_type]
-                        if symbolic_name != "<INVALID>":
-                            return symbolic_name
-
-                    # Fallback : essaie les noms littéraux (';', '{', etc.)
+                    # Essaie les noms littéraux d'abord
                     if (
                         token_type < len(recognizer.literalNames)
                         and recognizer.literalNames[token_type]
@@ -126,7 +193,16 @@ class JuraErrorListener(ErrorListener):
                         if literal_name != "<INVALID>":
                             return literal_name.strip("'\"")
 
-                    # Ultime fallback : retourne le texte du token
+                    # Puis les noms symboliques
+                    if (
+                        token_type < len(recognizer.symbolicNames)
+                        and recognizer.symbolicNames[token_type]
+                    ):
+                        symbolic_name = recognizer.symbolicNames[token_type]
+                        if symbolic_name != "<INVALID>":
+                            return symbolic_name
+
+                    # Fallback : le texte du token
                     return previous_token.text
         except Exception:
             pass
