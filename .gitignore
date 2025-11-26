@@ -1,3 +1,7 @@
 venv
+env
 *.pyc
 .antlr
+__pycache__
+ast.pdf
+ast
