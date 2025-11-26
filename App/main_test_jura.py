@@ -21,7 +21,7 @@ class JuraErrorListener(ErrorListener):
 input_text = """class quoi {
     int result;
 
-    quoi(int seed) {
+    quoi(int seed, bool name) {
         result = add(5, 10);
     }
 

@@ -7,7 +7,7 @@ def ast_to_dot(ast, filename="ast"):
     dot.attr(rankdir='TB')  # Top to Bottom
 
     # Personnalisation des noeuds
-    dot.attr('node', shape='box', style='rounded,filled', fillcolor='lightblue')
+    dot.attr('node', shape='box', style='rounded,filled', fillcolor='green')
     
     node_id = 0
     def format_label(node):
@@ -26,11 +26,11 @@ def ast_to_dot(ast, filename="ast"):
 
         elif isinstance(node, MethodNode):
             params = ", ".join(f"{p.type_name} {p.name}" for p in node.params)
-            base = f"Methode\\n{node.return_type} {node.name}({params})"
+            base = f"Methode"
 
         elif isinstance(node, ConstructorNode):
             params = ", ".join(f"{p.type_name} {p.name}" for p in node.params)
-            base = f"Constructeur\\n{node.name}({params})"
+            base = f"Constructeur"
         elif isinstance(node, ParamNode):
             base = f"Param\\n{node.type_name} {node.name}"
 
@@ -84,7 +84,7 @@ def ast_to_dot(ast, filename="ast"):
             base = f"New\\n{node.class_name}"
 
         elif isinstance(node, IdentExprNode):
-            base = f"Ident\\n{node.name}"
+            base = f"{node.name}"
 
         elif isinstance(node, ThisExprNode):
             base = "This"
