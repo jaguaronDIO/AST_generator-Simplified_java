@@ -17,10 +17,6 @@ class JuraErrorListener(ErrorListener):
         """
         Appelé quand une erreur est détectée
         """
-        print(recognizer.getRuleInvocationStack())
-        previous_token = self.get_previous_token(recognizer, offendingSymbol)
-        if previous_token:
-            print(f"  Token précédent: '{previous_token}'")
 
         # Stocke les infos de l'erreur trouvée dans l'attribut errors de l'error listener
         error_info = {
@@ -39,7 +35,7 @@ class JuraErrorListener(ErrorListener):
         Affiche les erreurs avec un maximum de détails
         """
         print(f"\n{'='*70}")
-        print(f"Erreur grammaticale à la ligne {line} et la colonne {column+1}")
+        print(f"Erreur détectée à la ligne {line} et la colonne {column+1}")
         print(f"{'='*70}")
 
         # Récupérer la ligne où il y a le problème (Les lignes commencent à 1)
@@ -84,7 +80,7 @@ class JuraErrorListener(ErrorListener):
             symbol_text = offendingSymbol.text if offendingSymbol.text else "<EOF>"
             print(f"  Token où l'erreur à été détectée: '{symbol_text}'")
 
-        # ✨ NOUVELLE APPROCHE : déduire les tokens attendus via contexte
+        # récupérer les tokens possibles manquants et les afficher
         if isinstance(recognizer, Parser):
             token_names = self.get_expected_tokens_from_context(recognizer, offendingSymbol)
 
@@ -92,19 +88,10 @@ class JuraErrorListener(ErrorListener):
                 # Convertit les noms en format lisible
                 readable_names = []
                 for name in token_names:
-                    # Si c'est un token littéral (déjà avec quotes stripées), garder tel quel
-                    if name in [";", "{", "}", "(", ")", "[", "]", ",", ".", "=", "==", "!="]:
-                        readable_names.append(name)
-                    else:
-                        readable_names.append(name)
+                    readable_names.append(name)
 
-                print(f"Il manque l'un des tokens suivants: {' | '.join(readable_names)}")
-
-            # Debug : affiche la pile de règles et token précédent
-            rule_stack = recognizer.getRuleInvocationStack()
-            previous = self.get_previous_token(recognizer, offendingSymbol)
-            if rule_stack:
-                print(f"  [Debug] Contexte: {' → '.join(rule_stack)}, Token précédent: {previous}")
+                print(f"  Il manque l'un des tokens suivants: {' | '.join(readable_names)}")
+                
 
         print(f"{'='*70}\n")
 
