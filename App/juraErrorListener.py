@@ -1,29 +1,6 @@
 from antlr4 import *
 from antlr4.error.ErrorListener import ErrorListener
-
-# Table de contexte : (règle, token_précédent) -> tokens attendus
-CONTEXT_TABLE = {
-    # Dans decl : après type IDENT, on attend ;
-    ("decl", "IDENT"): [";"],
-    ("decl", "int"): ["IDENT"],
-    ("decl", "boolean"): ["IDENT"],
-    # Dans constructor/method : après params, on attend {
-    ("constructor", ")"): ["{"],
-    ("method", ")"): ["{"],
-    # Dans params : après IDENT, on attend , ou )
-    ("params", "IDENT"): [",", ")"],
-    ("params", ","): ["type", "int", "boolean"],
-    # Dans class : après }, on attend fin ou nouvelle classe
-    ("class", "}"): ["}"],
-    # Dans stmt (expressions) : après expr, on attend ;
-    ("ExprStmt", "INTEGER"): [";"],
-    ("ExprStmt", "IDENT"): [";"],
-    ("ExprStmt", ")"): [";"],
-    # Dans VarDeclStmt : après type IDENT, on attend ;
-    ("VarDeclStmt", "IDENT"): [";"],
-    ("VarDeclStmt", "int"): ["IDENT"],
-    ("VarDeclStmt", "boolean"): ["IDENT"],
-}
+from context_table import *
 
 
 class JuraErrorListener(ErrorListener):
