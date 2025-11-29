@@ -2,6 +2,6 @@ venv
 env
 *.pyc
 .antlr
-__pycache__
+App/User/*.txt__pycache__
 ast.pdf
 ast
