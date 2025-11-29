@@ -1,6 +1,5 @@
 from antlr4 import *
 from antlr4.error.ErrorListener import ErrorListener
-from antlr4.error.Errors import NoViableAltException, InputMismatchException
 
 # Table de contexte : (règle, token_précédent) -> tokens attendus
 CONTEXT_TABLE = {
