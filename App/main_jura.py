@@ -7,18 +7,25 @@ from Test.test import *
 
 print("Hello, welcome to the Jura parser!")
 print("What do you want to do today ?")
-print("[1] : To enter your own Jura code, type 1")
-print("[2] : To see our selection of successful test cases, type 2")
-print("[3] : To see our selection of error test cases, type 3")
-print("[4] : To see an example of Jura code, type 4")
+print("[1] : To parse your own Jura code (file in user repository)")
+print("[2] : To see our selection of successful test cases")
+print("[3] : To see our selection of error test cases")
+print("[4] : To see an example of Jura code")
 
 input_text = input()
 texts_to_parse = []
 
 if input_text == "1" :
+    print("please give us the name of your file:")
+    file_name = "App/user/" + input()
+    print("Parsing your file: " + file_name)
+    try:
+        with open(file_name, 'r') as file:
+            user_code = file.read()
+            texts_to_parse.append(user_code)
+    except FileNotFoundError:
+        print("File not found. Please make sure the file exists in user repository and try again.")
     pass
-
-    # print(texts_to_parse[0])
 if input_text == "2":
     texts_to_parse = test_success()
 if input_text == "3":
@@ -41,7 +48,7 @@ for text in texts_to_parse:
 
     tree = parser.file_()
 
-    print(tree.toStringTree(recog=parser))
+    # print(tree.toStringTree(recog=parser))
 
     if error_listener.has_errors():
         print(error_listener.get_error_summary())

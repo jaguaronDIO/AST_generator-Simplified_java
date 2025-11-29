@@ -407,5 +407,5 @@ def test_errors():
     
 def grammar_exemple():
     print("Testing complete grammar example : ")
-    
+    print(Test_all_grammar)
     return Test_all_grammar
