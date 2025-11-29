@@ -19,9 +19,7 @@ constructor : IDENT '(' params? ')' '{' stmt* '}' ;
 method : (type | 'void') IDENT '(' params? ')' '{' stmt* '}' ;
 
 // Paramètres
-params : type IDENT
-       | type IDENT ',' params
-       ;
+params : type IDENT (',' type IDENT)* ;
 
 // Types
 type : 'boolean'
@@ -84,8 +82,6 @@ finalExpr : INTEGER
     ;
 
 
-// Opérateurs binaires (non utilisé car intégré dans expr)
-binop : '==' | '!=' | '<' | '<=' | '>' | '>=' | '+' | '-' | '*' | '/' | '%' | '&&' | '||' ;
 
 // Liste d'expressions
 lexpr : expr
@@ -109,7 +105,7 @@ stmt : ';'                                                        # EmptyStmt
 // TOKENS
 IDENT : [a-zA-Z_] [a-zA-Z_0-9]*;
 INTEGER : '0' | [1-9] [0-9]*;
-STRING  : '"' (~["\r\n])* '"' ;
+STRING  : '"' ( '\\"' | ~["\\] )* '"' ;
 
 // Espaces blancs
 WS : [ \t\r\n]+ -> skip ;

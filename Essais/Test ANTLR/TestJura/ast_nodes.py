@@ -1,7 +1,7 @@
 from typing import List, Optional, Any
 
 class ASTNode:
-    """Classe de base pour tous les nœuds de l'AST"""
+    """Classe de base pour tous les noeuds de l'AST"""
     pass
 
 class FileNode(ASTNode):
@@ -17,14 +17,14 @@ class ClassNode(ASTNode):
     """Représente une classe : 'class' IDENT ('extends' IDENT)? '{' decl* '}'"""
     def __init__(self, name: str, parent: Optional[str], declarations: List['DeclNode']):
         self.name = name
-        self.parent = parent  # None si pas de parent (extends)
+        self.parent = parent  # None si pas de parent (pas de extends)
         self.declarations = declarations
     
     def __repr__(self):
         return f"Class(name={self.name}, parent={self.parent}, decls={self.declarations})"
 
 class DeclNode(ASTNode):
-    """Classe de base pour les déclarations"""
+    """Représente un noeud de base pour une déclaration"""
     pass
 
 class FieldDeclNode(DeclNode):
@@ -38,15 +38,14 @@ class FieldDeclNode(DeclNode):
 
 class MethodNode(DeclNode):
     """Représente une méthode : (type | 'void') IDENT '(' params? ')' '{' stmt* '}'"""
-    def __init__(self, return_type: Optional[str], name: str, params: List['ParamNode'], body: List['StmtNode']):
-        self.return_type = return_type  # None si void
+    def __init__(self, return_type: str, name: str, params: List['ParamNode'], body: List['StmtNode']):
+        self.return_type = return_type
         self.name = name
         self.params = params
         self.body = body
     
     def __repr__(self):
-        rt = self.return_type if self.return_type is not None else "void"
-        return f"Method(ret={rt}, name={self.name}, params={self.params})"
+        return f"Method(ret={self.return_type}, name={self.name}, params={self.params})"
 
 class ConstructorNode(DeclNode):
     """Représente un constructeur : IDENT '(' params? ')' '{' stmt* '}'"""
@@ -68,30 +67,136 @@ class ParamNode(ASTNode):
         return f"Param(type={self.type_name,}, name={self.name})"
 
 class MainClassNode(ASTNode):
-    """Représente la classe Main"""
+    """Représente la classe Main : 'class' IDENT '{' 'public' 'static' 'void' 'main' '(' 'String' 'args' '[' ']' ')' '{' stmt* '}' '}'"""
     def __init__(self, arg_name: str, body: List['StmtNode']):
-        self.arg_name = arg_name  # nom du paramètre String[]
+        self.arg_name = arg_name  # IDENT
         self.body = body
     
     def __repr__(self):
         return f"MainClass(arg={self.arg_name}, body={self.body})"
 
-# Instructions
-class StmtNode(ASTNode):
-    """Classe de base pour les instructions"""
+# Expressions
+class ExprNode(ASTNode):
+    """Représente un noeud de base pour une expression"""
     pass
 
-class EmptyStmt(StmtNode):
+class AssignExprNode(ExprNode):
+    def __init__(self, var: ExprNode, value: ExprNode):
+        self.var = var
+        self.value = value
+    def __repr__(self):
+        return f"ASSIGN({self.var} = {self.value})"
+
+class BinaryExprNode(ExprNode):
+    def __init__(self, op: str, left: ExprNode, right: ExprNode):
+        self.op = op
+        self.left = left
+        self.right = right
+    def __repr__(self):
+        return f"({self.left} {self.op} {self.right})"
+
+class UnaryExprNode(ExprNode):
+    def __init__(self, op: str, expr: ExprNode):
+        self.op = op
+        self.expr = expr
+    def __repr__(self):
+        return f"({self.op}{self.expr})"
+
+class CastExprNode(ExprNode):
+    def __init__(self, type_name: str, expr: ExprNode):
+        self.type_name = type_name
+        self.expr = expr
+    def __repr__(self):
+        return f"(({self.type_name}) {self.expr})"
+
+# Pour pointExpr
+class FieldAccessNode(ExprNode):
+    def __init__(self, obj: ExprNode, name: str):
+        self.obj = obj
+        self.name = name
+    def __repr__(self):
+        return f"{self.obj}.{self.name}"
+
+class MethodCallNode(ExprNode):
+    def __init__(self, obj: ExprNode, name: str, args: List[ExprNode]):
+        self.obj = obj
+        self.name = name
+        self.args = args
+    def __repr__(self):
+        # Convertir chaque argument en chaîne de caractères
+        args_str = map(str, self.args)
+        # Joindre les arguments avec des virgules
+        args_joined = ', '.join(args_str)
+        return f"{self.obj}.{self.name}({args_joined})"
+# ---
+
+class CallExprNode(ExprNode):
+    def __init__(self, callee: ExprNode, args: List[ExprNode]):
+        self.callee = callee
+        self.args = args
+    def __repr__(self):
+        args_str = map(str, self.args)
+        args_joined = ', '.join(args_str)
+        return f"{self.callee}({args_joined})"
+
+class NewExprNode(ExprNode):
+    def __init__(self, class_name: str, args: List[ExprNode]):
+        self.class_name = class_name
+        self.args = args
+    def __repr__(self):
+        args_str = map(str, self.args)
+        args_joined = ', '.join(args_str)
+        return f"new {self.class_name}({args_joined})"
+
+class IdentExprNode(ExprNode):
+    def __init__(self, name: str):
+        self.name = name
+    def __repr__(self):
+        return self.name
+
+class ThisExprNode(ExprNode):
+    def __repr__(self):
+        return "this"
+
+class NullLiteralNode(ExprNode):
+    def __repr__(self):
+        return "null"
+
+class IntLiteralNode(ExprNode):
+    def __init__(self, value: int):
+        self.value = value
+    def __repr__(self):
+        return str(self.value)
+
+class StringLiteralNode(ExprNode):
+    def __init__(self, value: str):
+        self.value = value
+    def __repr__(self):
+        return f"\"{self.value}\""
+
+class BoolLiteralNode(ExprNode):
+    def __init__(self, value: bool):
+        self.value = value
+    def __repr__(self):
+        return "true" if self.value else "false"
+    
+
+# Instructions
+class StmtNode(ASTNode):
+    """Représente un noeud de base pour une instruction"""
+    pass
+
+class EmptyStmtNode(StmtNode):
     def __repr__(self):
         return "Empty"
 
-class ExprStmt(StmtNode):
+class ExprStmtNode(StmtNode):
     def __init__(self, expr: 'ExprNode'):
         self.expr = expr
     def __repr__(self):
         return f"Expr({self.expr})"
 
-class VarDeclStmt(StmtNode):
+class VarDeclStmtNode(StmtNode):
     def __init__(self, type_name: str, name: str, init: Optional['ExprNode'] = None):
         self.type_name = type_name
         self.name = name
@@ -99,7 +204,7 @@ class VarDeclStmt(StmtNode):
     def __repr__(self):
         return f"DeclarationVar(type={self.type_name}, name={self.name}, init={self.init})"
 
-class IfStmt(StmtNode):
+class IfStmtNode(StmtNode):
     def __init__(self, condition: 'ExprNode', then_branch: 'StmtNode', else_branch: Optional['StmtNode'] = None):
         self.condition = condition
         self.then_branch = then_branch
@@ -107,7 +212,7 @@ class IfStmt(StmtNode):
     def __repr__(self):
         return f"IF(cond={self.condition}, then={self.then_branch}, else={self.else_branch})"
 
-class ForStmt(StmtNode):
+class ForStmtNode(StmtNode):
     def __init__(self, init: Optional['ExprNode'], condition: Optional['ExprNode'], update: Optional['ExprNode'], body: 'StmtNode'):
         self.init = init
         self.condition = condition
@@ -116,108 +221,14 @@ class ForStmt(StmtNode):
     def __repr__(self):
         return f"FOR(init={self.init}, cond={self.condition}, update={self.update}, body={self.body})"
 
-class BlockStmt(StmtNode):
+class BlockStmtNode(StmtNode):
     def __init__(self, statements: List['StmtNode']):
         self.statements = statements
     def __repr__(self):
         return f"BLOCK(n={len(self.statements)})"
 
-class ReturnStmt(StmtNode):
+class ReturnStmtNode(StmtNode):
     def __init__(self, expr: Optional['ExprNode']):
         self.expr = expr
     def __repr__(self):
         return f"RETURN({self.expr})"
-
-# Expressions
-class ExprNode(ASTNode):
-    pass
-
-class AssignExpr(ExprNode):
-    def __init__(self, target: ExprNode, value: ExprNode):
-        self.target = target
-        self.value = value
-    def __repr__(self):
-        return f"ASSIGN({self.target} = {self.value})"
-
-class BinaryExpr(ExprNode):
-    def __init__(self, op: str, left: ExprNode, right: ExprNode):
-        self.op = op
-        self.left = left
-        self.right = right
-    def __repr__(self):
-        return f"({self.left} {self.op} {self.right})"
-
-class UnaryExpr(ExprNode):
-    def __init__(self, op: str, expr: ExprNode):
-        self.op = op
-        self.expr = expr
-    def __repr__(self):
-        return f"({self.op}{self.expr})"
-
-class CastExpr(ExprNode):
-    def __init__(self, type_name: str, expr: ExprNode):
-        self.type_name = type_name
-        self.expr = expr
-    def __repr__(self):
-        return f"(({self.type_name}) {self.expr})"
-
-class FieldAccess(ExprNode):
-    def __init__(self, obj: ExprNode, name: str):
-        self.obj = obj
-        self.name = name
-    def __repr__(self):
-        return f"{self.obj}.{self.name}"
-
-class MethodCall(ExprNode):
-    def __init__(self, obj: ExprNode, name: str, args: List[ExprNode]):
-        self.obj = obj
-        self.name = name
-        self.args = args
-    def __repr__(self):
-        return f"{self.obj}.{self.name}({', '.join(map(str, self.args))})"
-
-class CallExpr(ExprNode):
-    def __init__(self, callee: ExprNode, args: List[ExprNode]):
-        self.callee = callee
-        self.args = args
-    def __repr__(self):
-        return f"{self.callee}({', '.join(map(str, self.args))})"
-
-class NewExpr(ExprNode):
-    def __init__(self, class_name: str, args: List[ExprNode]):
-        self.class_name = class_name
-        self.args = args
-    def __repr__(self):
-        return f"new {self.class_name}({', '.join(map(str, self.args))})"
-
-class IdentExpr(ExprNode):
-    def __init__(self, name: str):
-        self.name = name
-    def __repr__(self):
-        return self.name
-
-class ThisExpr(ExprNode):
-    def __repr__(self):
-        return "this"
-
-class NullLiteral(ExprNode):
-    def __repr__(self):
-        return "null"
-
-class IntLiteral(ExprNode):
-    def __init__(self, value: int):
-        self.value = value
-    def __repr__(self):
-        return str(self.value)
-
-class StringLiteral(ExprNode):
-    def __init__(self, value: str):
-        self.value = value
-    def __repr__(self):
-        return f"\"{self.value}\""
-
-class BoolLiteral(ExprNode):
-    def __init__(self, value: bool):
-        self.value = value
-    def __repr__(self):
-        return "true" if self.value else "false"

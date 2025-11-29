@@ -6,7 +6,7 @@ from juraListener import juraListener
 from juraVisitor import JuraVisitor
 from ast_to_dot import ast_to_dot
 
-# ErrorListener personnalisé
+# ErrorListener personnalisé temporaire (à remplacer par le mieux de Nathael)
 class JuraErrorListener(ErrorListener):
     def __init__(self):
         super(JuraErrorListener, self).__init__()
@@ -18,27 +18,13 @@ class JuraErrorListener(ErrorListener):
             error_msg += f" (Token: '{offendingSymbol.text}')"
         self.errors.append(error_msg)
 
-input_text = """class quoi {
-
-	int feur;
-	
-	quoi(int x){
-		this.feur = x;
-	}
+input_text = """
+class Main {
+  public static void main(String args[]) {
+    int a; int b;
+    a = (b = 3 + 2);
+  }
 }
-
-class Main { 
-	public static void main(String args[]) {
-		
-		int x;
-		
-		quoi = new quoi(5);
-		
-		x = -quoi.feur + 2;
-		
-		return x;
-		}
-	}
 """
 
 lexer = juraLexer(InputStream(input_text))
@@ -53,8 +39,6 @@ parser.removeErrorListeners()  # Retirer le listener par défaut
 parser.addErrorListener(parser_error_listener)
 
 try:
-    # Le parser généré définit la méthode d'entrée comme `file_()` (note le suffixe underscore)
-    # (cf. juraParser.py) — appeler la bonne méthode pour obtenir la racine.
     tree = parser.file_()
 
     # Vérifier si tous les tokens ont été consommés par l'analyseur
@@ -66,7 +50,7 @@ try:
     print("\n=== ARBRE SYNTAXIQUE ===")
     print(tree.toStringTree(recog=parser))
     
-        # Afficher les erreurs capturées
+    # Afficher les erreurs capturées
     if lexer_error_listener.errors or parser_error_listener.errors:
         print("\n=== ERREURS DÉTECTÉES ===")
         for error in lexer_error_listener.errors + parser_error_listener.errors:
