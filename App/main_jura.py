@@ -4,6 +4,7 @@ from juraParser import juraParser
 from juraListener import juraListener
 from juraErrorListener import JuraErrorListener
 from Test.test import *
+from noRecoveryErrorStrategy import *
 
 print("Hello, welcome to the Jura parser!")
 print("What do you want to do today ?")
@@ -45,6 +46,8 @@ for text in texts_to_parse:
     parser = juraParser(stream)
     parser.removeErrorListeners()
     parser.addErrorListener(error_listener)
+    
+    parser._errHandler = ErrorRecoveryWithoutEating()
 
     tree = parser.file_()
 
