@@ -79,9 +79,6 @@ class JuraErrorListener(ErrorListener):
         if isinstance(recognizer, Parser):
             token_names = self.get_expected_tokens_from_context(recognizer, offendingSymbol)
             print(f"\n  Il manque l'un des tokens suivants : {' | '.join(token_names)}")
-        
-        # Affiche le message d'erreur antlr
-        print(f"\n  Message d'erreur d'antlr : {msg}")
 
         print(f"{'='*70}\n")
 
@@ -100,6 +97,7 @@ class JuraErrorListener(ErrorListener):
 
         # Cherche la clé avec la table de contexte (règle, token_précédent)
         key = (current_rule, previous_token_name)
+        print(f'\ndébug : {key}')
 
         if key in CONTEXT_TABLE:
             return CONTEXT_TABLE[key]

@@ -4,7 +4,7 @@ CONTEXT_TABLE = {
     # FILE (Axiome)
     # ============================================================================
     ("file", "}"): ["class", "<EOF>"],  # Après fermeture classe, attend nouvelle classe ou EOF
-    ('file', None): ["}"], # fichier vide
+    ('file', None): ["class"], # fichier vide
     
     # ============================================================================
     # CLASS
