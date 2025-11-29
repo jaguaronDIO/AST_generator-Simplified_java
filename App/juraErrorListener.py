@@ -99,18 +99,13 @@ class JuraErrorListener(ErrorListener):
             if line < len(self.lines):
                 print(f"  {line + 1} | {self.lines[line]}")
 
-        # Affiche le message d'erreur antlr
-        print(f"\n  Message d'erreur d'antlr : {msg}")
-
-        if offendingSymbol:
-            symbol_text = offendingSymbol.text if offendingSymbol.text else "<EOF>"
-            print(f"  Token où l'erreur à été détectée: '{symbol_text}'")
-
-        # récupérer les tokens possibles manquants et les afficher
+        # récupérer les tokens manquants possibles et les afficher
         if isinstance(recognizer, Parser):
             token_names = self.get_expected_tokens_from_context(recognizer, offendingSymbol)
-            print(f"  Il manque l'un des tokens suivants: {' | '.join(token_names)}")
-                
+            print(f"\n  Il manque l'un des tokens suivants: {' | '.join(token_names)}")
+        
+        # Affiche le message d'erreur antlr
+        print(f"\n  Message d'erreur d'antlr : {msg}")
 
         print(f"{'='*70}\n")
 
