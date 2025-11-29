@@ -78,7 +78,7 @@ class JuraErrorListener(ErrorListener):
         # récupérer les tokens manquants possibles et les afficher
         if isinstance(recognizer, Parser):
             token_names = self.get_expected_tokens_from_context(recognizer, offendingSymbol)
-            print(f"\n  Il manque l'un des tokens suivants: {' | '.join(token_names)}")
+            print(f"\n  Il manque l'un des tokens suivants : {' | '.join(token_names)}")
         
         # Affiche le message d'erreur antlr
         print(f"\n  Message d'erreur d'antlr : {msg}")
