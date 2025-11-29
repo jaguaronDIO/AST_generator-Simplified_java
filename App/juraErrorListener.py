@@ -128,27 +128,29 @@ class JuraErrorListener(ErrorListener):
         if key in CONTEXT_TABLE:
             return CONTEXT_TABLE[key]
         
-        print("Non trouvé dans la table de contexte !")
+        print(f'{key} Non trouvé dans la table de contexte !')
         return []
 
     def get_previous_token(self, recognizer, offendingSymbol):
         """
         Récupère le nom symbolique du token parsé juste avant l'erreur
         """
-        if not isinstance(recognizer, Parser) or not offendingSymbol:
+        
+        # Il y a eu un gros problème de la part d'antlr
+        if not offendingSymbol:
             return None
 
         try:
+            # récupère le token id du token où l'erreur à été détectée
             token_stream = recognizer._input
             error_index = offendingSymbol.tokenIndex
-
             if error_index > 0:
+                # récupère le token id du token d'avant l'erreur
                 previous_token = token_stream.get(error_index - 1)
-
                 if previous_token:
                     token_type = previous_token.type
 
-                    # Essaie les noms littéraux d'abord
+                    # Essaie les noms littéraux d'abord (ceux définis entre '' dans la grammaire)
                     if (
                         token_type < len(recognizer.literalNames)
                         and recognizer.literalNames[token_type]
@@ -157,7 +159,7 @@ class JuraErrorListener(ErrorListener):
                         if literal_name != "<INVALID>":
                             return literal_name.strip("'\"")
 
-                    # Puis les noms symboliques
+                    # Puis les noms symboliques (ceux définis en majuscules dans la grammaire)
                     if (
                         token_type < len(recognizer.symbolicNames)
                         and recognizer.symbolicNames[token_type]
@@ -166,10 +168,10 @@ class JuraErrorListener(ErrorListener):
                         if symbolic_name != "<INVALID>":
                             return symbolic_name
 
-                    # Fallback : le texte du token
-                    return previous_token.text
+                    # Sinon retourne invalid car le token n'existe pas dans la grammaire
+                    return "<INVALID>"
         except Exception:
-            pass
+            print("Nous n'avons pas réussi à récupérer le token précédant la règle")
 
         return None
 
@@ -180,7 +182,7 @@ class JuraErrorListener(ErrorListener):
     def get_error_summary(self):
         """Résumé des erreurs détectées"""
         if not self.has_errors():
-            return "Aucune erreur trouvé."
+            return "Aucune erreur trouvée."
 
         summary = f"\n{'='*70}\n"
         summary += f"Résumé: {len(self.errors)} erreurs trouvées \n"
