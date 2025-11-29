@@ -2,6 +2,30 @@ from antlr4 import *
 from antlr4.error.ErrorListener import ErrorListener
 from antlr4.error.Errors import NoViableAltException, InputMismatchException
 
+# Table de contexte : (règle, token_précédent) -> tokens attendus
+CONTEXT_TABLE = {
+    # Dans decl : après type IDENT, on attend ;
+    ("decl", "IDENT"): [";"],
+    ("decl", "int"): ["IDENT"],
+    ("decl", "boolean"): ["IDENT"],
+    # Dans constructor/method : après params, on attend {
+    ("constructor", ")"): ["{"],
+    ("method", ")"): ["{"],
+    # Dans params : après IDENT, on attend , ou )
+    ("params", "IDENT"): [",", ")"],
+    ("params", ","): ["type", "int", "boolean"],
+    # Dans class : après }, on attend fin ou nouvelle classe
+    ("class", "}"): ["}"],
+    # Dans stmt (expressions) : après expr, on attend ;
+    ("ExprStmt", "INTEGER"): [";"],
+    ("ExprStmt", "IDENT"): [";"],
+    ("ExprStmt", ")"): [";"],
+    # Dans VarDeclStmt : après type IDENT, on attend ;
+    ("VarDeclStmt", "IDENT"): [";"],
+    ("VarDeclStmt", "int"): ["IDENT"],
+    ("VarDeclStmt", "boolean"): ["IDENT"],
+}
+
 
 class JuraErrorListener(ErrorListener):
     """
@@ -38,15 +62,17 @@ class JuraErrorListener(ErrorListener):
         print(f"Erreur détectée à la ligne {line} et la colonne {column+1}")
         print(f"{'='*70}")
 
-        # Récupérer la ligne où il y a le problème (Les lignes commencent à 1)
+        # Au cas où l'error listener soit complètement perdu
         if 0 < line <= len(self.lines):
+            
+            # Récupère la ligne où l'erreur à été détectée
             error_line = self.lines[line - 1]
 
-            # affiche la ligne à problème avec son numéro
+            # affiche la ligne où l'erreur à été détectée avec son numéro
             line_prefix = f"  {line} | "
             print(f"\n{line_prefix}{error_line}")
 
-            # créé le pointeur qui montre ou l'erreur est graphiqument
+            # créé le pointeur qui montre ou l'erreur à été détectée graphiqument
             pointer = " " * (len(line_prefix) + column) + "^"
 
             # Si il y a un token qui a provoqué l'erreur on va chercher à mettre des ^ tout en dessous de lui
@@ -63,7 +89,7 @@ class JuraErrorListener(ErrorListener):
 
             print(f"{pointer}")
 
-            # On affiches les lignes précedentes et suivantes si elles existent
+            # On affiche les lignes précedentes et suivantes si elles existent
             if line > 1 and line - 1 <= len(self.lines):
                 print(f"\n  Contexte:")
                 print(f"  {line - 1} | {self.lines[line - 2]}")
@@ -83,14 +109,7 @@ class JuraErrorListener(ErrorListener):
         # récupérer les tokens possibles manquants et les afficher
         if isinstance(recognizer, Parser):
             token_names = self.get_expected_tokens_from_context(recognizer, offendingSymbol)
-
-            if token_names:
-                # Convertit les noms en format lisible
-                readable_names = []
-                for name in token_names:
-                    readable_names.append(name)
-
-                print(f"  Il manque l'un des tokens suivants: {' | '.join(readable_names)}")
+            print(f"  Il manque l'un des tokens suivants: {' | '.join(token_names)}")
                 
 
         print(f"{'='*70}\n")
@@ -108,50 +127,13 @@ class JuraErrorListener(ErrorListener):
         current_rule = rule_stack[0]
         previous_token_name = self.get_previous_token(recognizer, offendingSymbol)
 
-        # Table de contexte : (règle, token_précédent) -> tokens attendus
-        context_table = {
-            # Dans decl : après type IDENT, on attend ;
-            ("decl", "IDENT"): [";"],
-            ("decl", "int"): ["IDENT"],
-            ("decl", "boolean"): ["IDENT"],
-            # Dans constructor/method : après params, on attend {
-            ("constructor", ")"): ["{"],
-            ("method", ")"): ["{"],
-            # Dans params : après IDENT, on attend , ou )
-            ("params", "IDENT"): [",", ")"],
-            ("params", ","): ["type", "int", "boolean"],
-            # Dans class : après }, on attend fin ou nouvelle classe
-            ("class", "}"): ["}"],
-            # Dans stmt (expressions) : après expr, on attend ;
-            ("ExprStmt", "INTEGER"): [";"],
-            ("ExprStmt", "IDENT"): [";"],
-            ("ExprStmt", ")"): [";"],
-            # Dans VarDeclStmt : après type IDENT, on attend ;
-            ("VarDeclStmt", "IDENT"): [";"],
-            ("VarDeclStmt", "int"): ["IDENT"],
-            ("VarDeclStmt", "boolean"): ["IDENT"],
-        }
-
-        # Cherche la clé (règle, token_précédent)
+        # Cherche la clé avec la table de contexte (règle, token_précédent)
         key = (current_rule, previous_token_name)
 
-        if key in context_table:
-            return context_table[key]
-
-        # Fallback : cherche juste par règle
-        rule_defaults = {
-            "decl": [";", "("],
-            "constructor": ["{", "("],
-            "method": ["{", "("],
-            "params": [",", ")"],
-            "stmt": [";", "{", "}"],
-            "expr": [";", ",", ")", "}"],
-            "class": ["}"],
-        }
-
-        if current_rule in rule_defaults:
-            return rule_defaults[current_rule]
-
+        if key in CONTEXT_TABLE:
+            return CONTEXT_TABLE[key]
+        
+        print("Non trouvé dans la table de contexte !")
         return []
 
     def get_previous_token(self, recognizer, offendingSymbol):
