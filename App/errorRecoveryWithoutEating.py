@@ -13,6 +13,10 @@ class ErrorRecoveryWithoutEating(DefaultErrorStrategy):
             # Consume the synthetic token
             recognizer.consume()
             return
+        # Even if insertion fails, report and try to continue
+        self.reportError(recognizer, e)
+        # Try to sync to a safe point
+        self.consumeUntil(recognizer, self.getErrorRecoverySet(recognizer))
     
     def recoverInline(self, recognizer):
         """
@@ -26,6 +30,10 @@ class ErrorRecoveryWithoutEating(DefaultErrorStrategy):
             self.reportError(recognizer, InputMismatchException(recognizer))
             # Return a synthetic token of the expected type
             return self.getMissingSymbol(recognizer)
+        
+        # If can't insert, report error and skip the unexpected token
+        self.reportError(recognizer, InputMismatchException(recognizer))
+        return self.getMissingSymbol(recognizer)
     
     def singleTokenDeletion(self, recognizer):
         """

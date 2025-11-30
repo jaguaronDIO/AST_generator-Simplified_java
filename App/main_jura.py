@@ -4,7 +4,7 @@ from juraParser import juraParser
 from juraListener import juraListener
 from juraErrorListener import JuraErrorListener
 from Test.test import *
-from ErrorRecoveryWithoutEating import *
+from errorRecoveryWithoutEating import *
 
 print("Hello, welcome to the Jura parser!")
 print("What do you want to do today ?")
