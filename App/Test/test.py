@@ -385,6 +385,16 @@ class Main {
 }
 """
 
+Test_lexer_errors = """class Test {
+    int x#;
+}
+class Main {
+    public static void main(String args[]) {
+    ;    
+    }
+}
+"""
+
 success = [ [Test_valid_main_decl, "Declaration of main class "],
             [Test_valid_class_decl, "Declaration of a class "], 
             [Test_valid_class_extends_decl, "Declaration of a class (with extends) "], 
@@ -411,12 +421,13 @@ errors = [  [Test_empty_file, "Empty file"],
             [Test_only_class_decl, "Only class declaration with no main class "],
             [Test_method_no_type, "Method declaration missing return type "],
             [Test_method_no_parentheses, "Method declaration missing parentheses "],
-            [Test_method_no_body, "Method declaration missing body + example of a panic mode problem "],
+            [Test_method_no_body, "Method declaration missing body + limits of SingleTokenInsertion "],
             [Test_class_extends_no_classname, "Class 'extends' clause missing superclass name "],
             [Test_missing_semicolon, "Missing semicolon after variable declaration + better error handling than basic one "],
             [Test_double_errors, "Two error recognition "],
             [Test_triple_errors, "Triple error recognition "],
-            [Test_panic_mode, "Shows that, due to the panic mode, when there is two errors in the same rule can't detect the second "]
+            [Test_panic_mode, "Shows that, due to the panic mode, when there is two errors in the same rule can't detect the second "],
+            [Test_lexer_errors, "Lexer error, token that doesn't exists "]
 ]
 
 

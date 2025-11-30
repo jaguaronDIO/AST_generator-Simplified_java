@@ -79,6 +79,8 @@ class JuraErrorListener(ErrorListener):
         if isinstance(recognizer, Parser):
             token_names = self.get_expected_tokens_from_context(recognizer, offendingSymbol)
             print(f"\n  Tokens attendus : {' | '.join(token_names)}")
+        elif isinstance(recognizer, Lexer):
+            print(f'\n  Ce token n\'existe pas dans ce langage')
 
         print(f"{'='*70}\n")
 

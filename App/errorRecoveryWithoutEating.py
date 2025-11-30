@@ -6,7 +6,8 @@ class ErrorRecoveryWithoutEating(DefaultErrorStrategy):
         """
         Attempt single token insertion for rule-level errors.
         """
-        # Try single token insertion
+        # On réinsère le token attendu pour éviter les erreurs en cascades 
+        # (on en réinsère pas plusieurs ce qui fait que il peut toujours y en avoir mais c'est trop compliqué sinon)
         if self.singleTokenInsertion(recognizer):
             # Report the error
             self.reportError(recognizer, e)
