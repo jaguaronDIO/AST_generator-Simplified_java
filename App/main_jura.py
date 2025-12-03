@@ -5,7 +5,7 @@ from juraListener import juraListener
 from juraErrorListener import JuraErrorListener
 from Test.test import *
 from juraVisitor import *
-from ast_to_dot import *
+from ast_to_graph import *
 
 print("Hello, bienvenue sur notre analyseur syntaxique Jura !")
 print("Que voulez vous faire aujourd'hui ?")
@@ -67,7 +67,7 @@ for text in texts_to_parse:
             print("\n=== CONSTRUCTION DE L'AST ===")
             visitor = JuraVisitor()
             ast = visitor.visit(tree)
-            ast_to_dot(ast)
+            ast_to_graph(ast)
 
 
     walker = ParseTreeWalker()
