@@ -10,6 +10,7 @@ class FileNode(ASTNode):
         self.classes = classes
         self.main_class = main_class
     
+    # __repr__ sert pour print le noeud, mais on fera un affichage avec graphviz ailleurs
     def __repr__(self):
         return f"File(classes={self.classes}, main={self.main_class})"
 
@@ -45,7 +46,7 @@ class MethodNode(DeclNode):
         self.body = body
     
     def __repr__(self):
-        return f"Method(ret={self.return_type}, name={self.name}, params={self.params})"
+        return f"Method(ret={self.return_type}, name={self.name}, params={self.params}, body={self.body})"
 
 class ConstructorNode(DeclNode):
     """Représente un constructeur : IDENT '(' params? ')' '{' stmt* '}'"""
@@ -55,7 +56,7 @@ class ConstructorNode(DeclNode):
         self.body = body
     
     def __repr__(self):
-        return f"Constructor(name={self.name}, params={self.params})"
+        return f"Constructor(name={self.name}, params={self.params}, body={self.body})"
 
 class ParamNode(ASTNode):
     """Représente un paramètre : type IDENT"""
@@ -67,7 +68,7 @@ class ParamNode(ASTNode):
         return f"Param(type={self.type_name,}, name={self.name})"
 
 class MainClassNode(ASTNode):
-    """Représente la classe Main : 'class' IDENT '{' 'public' 'static' 'void' 'main' '(' 'String' 'args' '[' ']' ')' '{' stmt* '}' '}'"""
+    """Représente la classe Main : 'class' 'Main' '{' 'public' 'static' 'void' 'main' '(' 'String' IDENT '[' ']' ')' '{' stmt* '}' '}'"""
     def __init__(self, arg_name: str, body: List['StmtNode']):
         self.arg_name = arg_name  # IDENT
         self.body = body

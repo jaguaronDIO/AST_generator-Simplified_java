@@ -79,7 +79,7 @@ class JuraVisitor(ParseTreeVisitor):
 
     # Classe Main
     def visitClass_Main(self, ctx: juraParser.Class_MainContext):
-        """class_Main : 'class' IDENT '{' 'public' 'static' 'void' 'main' '(' 'String' 'args' '[' ']' ')' '{' stmt* '}' '}' ;"""
+        """class_Main : 'class' 'Main' '{' 'public' 'static' 'void' 'main' '(' 'String' IDENT '[' ']' ')' '{' stmt* '}' '}' ;"""
         arg_name = ctx.IDENT().getText() # IDENT
         body = [self.visit(s) for s in ctx.stmt()] # stmt*
         return MainClassNode(arg_name, body)

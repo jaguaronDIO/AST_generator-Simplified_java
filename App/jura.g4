@@ -91,12 +91,12 @@ lexpr : expr
 stmt : ';'                                                        # EmptyStmt
      | expr ';'                                                   # ExprStmt
      | type IDENT ';'                                             # VarDeclStmt
-     | type IDENT '=' expr ';'                                 # VarDeclAssignStmt
-     | 'if' '(' expr ')' stmt                          # IfStmt
-     | 'if' '(' expr ')' stmt 'else' stmt             # IfElseStmt
-     | 'for' '(' expr? ';' expr? ';' expr? ')' stmt     # ForStmt
+     | type IDENT '=' expr ';'                                    # VarDeclAssignStmt
+     | 'if' '(' expr ')' stmt                                     # IfStmt
+     | 'if' '(' expr ')' stmt 'else' stmt                         # IfElseStmt
+     | 'for' '(' expr? ';' expr? ';' expr? ')' stmt               # ForStmt
      | '{' stmt* '}'                                              # BlockStmt
-     | 'return' expr? ';'                                           # ReturnStmt
+     | 'return' expr? ';'                                         # ReturnStmt
      ;
 
 
