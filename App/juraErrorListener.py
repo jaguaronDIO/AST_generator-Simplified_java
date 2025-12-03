@@ -80,7 +80,9 @@ class JuraErrorListener(ErrorListener):
             token_names = self.get_expected_tokens_from_context(recognizer, offendingSymbol)
             print(f"\n  Tokens attendus : {' | '.join(token_names)}")
         elif isinstance(recognizer, Lexer):
-            print(f'\n  Ce token n\'existe pas dans ce langage')
+            char_index = recognizer._tokenStartCharIndex
+            problematic_char = recognizer.inputStream.getText(char_index, char_index)
+            print(f'\n  Ce token ({problematic_char}) n\'existe pas dans ce langage')
 
         print(f"{'='*70}\n")
 
@@ -99,7 +101,6 @@ class JuraErrorListener(ErrorListener):
 
         # Cherche la clé avec la table de contexte (règle, token_précédent)
         key = (current_rule, previous_token_name)
-        print(f'\nkey : {key}')
 
         if key in CONTEXT_TABLE:
             res = CONTEXT_TABLE[key]
