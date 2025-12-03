@@ -4,6 +4,7 @@ from juraParser import juraParser
 from juraListener import juraListener
 from juraErrorListener import JuraErrorListener
 from Test.test import *
+from errorRecoveryWithoutEating import *
 from juraVisitor import *
 from ast_to_graph import *
 
@@ -47,6 +48,8 @@ for text in texts_to_parse:
     parser = juraParser(stream)
     parser.removeErrorListeners()
     parser.addErrorListener(error_listener)
+    
+    parser._errHandler = ErrorRecoveryWithoutEating()
 
     tree = parser.file_()
     
