@@ -4,27 +4,29 @@ from juraParser import juraParser
 from juraListener import juraListener
 from juraErrorListener import JuraErrorListener
 from Test.test import *
+from juraVisitor import *
+from ast_to_dot import *
 
-print("Hello, welcome to the Jura parser!")
-print("What do you want to do today ?")
-print("[1] : To parse your own Jura code (file in user repository)")
-print("[2] : To see our selection of successful test cases")
-print("[3] : To see our selection of error test cases")
-print("[4] : To see an example of Jura code")
+print("Hello, bienvenue sur notre analyseur syntaxique Jura !")
+print("Que voulez vous faire aujourd'hui ?")
+print("[1] : Analyser votre propre code Jura (placez votre fichier dans /User)")
+print("[2] : Accéder à notre sélection de test unitaire correct")
+print("[3] : Accéder à notre sélection de test unitaire incorrect")
+print("[4] : Exemple couvrant la totalité du language")
 
 input_text = input()
 texts_to_parse = []
 
 if input_text == "1" :
-    print("please give us the name of your file:")
+    print("Veuillez entrer le nom de votre fichier")
     file_name = "App/user/" + input()
-    print("Parsing your file: " + file_name)
+    print("Analyse de votre fichier : " + file_name)
     try:
         with open(file_name, 'r') as file:
             user_code = file.read()
             texts_to_parse.append(user_code)
     except FileNotFoundError:
-        print("File not found. Please make sure the file exists in user repository and try again.")
+        print("Fichier non trouvé. Vérifiez qu'il est bien dans le dossier /User")
     pass
 if input_text == "2":
     texts_to_parse = test_success()
@@ -47,13 +49,26 @@ for text in texts_to_parse:
     parser.addErrorListener(error_listener)
 
     tree = parser.file_()
+    
 
     # print(tree.toStringTree(recog=parser))
 
     if error_listener.has_errors():
         print(error_listener.get_error_summary())
     else:
-        print("✓ Parsing successful!")
+        print("✓ Analyse réussie !")
+        print(" Voulez vous afficher l'arbre abstrait (AST) ? O/N")
+        reponse = input() 
+        while reponse !="O" and reponse != "N":
+            print("Veuillez répondre par O ou N")
+            reponse = input()
+            print(reponse)
+        if reponse == 'O':
+            print("\n=== CONSTRUCTION DE L'AST ===")
+            visitor = JuraVisitor()
+            ast = visitor.visit(tree)
+            ast_to_dot(ast)
+
 
     walker = ParseTreeWalker()
     walker.walk(juraListener(), tree)
