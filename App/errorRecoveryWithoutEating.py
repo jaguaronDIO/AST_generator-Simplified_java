@@ -4,36 +4,25 @@ from antlr4.error.ErrorStrategy import *
 class ErrorRecoveryWithoutEating(DefaultErrorStrategy):
     def recover(self, recognizer, e):
         """
-        Attempt single token insertion for rule-level errors.
+        Essaie de skipper un token sinon en skip plusieurs
         """
-        # On réinsère le token attendu pour éviter les erreurs en cascades 
-        # (on en réinsère pas plusieurs ce qui fait que il peut toujours y en avoir mais c'est trop compliqué sinon)
-        if self.singleTokenInsertion(recognizer):
-            # Report the error
-            self.reportError(recognizer, e)
-            # Consume the synthetic token
-            recognizer.consume()
+        # On fait croire au parser que le token qui a provoqué l'erreur était, en fait, un token valide dans la règle
+        if self.singleTokenInsertion(recognizer): # regarde si passer un seul token va régler l'erreur 
+            self.reportError(recognizer, e) # active la methode syntaxError de chaque errorListener enregistré
+            recognizer.consume() # Skip le token actuel
             return
-        # Even if insertion fails, report and try to continue
-        self.reportError(recognizer, e)
-        # Try to sync to a safe point
-        self.consumeUntil(recognizer, self.getErrorRecoverySet(recognizer))
+       
+        self.reportError(recognizer, e)  # Même si passer un seul token ne suffit pas on active quand même les errorListener
+        self.consumeUntil(recognizer, self.getErrorRecoverySet(recognizer)) # On passe les tokens jusqu'a terminer la règle actuelle
     
     def recoverInline(self, recognizer):
         """
-        Attempt single token insertion only.
-        If insertion works, return the "inserted" token.
-        Otherwise, raise an exception.
+        Insère un faux token pour que le parser soit tranquille
         """
-        # Check if single token insertion is viable
-        if self.singleTokenInsertion(recognizer):
-            # Report the error (missing token)
-            self.reportError(recognizer, InputMismatchException(recognizer))
-            # Return a synthetic token of the expected type
-            return self.getMissingSymbol(recognizer)
         
-        # If can't insert, report error and skip the unexpected token
+        # active la methode syntaxError de chaque errorListener enregistré en spécifiant que ce n'est pas le bon token qui est trouvé 
         self.reportError(recognizer, InputMismatchException(recognizer))
+        # renvoie le token que le parser aurait bien aimé avoir pour qu'il continue son parsing serein
         return self.getMissingSymbol(recognizer)
     
     def singleTokenDeletion(self, recognizer):
