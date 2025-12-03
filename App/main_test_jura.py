@@ -4,7 +4,7 @@ from juraLexer import juraLexer
 from juraParser import juraParser
 from juraListener import juraListener
 from juraVisitor import JuraVisitor
-from ast_to_dot import ast_to_dot
+from ast_to_graph import ast_to_graph
 
 # ErrorListener personnalisé temporaire (à remplacer par le mieux de Nathael)
 class JuraErrorListener(ErrorListener):
@@ -18,20 +18,30 @@ class JuraErrorListener(ErrorListener):
             error_msg += f" (Token: '{offendingSymbol.text}')"
         self.errors.append(error_msg)
 
-input_text = """class quoi {
+input_text = """class quoi extends truc {
     int result;
-
+    int feur;
     quoi(int seed, bool name) {
         result = add(5, 10);
     }
+    int add(int a, int b) {
+        return a + b;
+    }
 
-    int feur;
+    
  }
 
 class Main {
     public static void main(String args[]) {    
         int x;
-        quoi q = new quoi(5);  
+        quoi q = new quoi(5);
+        if (true) {
+            x = q.add(10, 20);
+        } else {
+        for (i = 0; i < 10; i = i + 1) {
+            x = x + i;
+        }
+        }
         return x;
         }
     }
@@ -73,7 +83,7 @@ try:
     visitor = JuraVisitor()
     ast = visitor.visit(tree)
     print(ast)
-    ast_to_dot(ast)
+    ast_to_graph(ast)
   
 
 except Exception as e:
