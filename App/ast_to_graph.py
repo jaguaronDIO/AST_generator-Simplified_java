@@ -158,7 +158,7 @@ def ast_to_graph(ast, filename="ast"):
             if constructors:
                 consts_id = node_id
                 node_id += 1
-                graph.node(str(consts_id), "CONSTS")
+                graph.node(str(consts_id), "CONSTRUCTORS")
                 graph.edge(str(current_id), str(consts_id))
                 
                 # Ajouter tous les constructeurs sous ce noeud CONSTS
