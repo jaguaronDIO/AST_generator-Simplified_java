@@ -4,7 +4,7 @@ from antlr4.error.ErrorStrategy import *
 class ErrorRecoveryWithoutEating(DefaultErrorStrategy):
     def recover(self, recognizer, e):
         """
-        Essaie de skipper un token sinon en skip plusieurs
+        Essaie de skipper un token en cas d'erreur sinon en skip plusieurs
         """
         # On fait croire au parser que le token qui a provoqué l'erreur était, en fait, un token valide dans la règle
         if self.singleTokenInsertion(recognizer): # regarde si passer un seul token va régler l'erreur 
@@ -27,7 +27,7 @@ class ErrorRecoveryWithoutEating(DefaultErrorStrategy):
     
     def singleTokenDeletion(self, recognizer):
         """
-        Disable single token deletion by always returning None
+        Ne supprime pas les tokens quand il y a une erreur
         """
         return None
     
