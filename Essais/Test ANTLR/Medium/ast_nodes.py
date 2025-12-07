@@ -1,13 +1,13 @@
-# Fichier pour définir les classes des nœuds de l'AST
+# Fichier pour définir les classes des noeuds de l'AST
 
 # Comme en TD où on a transformé les règles en arbre
 
 class AstNode:
-    """Classe de base pour tous les nœuds de l'AST."""
+    """Classe de base pour tous les noeuds de l'AST."""
     pass
 
 class AssignmentNode(AstNode):
-    """Nœud pour une affectation (ex: a = b)."""
+    """noeud pour une affectation (ex: a = b)."""
     def __init__(self, left, right):
         self.left = left
         self.right = right
@@ -16,7 +16,7 @@ class AssignmentNode(AstNode):
         return f"Assignment({self.left} = {self.right})"
 
 class VariableNode(AstNode):
-    """Nœud pour un identifiant de variable (ex: a)."""
+    """noeud pour un identifiant de variable (ex: a)."""
     def __init__(self, name):
         self.name = name
 
@@ -24,7 +24,7 @@ class VariableNode(AstNode):
         return f"Var({self.name})"
 
 class PointerNode(AstNode):
-    """Nœud pour un déréférencement de pointeur (ex: *a)."""
+    """noeud pour un déréférencement de pointeur (ex: *a)."""
     def __init__(self, expression):
         self.expression = expression
 

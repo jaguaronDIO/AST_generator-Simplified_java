@@ -15,10 +15,10 @@ class JuraVisitor(ParseTreeVisitor):
     # Fichier
     def visitFile(self, ctx: juraParser.FileContext):
         """file : class_* class_Main ;"""
-        # Grâce au contexte (ctx), on peut accéder aux enfants du nœud de l'arbre syntaxique
+        # Grâce au contexte (ctx), on peut accéder aux enfants du noeud de l'arbre syntaxique
         classes = [self.visit(c) for c in ctx.class_()] # class_*
         main_class = self.visit(ctx.class_Main())  # class_Main
-        return FileNode(classes, main_class)  # retourne le nœud AST correspondant
+        return FileNode(classes, main_class)  # retourne le noeud AST correspondant
 
     # Classe
     def visitClass(self, ctx: juraParser.ClassContext):
@@ -100,7 +100,7 @@ class JuraVisitor(ParseTreeVisitor):
         while i < ctx.getChildCount():
             op = ctx.getChild(i).getText()    # Opérateur
             right = self.visit(ctx.getChild(i + 1))  # Opérande suivant
-            node = BinaryExprNode(op, node, right)  # Création du nœud binaire
+            node = BinaryExprNode(op, node, right)  # Création du noeud binaire
             i += 2  # skip opérateur + opérande
         return node
 
