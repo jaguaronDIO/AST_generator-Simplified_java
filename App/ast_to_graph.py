@@ -20,7 +20,7 @@ def ast_to_graph(ast, filename="ast"):
         label = type(node).__name__.removesuffix("Node")  # Label par défaut
         
         if isinstance(node, FileNode):
-            label = "File"
+            label = "FILE"
             
         elif isinstance(node, ClassNode):
             label = f"Class\\n{node.name}"
@@ -29,13 +29,13 @@ def ast_to_graph(ast, filename="ast"):
             label = "VAR"
             
         elif isinstance(node, MethodNode):
-            label = "Method"
+            label = "METHOD"
             
         elif isinstance(node, ConstructorNode):
-            label = "Constructor"
+            label = "CONSTRUCTOR"
             
         elif isinstance(node, ParamNode):
-            label = "Param"
+            label = "PARAM"
             
         elif isinstance(node, MainClassNode):
             label = f"MainClass"
@@ -44,25 +44,25 @@ def ast_to_graph(ast, filename="ast"):
             label = "INIT"
             
         elif isinstance(node, ReturnStmtNode):
-            label = "Return"
+            label = "RETURN"
             
         elif isinstance(node, IfStmtNode):
-            label = "If"
+            label = "IF"
             
         elif isinstance(node, ForStmtNode):
-            label = "For"
+            label = "FOR"
             
         elif isinstance(node, BlockStmtNode):
-            label = f"Block"
+            label = f"BLOCK"
             
         elif isinstance(node, ExprStmtNode):
-            label = "Expression"
+            label = "EXPRESSION"
             
         elif isinstance(node, EmptyStmtNode):
             label = "Empty"
             
         elif isinstance(node, AssignExprNode):
-            label = "Assign"
+            label = "ASSIGN"
             
         elif isinstance(node, BinaryExprNode):
             label = f"{node.op}"
@@ -71,19 +71,19 @@ def ast_to_graph(ast, filename="ast"):
             label = f"{node.op}"
             
         elif isinstance(node, CastExprNode):
-            label = f"Cast\\n({node.type_name})"
+            label = f"CAST\\n({node.type_name})"
             
         elif isinstance(node, FieldAccessNode):
-            label = f"FieldAccess\\n{node.name}"
+            label = f"FIELDACCESS\\n{node.name}"
             
         elif isinstance(node, MethodCallNode):
-            label = f"MethodCall\\n{node.name}"
+            label = f"METHODCALL\\n{node.name}"
             
         elif isinstance(node, CallExprNode):
-            label = "Call"
+            label = "CALL"
             
         elif isinstance(node, NewExprNode):
-            label = f"New\\n{node.class_name}"
+            label = f"NEW\\n{node.class_name}"
             
         elif isinstance(node, IdentExprNode):
             label = f"{node.name}"
@@ -130,7 +130,7 @@ def ast_to_graph(ast, filename="ast"):
             if node.parent:  # création du noeud "extends"
                 extends_id = node_id
                 node_id += 1
-                graph.node(str(extends_id), "extends")
+                graph.node(str(extends_id), "EXTENDS")
                 graph.edge(str(current_id), str(extends_id))
                 
                 parent_name_id = node_id
@@ -158,7 +158,7 @@ def ast_to_graph(ast, filename="ast"):
             if constructors:
                 consts_id = node_id
                 node_id += 1
-                graph.node(str(consts_id), "CONSTS")
+                graph.node(str(consts_id), "CONSTRUCTORS")
                 graph.edge(str(current_id), str(consts_id))
                 
                 # Ajouter tous les constructeurs sous ce noeud CONSTS
@@ -308,14 +308,14 @@ def ast_to_graph(ast, filename="ast"):
             # Condition
             cond_id = node_id
             node_id += 1
-            graph.node(str(cond_id), "Condition")
+            graph.node(str(cond_id), "CONDITION")
             graph.edge(str(current_id), str(cond_id))
             add_node(node.condition, cond_id)
             
             # Then
             then_id = node_id
             node_id += 1
-            graph.node(str(then_id), "Then")
+            graph.node(str(then_id), "THEN")
             graph.edge(str(current_id), str(then_id))
             add_node(node.then_branch, then_id)
             
@@ -323,7 +323,7 @@ def ast_to_graph(ast, filename="ast"):
             if node.else_branch:
                 else_id = node_id
                 node_id += 1
-                graph.node(str(else_id), "Else")
+                graph.node(str(else_id), "ELSE")
                 graph.edge(str(current_id), str(else_id))
                 add_node(node.else_branch, else_id)
             return

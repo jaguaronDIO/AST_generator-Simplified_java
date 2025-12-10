@@ -20,7 +20,7 @@ texts_to_parse = []
 
 if input_text == "1" :
     print("Veuillez entrer le nom de votre fichier")
-    file_name = "App/user/" + input()
+    file_name = "App/User/" + input()
     print("Analyse de votre fichier : " + file_name)
     try:
         with open(file_name, 'r') as file:
@@ -67,7 +67,6 @@ for text in texts_to_parse:
             reponse = input()
             print(reponse)
         if reponse == 'O':
-            print("\n=== CONSTRUCTION DE L'AST ===")
             visitor = JuraVisitor()
             ast = visitor.visit(tree)
             ast_to_graph(ast)
