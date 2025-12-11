@@ -2,6 +2,12 @@ from graphviz import Digraph
 from ast_nodes import *
 
 def ast_to_graph(ast, filename="ast"):
+    """
+    Permet de créer un PDF avec l'AST
+    
+    ast : un arbre AST
+    filename : nom du fichier de sortie
+    """
     # Utilisation de la bibliothèque graphviz
     graph = Digraph(comment="AST")
     graph.attr(rankdir='TB')  # Top to Bottom (arbre vertical)
@@ -105,13 +111,13 @@ def ast_to_graph(ast, filename="ast"):
         
         # Ajout du noeud parent avec son label
         graph.node(str(current_id), label)
-        if parent_id is not None:
+        if parent_id is not None:  # tracer l'arête (vers le parent)
             graph.edge(str(parent_id), str(current_id))
         
         # ----------------------------------------------------
 
-        # Traitement spécial pour certains noeuds
-
+        # Traitement des enfants :
+        # Traitement afin d'avoir une représentation graphique identique à celle fait en TD
         # FieldDeclNode (ajoute des 2 noeuds enfants pour le type et le nom)
         if isinstance(node, FieldDeclNode):
             type_id = node_id
@@ -364,7 +370,7 @@ def ast_to_graph(ast, filename="ast"):
         
         # ----------------------------------------------------
 
-        # Traitement par défaut : parcours des attributs
+        # Traitement par défaut des enfants : parcours des attributs
         for attr in vars(node).values():
             if isinstance(attr, list):
                 for item in attr:
