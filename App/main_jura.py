@@ -52,36 +52,36 @@ while running :
         error_listener = JuraErrorListener(text)
         lexer.addErrorListener(error_listener)
 
-    stream = CommonTokenStream(lexer)
-    parser = juraParser(stream)
-    parser.removeErrorListeners()
-    parser.addErrorListener(error_listener)
-    
-    parser._errHandler = ErrorRecoveryWithoutEating()
+        stream = CommonTokenStream(lexer)
+        parser = juraParser(stream)
+        parser.removeErrorListeners()
+        parser.addErrorListener(error_listener)
+        
+        parser._errHandler = ErrorRecoveryWithoutEating()
 
-    tree = parser.file_()
-    
+        tree = parser.file_()
+        
 
-    # print(tree.toStringTree(recog=parser))
+        # print(tree.toStringTree(recog=parser))
 
-    if error_listener.has_errors():
-        print(error_listener.get_error_summary())
-    else:
-        print("✓ Analyse réussie !")
-    print(" Voulez vous afficher l'arbre abstrait (AST) ? O/N")
-    reponse = input() 
-    while reponse !="O" and reponse != "N":
-        print("Veuillez répondre par O ou N")
-        reponse = input()
-    if reponse == 'O':
-        visitor = JuraVisitor()
-        ast = visitor.visit(tree)
-        ast_to_graph(ast)
+        if error_listener.has_errors():
+            print(error_listener.get_error_summary())
+        else:
+            print("✓ Analyse réussie !")
+        print(" Voulez vous afficher l'arbre abstrait (AST) ? O/N")
+        reponse = input() 
+        while reponse !="O" and reponse != "N":
+            print("Veuillez répondre par O ou N")
+            reponse = input()
+        if reponse == 'O':
+            visitor = JuraVisitor()
+            ast = visitor.visit(tree)
+            ast_to_graph(ast)
 
 
-    walker = ParseTreeWalker()
-    walker.walk(juraListener(), tree)
-    
+        walker = ParseTreeWalker()
+        walker.walk(juraListener(), tree)
+        
     print(" Retour au menu principal ? O/N")
     reponse = input() 
     while reponse !="O" and reponse != "N":
