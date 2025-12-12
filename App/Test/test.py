@@ -95,7 +95,7 @@ Test_method_no_type = """class Test {
 #_____________________________________________________________________________________
 
 Test_method_no_parentheses = """class Test {
-    public display {
+    void display {
     }
 }
     class Main {
@@ -106,7 +106,7 @@ Test_method_no_parentheses = """class Test {
 #_____________________________________________________________________________________
 
 Test_method_no_body = """class Test {
-    public display()
+    void display()
 }
     class Main {
         public static void main(String args[]) {
@@ -115,6 +115,36 @@ Test_method_no_body = """class Test {
 """ # Not Valid : missing body in "display" method declaration
 
 #_____________________________________________________________________________________
+
+Test_comments_double_slash = """class Main {
+    public static void main(String args[]){
+    // Ce commentaire n'est pas
+    valide : 
+    ;
+    }
+}
+""" # Comentaire sur une deux lignes sans répetition de //
+#______________________________________________________________________________________
+
+
+Test_comments_slash_star = """class Main {
+    public static void main(String args[]){
+        /* Ce commenaire est invalide 
+    }
+}
+
+""" # pas de fermeture du commentaire 
+#______________________________________________________________________________________
+
+
+Test_comments_slash_star_nested = """class Main {
+    public static void main(String args[]){
+        /* ce commentaire n'est /* pas valide */ */
+    }
+}
+
+""" # imbrication de commentaire
+#______________________________________________________________________________________
 
 Test_valid_class_decl = """class Test {
 }
@@ -139,7 +169,7 @@ class Main {
 #_____________________________________________________________________________________
 
 Test_valid_method = """class Test {
-    public display() {
+    void display() {
     }
 }
     class Main {
@@ -170,7 +200,7 @@ class Main {
 #_____________________________________________________________________________________
 
 Test_valid_constructor_with_params = """class Test {
-    public Test(int x, int y) {
+    void Test(int x, int y) {
     }
 }
 class Main {
@@ -233,7 +263,7 @@ Test_valid_if_else_statement = """class Main {
 
 Test_valid_loop = """class Main {
     public static void main(String args[]) {
-        for (int x ; x = x +1 ; x < 10) ;
+        for (x ; x = x +1 ; x < 10) ;
     }
 }
 """ # Valid
@@ -265,6 +295,48 @@ Test_valid_expressions = """class Main {
 }
 """ # Valid
 #______________________________________________________________________________________
+
+Test_comments_double_slash_main_method = """class Main {
+    public static void main(String args[]) {
+        // Ce commentaire est valide 
+    }
+}
+""" # Valid
+
+#______________________________________________________________________________________
+
+Test_comments_double_slash_main_class = """class Main {
+    // Ce commentaire est valide
+    public static void main(String args[]) {
+        
+    }
+}
+""" # Valid
+
+#______________________________________________________________________________________
+
+
+Test_comments_double_slash_end_valid = """class Main {
+    public static void main(String args[]) {
+        
+    }
+}     // Ce commentaire est valide
+
+""" # Valid
+
+#______________________________________________________________________________________
+
+Test_comments_slash_star_valid = """class Main {
+    public static void main(String args[]) {
+        
+    }
+}     /* Ce commentaire est valide */
+
+""" # Valid
+
+#______________________________________________________________________________________
+
+
 
 Test_all_grammar = """
 class Calculator {
@@ -342,40 +414,47 @@ class Main {
 }
 """
 
-success = [ [Test_valid_main_decl, "Declaration of main class "],
-            [Test_valid_class_decl, "Declaration of a class "], 
-            [Test_valid_class_extends_decl, "Declaration of a class (with extends) "], 
-            [Test_valid_method, "Declaration of a method "],
-            [Test_valid_constructor_without_params, "Declaration of a constructor without parameters "],
-            [Test_valid_constructor_with_params, "Declaration of a constructor with parameters "],
-            [Test_valid_attribute_declaration, "Declaration of an attribute "],
-            [Test_valid_variable_declaration, "Declaration of a variable "],
-            [Test_valid_assignment, "Assignment "],
-            [Test_valid_decl_and_assign, "Declaration and assignment "],
-            [Test_valid_if_statement, "If statement "],
-            [Test_valid_if_else_statement, "If-Else statement "],
-            [Test_valid_loop, "Loop statement "],
-            [Test_valid_no_arg_loop, "No-arg Loop statement "],
-            [Test_valid_return_statement, "Return statement "],
-            [Test_valid_expressions, "Trying various expressions "],
+success = [ [Test_valid_main_decl, "Déclaration de la 'main class' "],
+            [Test_valid_class_decl, "Déclaration d'une classe "], 
+            [Test_valid_class_extends_decl, "Déclaration d'une classe avec héritage"], 
+            [Test_valid_method, "Déclaration d'une méthode"],
+            [Test_valid_constructor_without_params, "Déclaration d'un constructeur sans paramètre"],
+            [Test_valid_constructor_with_params, "Déclaration d'un constructeur avec paramètres"],
+            [Test_valid_attribute_declaration, "Déclaration d'un attribut"],
+            [Test_valid_variable_declaration, "Déclaration d'une variable"],
+            [Test_valid_assignment, "Assignation d'une variable"],
+            [Test_valid_decl_and_assign, "Déclaration puis assignement d'une variable"],
+            [Test_valid_if_statement, "Instruction conditionnel 'If'"],
+            [Test_valid_if_else_statement, "Instruction conditionnel 'If-Else'"],
+            [Test_valid_loop, "Boucle"],
+            [Test_valid_no_arg_loop, "Boucle sans argument"],
+            [Test_valid_return_statement, "Retour d'une valeur"],
+            [Test_valid_expressions, "Test de plusieurs expressions "],
+            [Test_comments_double_slash_main_class, "test commentaire 1"],
+            [Test_comments_double_slash_main_method, "test commentaire 2"],
+            [Test_comments_double_slash_end_valid, "test commentaire 3"],
+            [Test_comments_slash_star_valid, "test commenataire 4"]
         ]
+        
 
-errors = [  [Test_empty_file, "Empty file"],
-            [Test_file_no_class, "File with no class declaration"],
-            [Test_main_missing_keyword_decl, "Main method missing 'static' keyword "],
-            [Test_duplicate_main_decl, "Duplicate main class declaration "],
-            [Test_class_decl_after_main, "Class declaration after main class "],
-            [Test_only_class_decl, "Only class declaration with no main class "],
-            [Test_method_no_type, "Method declaration missing return type "],
-            [Test_method_no_parentheses, "Method declaration missing parentheses "],
-            [Test_method_no_body, "Method declaration missing body "],
-            [Test_class_extends_no_classname, "Class 'extends' clause missing superclass name "]
-]
+errors = [  [Test_empty_file, "document vide"],
+            [Test_file_no_class, "Pas de déclaration de classe"],
+            [Test_main_missing_keyword_decl, "Mot-clé manquant lors de la déclaration de la classe principale "],
+            [Test_duplicate_main_decl, "Double déclaration de la classe principale"],
+            [Test_class_decl_after_main, "Déclaration d'une classe après la classe principale "],
+            [Test_only_class_decl, "Classe principale non déclarée"],
+            [Test_method_no_parentheses, "Déclaration d'une méthode sans parenthèse"],
+            [Test_method_no_body, "Déclaration d'une méthode sans corp"],
+            [Test_class_extends_no_classname, "Déclaration d'héritage vide"],
+            [Test_comments_slash_star, "Commentaire /* non fermé"],
+            [Test_comments_double_slash, "Commentaire // débordant sur la ligne d'en dessous"],
+            [Test_comments_slash_star_nested, "Commentaire /* */ imbriqué"]
+        ]
 
 
 def test_success():
     
-    print("choose a test case to run (choose 0 for all):")
+    print("choisissez un test à effectuer (entrez 0 pour tous):")
     
     for i in range(len(success)):
         print("[" + str(i + 1) + "] : " + success[i][1])
@@ -391,7 +470,7 @@ def test_success():
             
 def test_errors():
         
-    print("choose a test case to run (choose 0 for all):")
+    print("choisissez un test à effectuer (entrez 0 pour tous):")
     
     for i in range(len(errors)):
         print("[" + str(i + 1) + "] + :" + errors[i][1])
@@ -406,6 +485,6 @@ def test_errors():
     
     
 def grammar_exemple():
-    print("Testing complete grammar example : ")
+    print("Teste d'un programme complet : ")
     print(Test_all_grammar)
     return Test_all_grammar
