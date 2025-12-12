@@ -175,7 +175,7 @@ Test_comments_double_slash = """class Main {
     ;
     }
 }
-""" # Comentaire sur une deux lignes sans répetition de //
+""" # Comentaire sur deux lignes sans répetition de //
 #______________________________________________________________________________________
 
 
@@ -347,6 +347,17 @@ Test_valid_expressions = """class Main {
 }
 """ # Valid
 #______________________________________________________________________________________
+
+
+Test_cast = """class Main {
+    public static void main(String args[]) {
+        int x;
+        (bool) x;
+    }
+}
+"""
+
+#________________________________________________________________________________________
 
 Test_comments_double_slash_main_method = """class Main {
     public static void main(String args[]) {
@@ -543,7 +554,7 @@ class Main {
 """
 
 Test_lexer_errors = """class Test {
-    int x#;
+    int #;
 }
 class Main {
     public static void main(String args[]) {
@@ -568,15 +579,11 @@ success = [ [Test_valid_main_decl, "Déclaration de la 'main class' "],
             [Test_valid_no_arg_loop, "Boucle sans argument"],
             [Test_valid_return_statement, "Retour d'une valeur"],
             [Test_valid_expressions, "Test de plusieurs expressions "],
+            [Test_cast, "cast d'une expression"],
             [Test_comments_double_slash_main_class, "test commentaire 1"],
             [Test_comments_double_slash_main_method, "test commentaire 2"],
             [Test_comments_double_slash_end_valid, "test commentaire 3"],
-            [Test_comments_slash_star_valid, "test commenataire 4"],
-            [Test_missing_semicolon, "Missing semicolon after variable declaration + better error handling than basic one "],
-            [Test_double_errors, "Two error recognition "],
-            [Test_triple_errors, "Triple error recognition "],
-            [Test_panic_mode, "Shows that, due to the panic mode, when there is two errors in the same rule can't detect the second "],
-            [Test_lexer_errors, "Lexer error, token that doesn't exists "]
+            [Test_comments_slash_star_valid, "test commenataire 4"]
         ]
         
  
@@ -591,7 +598,12 @@ errors = [  [Test_empty_file, "document vide"],
             [Test_class_extends_no_classname, "Déclaration d'héritage vide"],
             [Test_comments_slash_star, "Commentaire /* non fermé"],
             [Test_comments_double_slash, "Commentaire // débordant sur la ligne d'en dessous"],
-            [Test_comments_slash_star_nested, "Commentaire /* */ imbriqué"]
+            [Test_comments_slash_star_nested, "Commentaire /* */ imbriqué"],
+            [Test_missing_semicolon, "Missing semicolon after variable declaration + better error handling than basic one "],
+            [Test_double_errors, "Two error recognition "],
+            [Test_triple_errors, "Triple error recognition "],
+            [Test_panic_mode, "Shows that, due to the panic mode, when there is two errors in the same rule can't detect the second "],
+            [Test_lexer_errors, "Lexer error, token that doesn't exists "]
         ]
 
 
