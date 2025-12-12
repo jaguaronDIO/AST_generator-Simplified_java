@@ -19,9 +19,7 @@ constructor : IDENT '(' params? ')' '{' stmt* '}' ;
 method : (type | 'void') IDENT '(' params? ')' '{' stmt* '}' ;
 
 // Paramètres
-params : type IDENT
-       | type IDENT ',' params
-       ;
+params : type IDENT (',' type IDENT)* ;
 
 // Types
 type : 'boolean'
@@ -84,8 +82,6 @@ finalExpr : INTEGER
     ;
 
 
-// Opérateurs binaires (non utilisé car intégré dans expr)
-binop : '==' | '!=' | '<' | '<=' | '>' | '>=' | '+' | '-' | '*' | '/' | '%' | '&&' | '||' ;
 
 // Liste d'expressions
 lexpr : expr
@@ -95,12 +91,12 @@ lexpr : expr
 stmt : ';'                                                        # EmptyStmt
      | expr ';'                                                   # ExprStmt
      | type IDENT ';'                                             # VarDeclStmt
-     | type IDENT '=' expr ';'                                 # VarDeclAssignStmt
-     | 'if' '(' expr ')' stmt                          # IfStmt
-     | 'if' '(' expr ')' stmt 'else' stmt             # IfElseStmt
-     | 'for' '(' expr? ';' expr? ';' expr? ')' stmt     # ForStmt
+     | type IDENT '=' expr ';'                                    # VarDeclAssignStmt
+     | 'if' '(' expr ')' stmt                                     # IfStmt
+     | 'if' '(' expr ')' stmt 'else' stmt                         # IfElseStmt
+     | 'for' '(' expr? ';' expr? ';' expr? ')' stmt               # ForStmt
      | '{' stmt* '}'                                              # BlockStmt
-     | 'return' expr? ';'                                           # ReturnStmt
+     | 'return' expr? ';'                                         # ReturnStmt
      ;
 
 
