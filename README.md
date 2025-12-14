@@ -36,26 +36,12 @@
    cd FISE-groupe-15
    ```
 
-2. Créez un environnement python virtuel
-    ```bash
-    python3 -m venv venv
-    ```
-
-3. Activez l'environnement
-    ```bash
-    source venv/bin/activate
-    ```
-    Sous windows :
-    ```bash
-    .\venv\Scripts\activate
-    ```
-
-4. Pour installer les modules requis, exécutez le script build.sh
+2. Pour créer l'environnement virtuel et installer les modules requis, exécutez le script build.sh
     ```bash
    ./build.sh
    ```
    
-Le script doit afficher: 
+   Le script doit afficher
     ```
     Opération terminée
     ```
