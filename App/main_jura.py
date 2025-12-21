@@ -15,20 +15,26 @@ print("Que voulez vous faire aujourd'hui ?")
 while running :
     
     print("[1] : Analyser votre propre code Jura (placez votre fichier dans /User)")
-    print("[2] : Accéder à notre sélection de test unitaire correct")
-    print("[3] : Accéder à notre sélection de test unitaire incorrect")
+    print("[2] : Accéder à notre sélection de tests unitaires corrects")
+    print("[3] : Accéder à notre sélection de tests unitaires incorrects")
     print("[4] : Exemple couvrant la totalité du language")
     print("[5] : Quitter ")
 
     input_text = input()
+    while input_text not in ["1", "2", "3", "4", "5"]:
+        print("Veuillez entrer un choix valide (1, 2, 3, 4 ou 5)")
+        input_text = input()
     texts_to_parse = []
 
+    filename = "ast_example"
     if input_text == "1" :
         print("Veuillez entrer le nom de votre fichier")
-        file_name = "App/User/" + input()
-        print("Analyse de votre fichier : " + file_name)
+        file_name = input()
+        BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+        file_path = os.path.join(BASE_DIR, "User", file_name)
+        print("Analyse de votre fichier : " + file_path)
         try:
-            with open(file_name, 'r') as file:
+            with open(file_path, 'r') as file:
                 user_code = file.read()
                 texts_to_parse.append(user_code)
         except FileNotFoundError:
@@ -42,6 +48,7 @@ while running :
         texts_to_parse.append(grammar_exemple())
     if input_text == "5":
         running = False
+        break
 
 
     for text in texts_to_parse:
@@ -76,7 +83,7 @@ while running :
         if reponse == 'O':
             visitor = JuraVisitor()
             ast = visitor.visit(tree)
-            ast_to_graph(ast)
+            ast_to_graph(ast, filename)
 
 
         walker = ParseTreeWalker()
