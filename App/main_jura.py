@@ -21,6 +21,9 @@ while running :
     print("[5] : Quitter ")
 
     input_text = input()
+    while input_text not in ["1", "2", "3", "4", "5"]:
+        print("Veuillez entrer un choix valide (1, 2, 3, 4 ou 5)")
+        input_text = input()
     texts_to_parse = []
 
     if input_text == "1" :
