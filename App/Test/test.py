@@ -583,7 +583,7 @@ success = [ [Test_valid_main_decl, "Déclaration de la 'main class' "],
             [Test_comments_double_slash_main_class, "test commentaire 1"],
             [Test_comments_double_slash_main_method, "test commentaire 2"],
             [Test_comments_double_slash_end_valid, "test commentaire 3"],
-            [Test_comments_slash_star_valid, "test commenataire 4"]
+            [Test_comments_slash_star_valid, "test commentaire 4"]
         ]
         
  

@@ -42,6 +42,7 @@ while running :
         texts_to_parse.append(grammar_exemple())
     if input_text == "5":
         running = False
+        break
 
 
     for text in texts_to_parse:
