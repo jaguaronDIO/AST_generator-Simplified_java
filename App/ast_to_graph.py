@@ -24,6 +24,13 @@ def ast_to_graph(ast, filename="ast_example"):
         nonlocal node_id
         current_id = node_id
         node_id += 1
+
+        if node is None:
+            # ajouter un noeud rouge pour indiquer une erreur
+            graph.node(str(current_id), "Error", fillcolor='red')
+            if parent_id is not None:
+                graph.edge(str(parent_id), str(current_id))
+            return
         
         # Création du label (parent)
         label = type(node).__name__.removesuffix("Node")  # Label par défaut
@@ -385,7 +392,8 @@ def ast_to_graph(ast, filename="ast_example"):
         for attr in vars(node).values():
             if isinstance(attr, list):
                 for item in attr:
-                    if isinstance(item, ASTNode):
+                    # si None, c'est que c'est une erreur dans l'AST (affichée)
+                    if isinstance(item, ASTNode) or item is None:
                         add_node(item, current_id)
             elif isinstance(attr, ASTNode):
                 add_node(attr, current_id)
