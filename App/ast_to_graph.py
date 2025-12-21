@@ -80,7 +80,7 @@ def ast_to_graph(ast, filename="ast"):
             label = f"{node.op}"
             
         elif isinstance(node, CastExprNode):
-            label = f"CAST\\n({node.type_name})"
+            label = f"CAST"
             
         elif isinstance(node, FieldAccessNode):
             label = f"FIELDACCESS\\n{node.name}"
@@ -291,6 +291,14 @@ def ast_to_graph(ast, filename="ast"):
             for stmt in node.body:
                 add_node(stmt, body_id)
             return
+        
+        # CastExprNode
+        if isinstance(node, CastExprNode):
+            type_id = node_id
+            node_id += 1
+            graph.node(str(type_id), f"{node.type_name}")
+            graph.edge(str(current_id), str(type_id))
+            
         
         # VarDeclStmtNode
         if isinstance(node, VarDeclStmtNode):
