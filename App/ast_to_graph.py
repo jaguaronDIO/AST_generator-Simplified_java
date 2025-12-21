@@ -1,5 +1,8 @@
 from graphviz import Digraph
 from ast_nodes import *
+import subprocess
+import platform
+import os
 
 def ast_to_graph(ast, filename="ast"):
     """
@@ -384,4 +387,15 @@ def ast_to_graph(ast, filename="ast"):
 
 
     add_node(ast)
-    graph.render(filename, view=True, format="pdf")
+    output_path = graph.render(filename, view=False, format="pdf")
+
+    # Ouvrir le fichier silencieusement pour éviter les warnings graphiques
+    try:
+        if platform.system() == 'Linux':
+            subprocess.Popen(['xdg-open', output_path], stderr=subprocess.DEVNULL, stdout=subprocess.DEVNULL)
+        elif platform.system() == 'Windows':
+            os.startfile(output_path)
+        elif platform.system() == 'Darwin':
+            subprocess.Popen(['open', output_path], stderr=subprocess.DEVNULL, stdout=subprocess.DEVNULL)
+    except Exception:
+        print(f"Le fichier a été généré : {output_path}, mais n'a pas pu être ouvert automatiquement.")

@@ -579,11 +579,11 @@ success = [ [Test_valid_main_decl, "Déclaration de la 'main class' "],
             [Test_valid_no_arg_loop, "Boucle sans argument"],
             [Test_valid_return_statement, "Retour d'une valeur"],
             [Test_valid_expressions, "Test de plusieurs expressions "],
-            [Test_cast, "cast d'une expression"],
-            [Test_comments_double_slash_main_class, "test commentaire 1"],
-            [Test_comments_double_slash_main_method, "test commentaire 2"],
-            [Test_comments_double_slash_end_valid, "test commentaire 3"],
-            [Test_comments_slash_star_valid, "test commentaire 4"]
+            [Test_cast, "Cast d'une expression"],
+            [Test_comments_double_slash_main_class, "Test commentaire 1"],
+            [Test_comments_double_slash_main_method, "Test commentaire 2"],
+            [Test_comments_double_slash_end_valid, "Test commentaire 3"],
+            [Test_comments_slash_star_valid, "Test commentaire 4"]
         ]
         
  
@@ -599,17 +599,17 @@ errors = [  [Test_empty_file, "document vide"],
             [Test_comments_slash_star, "Commentaire /* non fermé"],
             [Test_comments_double_slash, "Commentaire // débordant sur la ligne d'en dessous"],
             [Test_comments_slash_star_nested, "Commentaire /* */ imbriqué"],
-            [Test_missing_semicolon, "Missing semicolon after variable declaration + better error handling than basic one "],
-            [Test_double_errors, "Two error recognition "],
-            [Test_triple_errors, "Triple error recognition "],
-            [Test_panic_mode, "Shows that, due to the panic mode, when there is two errors in the same rule can't detect the second "],
-            [Test_lexer_errors, "Lexer error, token that doesn't exists "]
+            [Test_missing_semicolon, "Manque de point-virgule après déclaration de variable"],
+            [Test_double_errors, "Deux erreurs de reconnaissance "],
+            [Test_triple_errors, "Triple erreur de reconnaissance "],
+            [Test_panic_mode, "Montre que, à cause du mode panique, lorsqu'il y a deux erreurs dans la même règle, la seconde ne peut pas être détectée "],
+            [Test_lexer_errors, "Erreur de lexer, token qui n'existe pas "]
         ]
 
 
 def test_success():
     
-    print("choisissez un test à effectuer (entrez 0 pour tous):")
+    print("Choisissez un test à effectuer (entrez 0 pour tous):")
     
     for i in range(len(success)):
         print("[" + str(i + 1) + "] : " + success[i][1])
@@ -625,7 +625,7 @@ def test_success():
             
 def test_errors():
         
-    print("choisissez un test à effectuer (entrez 0 pour tous):")
+    print("Choisissez un test à effectuer (entrez 0 pour tous):")
     
     for i in range(len(errors)):
         print("[" + str(i + 1) + "] + :" + errors[i][1])
@@ -640,6 +640,6 @@ def test_errors():
     
     
 def grammar_exemple():
-    print("Teste d'un programme complet : ")
+    print("Test d'un programme complet : ")
     print(Test_all_grammar)
     return Test_all_grammar
