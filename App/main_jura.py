@@ -28,7 +28,8 @@ while running :
 
     if input_text == "1" :
         print("Veuillez entrer le nom de votre fichier")
-        file_name = "App/User/" + input()
+        BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+        file_name = os.path.join(BASE_DIR, "User", input())
         print("Analyse de votre fichier : " + file_name)
         try:
             with open(file_name, 'r') as file:

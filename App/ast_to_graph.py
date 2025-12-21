@@ -387,5 +387,7 @@ def ast_to_graph(ast, filename="ast"):
 
 
     add_node(ast)
-    output_path = graph.render(filename, view=True, format="pdf")
+    BASE_dir = os.path.dirname(__file__)
+    filepath = os.path.join(BASE_dir, "Outputs", filename)
+    output_path = graph.render(filepath, view=True, format="pdf")
     print(f"AST généré : {output_path}")
