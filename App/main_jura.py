@@ -26,13 +26,15 @@ while running :
         input_text = input()
     texts_to_parse = []
 
+    filename = "ast_example"
     if input_text == "1" :
         print("Veuillez entrer le nom de votre fichier")
+        file_name = input()
         BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-        file_name = os.path.join(BASE_DIR, "User", input())
-        print("Analyse de votre fichier : " + file_name)
+        file_path = os.path.join(BASE_DIR, "User", file_name)
+        print("Analyse de votre fichier : " + file_path)
         try:
-            with open(file_name, 'r') as file:
+            with open(file_path, 'r') as file:
                 user_code = file.read()
                 texts_to_parse.append(user_code)
         except FileNotFoundError:
@@ -81,7 +83,7 @@ while running :
         if reponse == 'O':
             visitor = JuraVisitor()
             ast = visitor.visit(tree)
-            ast_to_graph(ast)
+            ast_to_graph(ast, filename)
 
 
         walker = ParseTreeWalker()

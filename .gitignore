@@ -3,6 +3,6 @@ env
 *.pyc
 .antlr
 App/User/*.txt
+App/User/*.jura
 __pycache__
-ast.pdf
-ast
+ast_example*

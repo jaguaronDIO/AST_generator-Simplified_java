@@ -4,7 +4,7 @@ import subprocess
 import platform
 import os
 
-def ast_to_graph(ast, filename="ast"):
+def ast_to_graph(ast, filename="ast_example"):
     """
     Permet de créer un PDF avec l'AST
     
