@@ -75,7 +75,7 @@ while running :
             print(error_listener.get_error_summary())
         else:
             print("✓ Analyse réussie !")
-        print(" Voulez vous afficher l'arbre abstrait (AST) ? O/N")
+        print("Voulez vous afficher l'arbre abstrait (AST) ? O/N")
         reponse = input() 
         while reponse !="O" and reponse != "N":
             print("Veuillez répondre par O ou N")
@@ -89,7 +89,7 @@ while running :
         walker = ParseTreeWalker()
         walker.walk(juraListener(), tree)
         
-    print(" Retour au menu principal ? O/N")
+    print("Retour au menu principal ? O/N")
     reponse = input() 
     while reponse !="O" and reponse != "N":
         print("Veuillez répondre par O ou N")

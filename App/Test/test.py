@@ -628,7 +628,7 @@ def test_errors():
     print("Choisissez un test à effectuer (entrez 0 pour tous):")
     
     for i in range(len(errors)):
-        print("[" + str(i + 1) + "] + :" + errors[i][1])
+        print("[" + str(i + 1) + "] + : " + errors[i][1])
     input_index = int(input())
     text_to_parse = []
     if input_index == 0:
