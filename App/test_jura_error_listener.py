@@ -132,7 +132,7 @@ class TestJuraErrorListener:
         result = error_listener.get_previous_token(mock_recognizer, None)
         assert result is None
 
-    @patch('context_table.CONTEXT_TABLE', {('program', 'if'): ['then', 'else']})
+    @patch('juraErrorListener.CONTEXT_TABLE', {('program', 'if'): ['then', 'else']})
     def test_get_expected_tokens_from_context(self, error_listener):
         """Test get_expected_tokens_from_context avec table de contexte"""
         mock_recognizer = Mock(spec=Parser)
@@ -146,7 +146,7 @@ class TestJuraErrorListener:
             )
             assert result == ['then', 'else']
 
-    @patch('context_table.CONTEXT_TABLE', {('program', 'if'): ['then', 'else']})
+    @patch('juraErrorListener.CONTEXT_TABLE', {('program', 'if'): ['then', 'else']})
     def test_get_expected_tokens_removes_offending_symbol(self, error_listener):
         """Test que le symbole fautif est retiré des tokens attendus"""
         mock_recognizer = Mock(spec=Parser)
