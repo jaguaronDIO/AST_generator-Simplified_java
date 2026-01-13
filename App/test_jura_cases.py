@@ -11,7 +11,6 @@ from errorRecoveryWithoutEating import *
 class TestJuraCases:
     """Tests avec des use-cases définis dans tests/tests.py"""
 
-    @pytest.mark.nondestructive
     @pytest.mark.parametrize("item",success)
     def test_success_on_valid_samples(self, item):
         text = item[0]
@@ -33,7 +32,6 @@ class TestJuraCases:
         assert error_listener.has_errors() == False
 
 
-    @pytest.mark.nondestructive
     @pytest.mark.parametrize("item",errors)
     def test_stackquestion(self, item):
         text=item[0]
