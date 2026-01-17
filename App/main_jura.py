@@ -4,6 +4,7 @@ from juraParser import juraParser
 from juraListener import juraListener
 from juraErrorListener import JuraErrorListener
 from Test.test import *
+from errorRecoveryWithoutEating import *
 from juraVisitor import *
 from ast_to_graph import *
 
@@ -20,14 +21,20 @@ while running :
     print("[5] : Quitter ")
 
     input_text = input()
+    while input_text not in ["1", "2", "3", "4", "5"]:
+        print("Veuillez entrer un choix valide (1, 2, 3, 4 ou 5)")
+        input_text = input()
     texts_to_parse = []
 
+    filename = "ast_example"
     if input_text == "1" :
         print("Veuillez entrer le nom de votre fichier")
-        file_name = "App/user/" + input()
-        print("Analyse de votre fichier : " + file_name)
+        file_name = input()
+        BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+        file_path = os.path.join(BASE_DIR, "User", file_name)
+        print("Analyse de votre fichier : " + file_path)
         try:
-            with open(file_name, 'r') as file:
+            with open(file_path, 'r') as file:
                 user_code = file.read()
                 texts_to_parse.append(user_code)
         except FileNotFoundError:
@@ -41,6 +48,7 @@ while running :
         texts_to_parse.append(grammar_exemple())
     if input_text == "5":
         running = False
+        break
 
 
     for text in texts_to_parse:
@@ -55,6 +63,8 @@ while running :
         parser = juraParser(stream)
         parser.removeErrorListeners()
         parser.addErrorListener(error_listener)
+        
+        parser._errHandler = ErrorRecoveryWithoutEating()
 
         tree = parser.file_()
         
@@ -65,22 +75,21 @@ while running :
             print(error_listener.get_error_summary())
         else:
             print("✓ Analyse réussie !")
-        print(" Voulez vous afficher l'arbre abstrait (AST) ? O/N")
+        print("Voulez vous afficher l'arbre abstrait (AST) ? O/N")
         reponse = input() 
         while reponse !="O" and reponse != "N":
             print("Veuillez répondre par O ou N")
             reponse = input()
         if reponse == 'O':
-            print("\n=== CONSTRUCTION DE L'AST ===")
             visitor = JuraVisitor()
             ast = visitor.visit(tree)
-            ast_to_graph(ast)
+            ast_to_graph(ast, filename)
 
 
         walker = ParseTreeWalker()
         walker.walk(juraListener(), tree)
         
-    print(" Retour au menu principal ? O/N")
+    print("Retour au menu principal ? O/N")
     reponse = input() 
     while reponse !="O" and reponse != "N":
         print("Veuillez répondre par O ou N")

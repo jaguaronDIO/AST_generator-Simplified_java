@@ -15,14 +15,18 @@ class JuraVisitor(ParseTreeVisitor):
     # Fichier
     def visitFile(self, ctx: juraParser.FileContext):
         """file : class_* class_Main ;"""
-        # Grâce au contexte (ctx), on peut accéder aux enfants du nœud de l'arbre syntaxique
+        # Grâce au contexte (ctx), on peut accéder aux enfants du noeud de l'arbre syntaxique
         classes = [self.visit(c) for c in ctx.class_()] # class_*
+        if ctx.class_Main() is None:
+            return None
         main_class = self.visit(ctx.class_Main())  # class_Main
-        return FileNode(classes, main_class)  # retourne le nœud AST correspondant
+        return FileNode(classes, main_class)  # retourne le noeud AST correspondant
 
     # Classe
     def visitClass(self, ctx: juraParser.ClassContext):
         """class : 'class' IDENT ('extends' IDENT)? '{' decl* '}' ;"""
+        if ctx.IDENT(0) is None:
+            return None
         name = ctx.IDENT(0).getText()  # IDENT (le premier de la règle)
         parent = None
         if ctx.IDENT(1):  # si il y a un deuxième IDENT (donc "extends IDENT")
@@ -46,6 +50,8 @@ class JuraVisitor(ParseTreeVisitor):
     # Constructeur
     def visitConstructor(self, ctx: juraParser.ConstructorContext):
         """constructor : IDENT '(' params? ')' '{' stmt* '}' ;"""
+        if ctx.IDENT() is None:
+            return None
         name = ctx.IDENT().getText()  # IDENT
         params = []
         if ctx.params():  # params?
@@ -59,6 +65,8 @@ class JuraVisitor(ParseTreeVisitor):
         return_type = "void"
         if ctx.type_(): # type
             return_type = ctx.type_().getText()
+        if ctx.IDENT() is None:
+            return None
         name = ctx.IDENT().getText()  # IDENT
         params = []
         if ctx.params():  # params?
@@ -71,6 +79,9 @@ class JuraVisitor(ParseTreeVisitor):
         """params : type IDENT (',' type IDENT)* ;"""
         params = []
         for i in range(len(ctx.type_())):  # pour chaque type/IDENT
+            if ctx.type_(i) is None or ctx.IDENT(i) is None:
+                params.append(None)
+                continue
             t = ctx.type_(i).getText()  # type
             name = ctx.IDENT(i).getText()  # IDENT
             params.append(ParamNode(t, name))
@@ -80,6 +91,8 @@ class JuraVisitor(ParseTreeVisitor):
     # Classe Main
     def visitClass_Main(self, ctx: juraParser.Class_MainContext):
         """class_Main : 'class' 'Main' '{' 'public' 'static' 'void' 'main' '(' 'String' IDENT '[' ']' ')' '{' stmt* '}' '}' ;"""
+        if ctx.IDENT() is None:
+            return None
         arg_name = ctx.IDENT().getText() # IDENT
         body = [self.visit(s) for s in ctx.stmt()] # stmt*
         return MainClassNode(arg_name, body)
@@ -100,7 +113,7 @@ class JuraVisitor(ParseTreeVisitor):
         while i < ctx.getChildCount():
             op = ctx.getChild(i).getText()    # Opérateur
             right = self.visit(ctx.getChild(i + 1))  # Opérande suivant
-            node = BinaryExprNode(op, node, right)  # Création du nœud binaire
+            node = BinaryExprNode(op, node, right)  # Création du noeud binaire
             i += 2  # skip opérateur + opérande
         return node
 
@@ -244,12 +257,16 @@ class JuraVisitor(ParseTreeVisitor):
 
     def visitVarDeclStmt(self, ctx: juraParser.VarDeclStmtContext):
         """stmt : type IDENT ';' ;"""
+        if ctx.type_() is None or ctx.IDENT() is None:
+            return None
         type_name = ctx.type_().getText()
         var_name = ctx.IDENT().getText()
         return VarDeclStmtNode(type_name, var_name, None)
 
     def visitVarDeclAssignStmt(self, ctx: juraParser.VarDeclAssignStmtContext):
         """stmt : type IDENT '=' expr ';' ;"""
+        if ctx.type_() is None or ctx.IDENT() is None:
+            return None
         type_name = ctx.type_().getText()
         var_name = ctx.IDENT().getText()
         expr = self.visit(ctx.expr())

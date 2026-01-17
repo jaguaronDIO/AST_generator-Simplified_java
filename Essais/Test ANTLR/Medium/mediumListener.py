@@ -20,12 +20,12 @@ class mediumListener(ParseTreeListener):
     # Exit a parse tree produced by mediumParser#s.
     def exitS(self, ctx:mediumParser.SContext):
         # La règle 's' est une affectation: g = d
-        # Les nœuds pour 'd' et 'g' sont sur la pile
+        # Les noeuds pour 'd' et 'g' sont sur la pile
         right_node = self.ast_stack.pop()
         left_node = self.ast_stack.pop()
         assignment_node = AssignmentNode(left_node, right_node)
         self.ast_stack.append(assignment_node)
-        #print(f"Création du nœud d'affectation : {assignment_node}")
+        #print(f"Création du noeud d'affectation : {assignment_node}")
 
     # Exit a parse tree produced by mediumParser#d.
     def exitG(self, ctx:mediumParser.GContext):
@@ -35,14 +35,14 @@ class mediumListener(ParseTreeListener):
                 variable_name = ctx.IDF().getText()
                 variable_node = VariableNode(variable_name)
                 self.ast_stack.append(variable_node)
-                #print(f"Création du nœud variable : {variable_node}")
+                #print(f"Création du noeud variable : {variable_node}")
             elif ctx.MULT():
                 # Alternative 'MULT d': c'est un pointeur
-                # Le nœud pour l'expression 'd' est déjà sur la pile
+                # Le noeud pour l'expression 'd' est déjà sur la pile
                 expression_node = self.ast_stack.pop()
                 pointer_node = PointerNode(expression_node)
                 self.ast_stack.append(pointer_node)
-                #print(f"Création du nœud pointeur : {pointer_node}")
+                #print(f"Création du noeud pointeur : {pointer_node}")
         
     # Enter a parse tree produced by mediumParser#s_prime.
     def enterS_prime(self, ctx:mediumParser.S_primeContext):

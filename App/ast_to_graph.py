@@ -1,7 +1,16 @@
 from graphviz import Digraph
 from ast_nodes import *
+import subprocess
+import platform
+import os
 
-def ast_to_graph(ast, filename="ast"):
+def ast_to_graph(ast, filename="ast_example"):
+    """
+    Permet de créer un PDF avec l'AST
+    
+    ast : un arbre AST
+    filename : nom du fichier de sortie
+    """
     # Utilisation de la bibliothèque graphviz
     graph = Digraph(comment="AST")
     graph.attr(rankdir='TB')  # Top to Bottom (arbre vertical)
@@ -15,6 +24,13 @@ def ast_to_graph(ast, filename="ast"):
         nonlocal node_id
         current_id = node_id
         node_id += 1
+
+        if node is None:
+            # ajouter un noeud rouge pour indiquer une erreur
+            graph.node(str(current_id), "Error", fillcolor='red')
+            if parent_id is not None:
+                graph.edge(str(parent_id), str(current_id))
+            return
         
         # Création du label (parent)
         label = type(node).__name__.removesuffix("Node")  # Label par défaut
@@ -71,7 +87,7 @@ def ast_to_graph(ast, filename="ast"):
             label = f"{node.op}"
             
         elif isinstance(node, CastExprNode):
-            label = f"CAST\\n({node.type_name})"
+            label = f"CAST"
             
         elif isinstance(node, FieldAccessNode):
             label = f"FIELDACCESS\\n{node.name}"
@@ -105,13 +121,13 @@ def ast_to_graph(ast, filename="ast"):
         
         # Ajout du noeud parent avec son label
         graph.node(str(current_id), label)
-        if parent_id is not None:
+        if parent_id is not None:  # tracer l'arête (vers le parent)
             graph.edge(str(parent_id), str(current_id))
         
         # ----------------------------------------------------
 
-        # Traitement spécial pour certains noeuds
-
+        # Traitement des enfants :
+        # Traitement afin d'avoir une représentation graphique identique à celle fait en TD
         # FieldDeclNode (ajoute des 2 noeuds enfants pour le type et le nom)
         if isinstance(node, FieldDeclNode):
             type_id = node_id
@@ -158,7 +174,7 @@ def ast_to_graph(ast, filename="ast"):
             if constructors:
                 consts_id = node_id
                 node_id += 1
-                graph.node(str(consts_id), "CONSTS")
+                graph.node(str(consts_id), "CONSTRUCTORS")
                 graph.edge(str(current_id), str(consts_id))
                 
                 # Ajouter tous les constructeurs sous ce noeud CONSTS
@@ -283,6 +299,14 @@ def ast_to_graph(ast, filename="ast"):
                 add_node(stmt, body_id)
             return
         
+        # CastExprNode
+        if isinstance(node, CastExprNode):
+            type_id = node_id
+            node_id += 1
+            graph.node(str(type_id), f"{node.type_name}")
+            graph.edge(str(current_id), str(type_id))
+            
+        
         # VarDeclStmtNode
         if isinstance(node, VarDeclStmtNode):
             type_id = node_id
@@ -364,11 +388,12 @@ def ast_to_graph(ast, filename="ast"):
         
         # ----------------------------------------------------
 
-        # Traitement par défaut : parcours des attributs
+        # Traitement par défaut des enfants : parcours des attributs
         for attr in vars(node).values():
             if isinstance(attr, list):
                 for item in attr:
-                    if isinstance(item, ASTNode):
+                    # si None, c'est que c'est une erreur dans l'AST (affichée)
+                    if isinstance(item, ASTNode) or item is None:
                         add_node(item, current_id)
             elif isinstance(attr, ASTNode):
                 add_node(attr, current_id)
@@ -378,4 +403,7 @@ def ast_to_graph(ast, filename="ast"):
 
 
     add_node(ast)
-    graph.render(filename, view=True, format="pdf")
+    BASE_dir = os.path.dirname(__file__)
+    filepath = os.path.join(BASE_dir, "Outputs", filename)
+    output_path = graph.render(filepath, view=True, format="pdf")
+    print(f"AST généré : {output_path}")

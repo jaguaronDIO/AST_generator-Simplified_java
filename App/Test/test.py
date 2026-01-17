@@ -104,7 +104,6 @@ Test_method_no_parentheses = """class Test {
 }
 """ # Not Valid : missing parentheses in "display" method declaration
 #_____________________________________________________________________________________
-
 Test_method_no_body = """class Test {
     void display()
 }
@@ -116,6 +115,7 @@ Test_method_no_body = """class Test {
 
 #_____________________________________________________________________________________
 
+
 Test_comments_double_slash = """class Main {
     public static void main(String args[]){
     // Ce commentaire n'est pas
@@ -124,6 +124,58 @@ Test_comments_double_slash = """class Main {
     }
 }
 """ # Comentaire sur une deux lignes sans répetition de //
+#______________________________________________________________________________________
+
+
+Test_comments_slash_star = """class Main {
+    public static void main(String args[]){
+        /* Ce commenaire est invalide 
+    }
+}
+
+""" # pas de fermeture du commentaire 
+#______________________________________________________________________________________
+
+
+Test_comments_slash_star_nested = """class Main {
+    public static void main(String args[]){
+        /* ce commentaire n'est /* pas valide */ */
+    }
+}
+
+""" # imbrication de commentaire
+#_____________________
+
+Test_panic_mode = """class Test {
+    public display()
+}
+    class Main {
+        public static void main(String args[]) {
+    }
+}  
+""" # Not Valid : two errors in the same rule (show the panic mode)
+
+#_____________________________________________________________________________________
+
+Test_panic_mode = """class Test {
+    public display()
+}
+    class Main {
+        public static void main(String args[]) {
+    }
+}  
+""" # Not Valid : two errors in the same rule (show the panic mode)
+
+#_____________________________________________________________________________________
+
+Test_comments_double_slash = """class Main {
+    public static void main(String args[]){
+    // Ce commentaire n'est pas
+    valide : 
+    ;
+    }
+}
+""" # Comentaire sur deux lignes sans répetition de //
 #______________________________________________________________________________________
 
 
@@ -296,6 +348,17 @@ Test_valid_expressions = """class Main {
 """ # Valid
 #______________________________________________________________________________________
 
+
+Test_cast = """class Main {
+    public static void main(String args[]) {
+        int x;
+        (bool) x;
+    }
+}
+"""
+
+#________________________________________________________________________________________
+
 Test_comments_double_slash_main_method = """class Main {
     public static void main(String args[]) {
         // Ce commentaire est valide 
@@ -414,6 +477,92 @@ class Main {
 }
 """
 
+Test_missing_semicolon = """class Test {
+    int x
+}
+class Main {
+    public static void main(String args[]) {
+    ;    
+    }
+}
+"""
+
+Test_double_errors = """class Test {
+    int x
+}
+class Main {
+    public static void main(String args[]) {
+    ;    
+    
+}
+"""
+
+Test_triple_errors = """class Test {
+    int x
+}
+class Test2 {
+    int y
+}
+class Main {
+    public static void main(String args[]) {
+    ;    
+
+}
+"""
+
+Test_lexer_errors = """class Test {
+    int x#;
+}
+class Main {
+    public static void main(String args[]) {
+    ;    
+    }
+}
+"""
+
+Test_missing_semicolon = """class Test {
+    int x
+}
+class Main {
+    public static void main(String args[]) {
+    ;    
+    }
+}
+"""
+
+Test_double_errors = """class Test {
+    int x
+}
+class Main {
+    public static void main(String args[]) {
+    ;    
+    
+}
+"""
+
+Test_triple_errors = """class Test {
+    int x
+}
+class Test2 {
+    int y
+}
+class Main {
+    public static void main(String args[]) {
+    ;    
+
+}
+"""
+
+Test_lexer_errors = """class Test {
+    int #;
+}
+class Main {
+    public static void main(String args[]) {
+    ;    
+    }
+}
+"""
+
 success = [ [Test_valid_main_decl, "Déclaration de la 'main class' "],
             [Test_valid_class_decl, "Déclaration d'une classe "], 
             [Test_valid_class_extends_decl, "Déclaration d'une classe avec héritage"], 
@@ -430,13 +579,14 @@ success = [ [Test_valid_main_decl, "Déclaration de la 'main class' "],
             [Test_valid_no_arg_loop, "Boucle sans argument"],
             [Test_valid_return_statement, "Retour d'une valeur"],
             [Test_valid_expressions, "Test de plusieurs expressions "],
-            [Test_comments_double_slash_main_class, "test commentaire 1"],
-            [Test_comments_double_slash_main_method, "test commentaire 2"],
-            [Test_comments_double_slash_end_valid, "test commentaire 3"],
-            [Test_comments_slash_star_valid, "test commenataire 4"]
+            [Test_cast, "Cast d'une expression"],
+            [Test_comments_double_slash_main_class, "Test commentaire 1"],
+            [Test_comments_double_slash_main_method, "Test commentaire 2"],
+            [Test_comments_double_slash_end_valid, "Test commentaire 3"],
+            [Test_comments_slash_star_valid, "Test commentaire 4"]
         ]
         
-
+ 
 errors = [  [Test_empty_file, "document vide"],
             [Test_file_no_class, "Pas de déclaration de classe"],
             [Test_main_missing_keyword_decl, "Mot-clé manquant lors de la déclaration de la classe principale "],
@@ -448,13 +598,18 @@ errors = [  [Test_empty_file, "document vide"],
             [Test_class_extends_no_classname, "Déclaration d'héritage vide"],
             [Test_comments_slash_star, "Commentaire /* non fermé"],
             [Test_comments_double_slash, "Commentaire // débordant sur la ligne d'en dessous"],
-            [Test_comments_slash_star_nested, "Commentaire /* */ imbriqué"]
+            [Test_comments_slash_star_nested, "Commentaire /* */ imbriqué"],
+            [Test_missing_semicolon, "Manque de point-virgule après déclaration de variable"],
+            [Test_double_errors, "Deux erreurs de reconnaissance "],
+            [Test_triple_errors, "Triple erreur de reconnaissance "],
+            [Test_panic_mode, "Montre que, à cause du mode panique, lorsqu'il y a deux erreurs dans la même règle, la seconde ne peut pas être détectée "],
+            [Test_lexer_errors, "Erreur de lexer, token qui n'existe pas "]
         ]
 
 
 def test_success():
     
-    print("choisissez un test à effectuer (entrez 0 pour tous):")
+    print("Choisissez un test à effectuer (entrez 0 pour tous):")
     
     for i in range(len(success)):
         print("[" + str(i + 1) + "] : " + success[i][1])
@@ -470,10 +625,10 @@ def test_success():
             
 def test_errors():
         
-    print("choisissez un test à effectuer (entrez 0 pour tous):")
+    print("Choisissez un test à effectuer (entrez 0 pour tous):")
     
     for i in range(len(errors)):
-        print("[" + str(i + 1) + "] + :" + errors[i][1])
+        print("[" + str(i + 1) + "] + : " + errors[i][1])
     input_index = int(input())
     text_to_parse = []
     if input_index == 0:
@@ -485,6 +640,6 @@ def test_errors():
     
     
 def grammar_exemple():
-    print("Teste d'un programme complet : ")
+    print("Test d'un programme complet : ")
     print(Test_all_grammar)
     return Test_all_grammar
