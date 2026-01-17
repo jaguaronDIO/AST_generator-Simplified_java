@@ -40,7 +40,7 @@
 2. Pour créer l'environnement virtuel et installer les modules requis, exécutez le script build.sh
 
    ```bash
-   bash /build.sh
+   ./build.sh
    ```
 
    Le script doit afficher
@@ -57,7 +57,8 @@
    cd App
    ```
 2. Vous pouvez mettre vos fichiers texte avec du Jura à analyser dans le dossier ```User```
-3. Pour lancer l'analyse :
+
+3. Pour lancer le compilateur partie analyse :
 
    ```bash
    python3 main_jura.py
