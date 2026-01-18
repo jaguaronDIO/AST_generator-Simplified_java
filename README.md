@@ -1,12 +1,12 @@
 # Projet COMPIL - semestre 7
 
 ## Table des matières
+
 1. [Membres du groupe](#membres-du-groupe)
 2. [Description du projet](#description-du-projet)
 3. [Prérequis](#prérequis)
 4. [Installation](#installation)
 5. [Utilisation](#utilisation)
-
 
 ---
 
@@ -28,35 +28,38 @@
 - **Dépendances :** Voir le fichier `requirements.txt` pour les modules Python nécessaires.
 
 ## Installation
+
 ### Étapes générales :
 
 1. Clonez ce dépôt :
+
    ```bash
    git clone https://gibson.telecomnancy.univ-lorraine.fr/projets/2526/PCL/projet/FISE-groupe-15.git
    cd FISE-groupe-15
    ```
-
 2. Pour créer l'environnement virtuel et installer les modules requis, exécutez le script build.sh
-    ```bash
+
+   ```bash
    ./build.sh
    ```
-   
-   Le script doit afficher
-    ```
-    Opération terminée
-    ```
 
+   Le script doit afficher
+
+   ```
+   Opération terminée
+   ```
 
 ## Exécution
 
 1. Allez dans le dossier `App`
-    ```bash
-    cd App
-    ```
 
+   ```bash
+   cd App
+   ```
 2. Vous pouvez mettre vos fichiers texte avec du Jura à analyser dans le dossier ```User```
 
-3. Pour lancer l'analyse :
-    ```bash
-    python3 main_jura.py
-    ```
+3. Pour lancer le compilateur partie analyse :
+
+   ```bash
+   python3 main_jura.py
+   ```

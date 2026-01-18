@@ -15,9 +15,9 @@ print("Que voulez vous faire aujourd'hui ?")
 while running :
     
     print("[1] : Analyser votre propre code Jura (placez votre fichier dans /User)")
-    print("[2] : Accéder à notre sélection de tests unitaires corrects")
-    print("[3] : Accéder à notre sélection de tests unitaires incorrects")
-    print("[4] : Exemple couvrant la totalité du language")
+    print("[2] : Accéder à notre sélection de tests simples corrects")
+    print("[3] : Accéder à notre sélection de tests simples incorrects")
+    print("[4] : Exemple complexe")
     print("[5] : Quitter ")
 
     input_text = input()
