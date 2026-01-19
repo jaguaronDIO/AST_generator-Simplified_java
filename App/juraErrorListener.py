@@ -1,6 +1,5 @@
 from antlr4 import *
 from antlr4.error.ErrorListener import ErrorListener
-from context_table import *
 
 
 class JuraErrorListener(ErrorListener):
@@ -88,72 +87,37 @@ class JuraErrorListener(ErrorListener):
 
     def get_expected_tokens_from_context(self, recognizer, offendingSymbol):
         """
-        Déduit les tokens attendus en fonction :
-        - de la règle courante (getRuleInvocationStack)
-        - du token précédent
+        Récupère les tokens attendus selon ANTLR
         """
-        rule_stack = recognizer.getRuleInvocationStack()
-        if not rule_stack:
-            return []
-
-        current_rule = rule_stack[0]
-        previous_token_name = self.get_previous_token(recognizer, offendingSymbol)
-
-        # Cherche la clé avec la table de contexte (règle, token_précédent)
-        key = (current_rule, previous_token_name)
-
-        if key in CONTEXT_TABLE:
-            res = CONTEXT_TABLE[key]
-            if offendingSymbol and offendingSymbol.text in res:
-                res.remove(offendingSymbol.text)
-            return res
-        
-        print(f'{key} Non trouvé dans la table de contexte !')
-        return []
-
-    def get_previous_token(self, recognizer, offendingSymbol):
-        """
-        Récupère le nom symbolique du token parsé juste avant l'erreur
-        """
-        
-        # Il y a eu un gros problème de la part d'antlr
-        if not offendingSymbol:
-            return None
-
         try:
-            # récupère le token id du token où l'erreur à été détectée
-            token_stream = recognizer._input
-            error_index = offendingSymbol.tokenIndex
-            if error_index > 0:
-                # récupère le token id du token d'avant l'erreur
-                previous_token = token_stream.get(error_index - 1)
-                if previous_token:
-                    token_type = previous_token.type
-
-                    # Essaie les noms littéraux d'abord (ceux définis entre '' dans la grammaire)
-                    if (
-                        token_type < len(recognizer.literalNames)
-                        and recognizer.literalNames[token_type]
-                    ):
-                        literal_name = recognizer.literalNames[token_type]
-                        if literal_name != "<INVALID>":
-                            return literal_name.strip("'\"")
-
-                    # Puis les noms symboliques (ceux définis en majuscules dans la grammaire)
-                    if (
-                        token_type < len(recognizer.symbolicNames)
-                        and recognizer.symbolicNames[token_type]
-                    ):
-                        symbolic_name = recognizer.symbolicNames[token_type]
-                        if symbolic_name != "<INVALID>":
-                            return symbolic_name
-
-                    # Sinon retourne invalid car le token n'existe pas dans la grammaire
-                    return "<INVALID>"
-        except Exception:
-            print("Nous n'avons pas réussi à récupérer le token précédant la règle")
-
-        return None
+            # Récupère l'ensemble des tokens attendus par ANTLR
+            expected_tokens = recognizer.getExpectedTokens()
+            
+            token_names = []
+            
+            # Itère directement sur l'IntervalSet ou convertit en liste
+            token_list = list(expected_tokens) if hasattr(expected_tokens, '__iter__') else []
+            
+            for token_type in token_list:
+                # Essaie d'abord les noms littéraux (mots-clés entre '')
+                if token_type < len(recognizer.literalNames) and recognizer.literalNames[token_type]:
+                    literal_name = recognizer.literalNames[token_type]
+                    if literal_name != "<INVALID>":
+                        token_names.append(literal_name.strip("'\""))
+                # Puis les noms symboliques (IDENT, INTEGER, etc.)
+                elif token_type < len(recognizer.symbolicNames) and recognizer.symbolicNames[token_type]:
+                    symbolic_name = recognizer.symbolicNames[token_type]
+                    if symbolic_name != "<INVALID>":
+                        token_names.append(symbolic_name)
+                # Si EOF
+                elif token_type == Token.EOF:
+                    token_names.append("<EOF>")
+            
+            return token_names if token_names else ["<aucun token attendu>"]
+        
+        except Exception as e:
+            print(f"Erreur lors de la récupération des tokens attendus : {e}")
+            return []
 
     def has_errors(self):
         """Regarde si des erreurs ont été détectées"""
