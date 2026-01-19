@@ -150,61 +150,68 @@ CONTEXT_TABLE = {
     ("lexpr", ")"): [")", ",", "."],
     ("lexpr", ","): ["IDENT", "INTEGER", "STRING", "true", "false", "this", "null", "new", "(", "!", "-"],
     
-    # ============================================================================
-    # STMT (Instructions)
-    # ============================================================================
-    # EmptyStmt
-    ("EmptyStmt", ";"): [";", "int", "boolean", "IDENT", "if", "for", "{", "return", "}"],
-    
-    # ExprStmt
-    ("ExprStmt", "IDENT"): [";"],
-    ("ExprStmt", "INTEGER"): [";"],
-    ("ExprStmt", "STRING"): [";"],
-    ("ExprStmt", "true"): [";"],
-    ("ExprStmt", "false"): [";"],
-    ("ExprStmt", "this"): [";"],
-    ("ExprStmt", "null"): [";"],
-    ("ExprStmt", ")"): [";"],
-    ("ExprStmt", ";"): [";", "int", "boolean", "IDENT", "if", "for", "{", "return", "}", "else"],
-    
-    # VarDeclStmt
-    ("VarDeclStmt", "int"): ["IDENT"],
-    ("VarDeclStmt", "boolean"): ["IDENT"],
-    ("VarDeclStmt", "IDENT"): [";"],
-    ("VarDeclStmt", ";"): [";", "int", "boolean", "IDENT", "if", "for", "{", "return", "}", "else"],
-    
-    # VarDeclAssignStmt
-    ("VarDeclAssignStmt", "int"): ["IDENT"],
-    ("VarDeclAssignStmt", "boolean"): ["IDENT"],
-    ("VarDeclAssignStmt", "IDENT"): ["="],
-    ("VarDeclAssignStmt", "="): ["IDENT", "INTEGER", "STRING", "true", "false", "this", "null", "new", "(", "!", "-"],
-    ("VarDeclAssignStmt", ";"): [";", "int", "boolean", "IDENT", "if", "for", "{", "return", "}", "else"],
-    
-    # IfStmt
-    ("IfStmt", "if"): ["("],
-    ("IfStmt", "("): ["IDENT", "INTEGER", "STRING", "true", "false", "this", "null", "new", "(", "!", "-"],
-    ("IfStmt", ")"): [";", "int", "boolean", "IDENT", "if", "for", "{", "return"],
-    ("IfStmt", ";"): [";", "int", "boolean", "IDENT", "if", "for", "{", "return", "}", "else"],
-    
-    # IfElseStmt
-    ("IfElseStmt", "if"): ["("],
-    ("IfElseStmt", "("): ["IDENT", "INTEGER", "STRING", "true", "false", "this", "null", "new", "(", "!", "-"],
-    ("IfElseStmt", ")"): [";", "int", "boolean", "IDENT", "if", "for", "{", "return"],
-    ("IfElseStmt", "else"): [";", "int", "boolean", "IDENT", "if", "for", "{", "return"],
-    ("IfElseStmt", ";"): [";", "int", "boolean", "IDENT", "if", "for", "{", "return", "}"],
-    
-    # ForStmt
-    ("ForStmt", "for"): ["("],
-    ("ForStmt", "("): ["IDENT", "INTEGER", "STRING", "true", "false", "this", "null", "new", "(", "!", "-", ";"],
-    ("ForStmt", ";"): ["IDENT", "INTEGER", "STRING", "true", "false", "this", "null", "new", "(", "!", "-", ";", ")"],
-    ("ForStmt", ")"): [";", "int", "boolean", "IDENT", "if", "for", "{", "return"],
-    
-    # BlockStmt
-    ("BlockStmt", "{"): [";", "int", "boolean", "IDENT", "if", "for", "{", "return", "}"],
-    ("BlockStmt", ";"): [";", "int", "boolean", "IDENT", "if", "for", "{", "return", "}"],
-    ("BlockStmt", "}"): [";", "int", "boolean", "IDENT", "if", "for", "{", "return", "}", "else"],
-    
-    # ReturnStmt
-    ("ReturnStmt", "return"): ["IDENT", "INTEGER", "STRING", "true", "false", "this", "null", "new", "(", "!", "-", ";"],
-    ("ReturnStmt", ";"): [";", "int", "boolean", "IDENT", "if", "for", "{", "return", "}", "else"],
+# ============================================================================
+# STMT (Instructions)
+# ============================================================================
+# Début d'un statement - tous les tokens possibles qui peuvent commencer un stmt
+("stmt", ";"): [";", "int", "boolean", "IDENT", "if", "for", "{", "return", "}", "else"],  # EmptyStmt suivi d'autre stmt
+
+# Types de début - peuvent être VarDeclStmt, VarDeclAssignStmt, ou ExprStmt (si IDENT)
+("stmt", "int"): ["IDENT"],  # type -> IDENT (VarDeclStmt ou VarDeclAssignStmt)
+("stmt", "boolean"): ["IDENT"],  # type -> IDENT (VarDeclStmt ou VarDeclAssignStmt)
+
+# Après type IDENT - peut être ; (VarDeclStmt) ou = (VarDeclAssignStmt)
+("stmt", "IDENT"): [";", "=", "(", ".", "||", "&&", "==", "!=", "<", "<=", ">", ">=", "+", "-", "*", "/", "%", "instanceof"],  # Peut être fin de VarDecl, début de assign, ou continuation d'expr
+
+# Assignment dans VarDeclAssignStmt ou expr
+("stmt", "="): ["IDENT", "INTEGER", "STRING", "true", "false", "this", "null", "new", "(", "!", "-"],
+
+# Valeurs litérales et expressions - peuvent faire partie d'ExprStmt
+("stmt", "INTEGER"): [";", "||", "&&", "==", "!=", "<", "<=", ">", ">=", "+", "-", "*", "/", "%", "instanceof"],
+("stmt", "STRING"): [";", "||", "&&", "==", "!=", "<", "<=", ">", ">=", "+", "-", "*", "/", "%", "instanceof"],
+("stmt", "true"): [";", "||", "&&", "==", "!=", "<", "<=", ">", ">=", "+", "-", "*", "/", "%"],
+("stmt", "false"): [";", "||", "&&", "==", "!=", "<", "<=", ">", ">=", "+", "-", "*", "/", "%"],
+("stmt", "this"): [".", ";", "||", "&&", "==", "!=", "<", "<=", ">", ">=", "+", "-", "*", "/", "%"],
+("stmt", "null"): [";", "||", "&&", "==", "!=", "<", "<=", ">", ">=", "+", "-", "*", "/", "%"],
+("stmt", "new"): ["IDENT"],  # new -> IDENT (constructor call)
+
+# Parenthèse fermante - fin d'une expression entre parenthèses
+("stmt", ")"): [";", ".", "||", "&&", "==", "!=", "<", "<=", ">", ">=", "+", "-", "*", "/", "%", "instanceof"],
+
+# Opérateurs - continuation d'expression
+("stmt", "||"): ["IDENT", "INTEGER", "STRING", "true", "false", "this", "null", "new", "(", "!", "-"],
+("stmt", "&&"): ["IDENT", "INTEGER", "STRING", "true", "false", "this", "null", "new", "(", "!", "-"],
+("stmt", "=="): ["IDENT", "INTEGER", "STRING", "true", "false", "this", "null", "new", "(", "!", "-"],
+("stmt", "!="): ["IDENT", "INTEGER", "STRING", "true", "false", "this", "null", "new", "(", "!", "-"],
+("stmt", "<"): ["IDENT", "INTEGER", "STRING", "true", "false", "this", "null", "new", "(", "!", "-"],
+("stmt", "<="): ["IDENT", "INTEGER", "STRING", "true", "false", "this", "null", "new", "(", "!", "-"],
+("stmt", ">"): ["IDENT", "INTEGER", "STRING", "true", "false", "this", "null", "new", "(", "!", "-"],
+("stmt", ">="): ["IDENT", "INTEGER", "STRING", "true", "false", "this", "null", "new", "(", "!", "-"],
+("stmt", "+"): ["IDENT", "INTEGER", "STRING", "true", "false", "this", "null", "new", "(", "!", "-"],
+("stmt", "-"): ["IDENT", "INTEGER", "STRING", "true", "false", "this", "null", "new", "(", "!", "-"],
+("stmt", "*"): ["IDENT", "INTEGER", "STRING", "true", "false", "this", "null", "new", "(", "!", "-"],
+("stmt", "/"): ["IDENT", "INTEGER", "STRING", "true", "false", "this", "null", "new", "(", "!", "-"],
+("stmt", "%"): ["IDENT", "INTEGER", "STRING", "true", "false", "this", "null", "new", "(", "!", "-"],
+("stmt", "instanceof"): ["int", "boolean", "IDENT"],
+("stmt", "."): ["IDENT"],  # Point d'accès membre
+
+# Opérateurs unaires
+("stmt", "!"): ["IDENT", "INTEGER", "STRING", "true", "false", "this", "null", "new", "(", "!", "-"],
+
+# IfStmt / IfElseStmt
+("stmt", "if"): ["("],
+("stmt", "("): ["IDENT", "INTEGER", "STRING", "true", "false", "this", "null", "new", "(", "!", "-", "int", "boolean"],  # Peut être expr ou cast
+
+# else - partie de IfElseStmt
+("stmt", "else"): [";", "int", "boolean", "IDENT", "if", "for", "{", "return"],
+
+# ForStmt
+("stmt", "for"): ["("],
+
+# BlockStmt
+("stmt", "{"): [";", "int", "boolean", "IDENT", "if", "for", "{", "return", "}"],
+("stmt", "}"): [";", "int", "boolean", "IDENT", "if", "for", "{", "return", "}", "else"],  # Fin de bloc
+
+# ReturnStmt
+("stmt", "return"): ["IDENT", "INTEGER", "STRING", "true", "false", "this", "null", "new", "(", "!", "-", ";"],  # return expr? ;
 }
